@@ -140,3 +140,40 @@ self.addEventListener('fetch', (event) => {
   if(req.mode === 'navigate' || /\.html?$/i.test(url.pathname)) return;
   event.respondWith(primeroRed(req));
 });
+
+// ---------------------------------------------------------------------------
+// ALERTAS DEL PLANTEL (martes y viernes 16 h)
+// El servidor (función "alertas-push" de Supabase) manda un aviso por categoría.
+// Al tocarlo se abre la app directo en el Semáforo de esa categoría.
+// ---------------------------------------------------------------------------
+self.addEventListener('push', (event) => {
+  let d = {};
+  try{ d = event.data ? event.data.json() : {}; }catch(e){ d = { body: event.data ? event.data.text() : '' }; }
+  const titulo = d.title || 'BenchOne · Alertas del plantel';
+  const opciones = {
+    body: d.body || 'Tenés alertas nuevas en el plantel.',
+    icon: LOGO,
+    badge: LOGO,
+    tag: d.tag || 'bo-alertas',          // una por categoría: si llega otra de la misma, reemplaza a la anterior
+    renotify: true,
+    data: { cat: d.cat == null ? '' : d.cat, url: RAIZ }
+  };
+  event.waitUntil(self.registration.showNotification(titulo, opciones));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const cat = (event.notification.data && event.notification.data.cat) || '';
+  const destino = RAIZ + '?alertas=' + encodeURIComponent(cat);
+  event.waitUntil((async () => {
+    const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for(const c of cs){
+      if(c.url.indexOf(RAIZ) === 0){
+        try{ await c.focus(); }catch(e){}
+        try{ c.postMessage({ tipo: 'benchone-abrir-alertas', cat }); }catch(e){}
+        return;
+      }
+    }
+    if(self.clients.openWindow) await self.clients.openWindow(destino);
+  })());
+});
