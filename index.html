@@ -2191,6 +2191,34 @@ button.zc-cel:hover,button.zc-cel:active{background:rgba(56,155,214,0.22);color:
 .adj-row .adj-del{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 4px;}
 .adj-row .adj-del:hover{color:var(--danger);}
 
+/* Enviar convocatoria */
+.conv-btn-main{background:#E5342A !important;border:1px solid #E5342A !important;color:#fff !important;font-weight:700;}
+.conv-modal{max-width:560px;}
+.conv-body{padding:16px 20px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;}
+.conv-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:6px;}
+.conv-in{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--chalk);font-family:'Inter',sans-serif;font-size:14px;padding:9px 10px;}
+textarea.conv-in{resize:vertical;line-height:1.45;}
+.conv-in:focus{outline:none;border-color:#389BD6;}
+.conv-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.conv-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:18px;padding:5px 11px 5px 5px;font-family:'Inter',sans-serif;font-size:13px;cursor:pointer;}
+.conv-chip-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:var(--panel-2);font-family:'Oswald',sans-serif;font-size:12px;}
+.conv-chip.on{background:rgba(76,200,130,0.16);border-color:#4CC882;color:var(--chalk);}
+.conv-chip.on .conv-chip-n{background:#4CC882;color:#08140D;}
+.conv-cuenta{color:#4CC882;}
+.conv-cond{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.conv-cond button{background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:9px 4px;font-family:'Inter',sans-serif;font-size:13px;cursor:pointer;}
+.conv-cond button.on{background:rgba(56,155,214,0.18);border-color:#389BD6;color:var(--chalk);font-weight:600;}
+.conv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.conv-aviso{background:rgba(230,175,70,0.14);border:1px solid rgba(230,175,70,0.6);color:#F2E3C2;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:6px;}
+.conv-tabs{display:flex;gap:6px;margin-top:12px;}
+.conv-tab{flex:1;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px;font-family:'Oswald',sans-serif;font-size:14px;cursor:pointer;}
+.conv-tab.on{border-color:#389BD6;color:var(--chalk);background:rgba(56,155,214,0.15);}
+.conv-prev{white-space:pre-wrap;word-break:break-word;background:#0F1A24;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:'Inter',sans-serif;font-size:13px;line-height:1.5;color:var(--chalk);margin:6px 0 0;max-height:300px;overflow-y:auto;}
+.conv-canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin-top:6px;}
+.conv-acc{display:flex;gap:8px;margin-top:10px;}
+.conv-b{flex:1;background:var(--panel-2);border:1px solid var(--line);color:var(--chalk);border-radius:8px;padding:10px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;cursor:pointer;}
+.conv-b.conv-wa{background:#4CC882;border-color:#4CC882;color:#08140D;}
+@media (max-width:600px){ .conv-body{padding:12px 14px 16px;} .conv-acc{flex-direction:column;} }
 /* Convocatorias */
 .calls-wrap{overflow-x:auto;}
 .calls-table{border-collapse:collapse;width:auto;}
@@ -8139,7 +8167,7 @@ let clubId = null;
 })();
 
 // Versión publicada: se muestra abajo de las novedades (campanita). Cambiarla en cada subida.
-window.__BO_VERSION = '02/12 · BE';
+window.__BO_VERSION = '03/12 · BG';
   // Logo de BenchOne embebido (así sale siempre en imágenes y PDF, aunque no haya internet).
   window.__BO_LOGO_ICO = 'data:image/jpeg;base64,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';
   window.__boMarca = function(px){ px = px || 18; return '<span style="display:inline-flex;align-items:center;gap:' + Math.round(px*0.45) + 'px;white-space:nowrap;"><img src="' + window.__BO_LOGO_ICO + '" alt="" style="height:' + Math.round(px*2.8) + 'px;width:auto;border-radius:' + Math.round(px*0.3) + 'px;display:block;border:1px solid #33495E;">BENCHONE<span style="color:#E5342A;">·</span></span>'; };
@@ -20043,6 +20071,266 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     }catch(e){ console.error('guardar previos', e); toast('No se pudo guardar los previos'); }
   }
 
+  // ========== ENVIAR CONVOCATORIA (texto para WhatsApp + placa) ==========
+  const CONV_RECORD_DEF = '⏰ Puntualidad: estar a la hora de citación.\n🧦 Traer canilleras, ropa de juego y agua.';
+  const CONV_DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function convGet(k, def){ try{ const v = localStorage.getItem(k); return v == null ? def : v; }catch(e){ return def; } }
+  function convSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function convCat(){ const c = (window.__getActiveCategory && window.__getActiveCategory()) || ''; return { id:c, label:(window.__catLabel ? window.__catLabel(c) : c) || c }; }
+  function convGrupo(x){
+    const t = String(x.position || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const G = ['arq','cierre','ala','piv','univ'];
+    for(let i = 0; i < G.length; i++){ if(t.includes(G[i])) return i; }
+    if(/gk|portero|golero/.test(t)) return 0;
+    return 5;
+  }
+  function convNum(x){ const n = parseInt(String(x.number || '').replace(/\D/g, ''), 10); return isNaN(n) ? 999 : n; }
+  function convCitados(m){
+    const calls = m.calls || {};
+    const lista = squad.filter(p => calls[p.id] === 'yes').map(p => ({ name:p.name, number:p.number || '', position:p.position || '' }));
+    (m.invitados || []).forEach(inv => { if(calls[inv.id] === 'yes') lista.push({ name:inv.name, number:inv.number || '', position:inv.position || '', sube:inv.fromCat || '' }); });
+    return lista.sort((a, b) => convGrupo(a) - convGrupo(b) || convNum(a) - convNum(b) || String(a.name).localeCompare(String(b.name)));
+  }
+  function convFecha(f){
+    if(!f) return '';
+    const d = new Date(f + 'T12:00:00');
+    if(isNaN(d)) return '';
+    const dia = CONV_DIAS[d.getDay()];
+    return dia.charAt(0).toUpperCase() + dia.slice(1) + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
+  }
+  function convCond(c){ return c === 'local' ? 'Local' : c === 'visitante' ? 'Visitante' : c === 'neutral' ? 'Neutral' : ''; }
+  function convMaps(lugar){ return lugar ? 'https://maps.google.com/?q=' + encodeURIComponent(lugar) : ''; }
+  function convDatos(m, f){
+    return { cat:convCat(), rival:m.rival || 'Rival a confirmar', fecha:convFecha(m.date), cond:convCond(m.condicion),
+      cit:f.cit, hora:f.hora, lugar:f.lugar, record:f.record, citados:convCitados(m), club:window.__clubNombre || '' };
+  }
+  function convTexto(d){
+    const L = [];
+    L.push('⚽ *CONVOCATORIA · ' + String(d.cat.label).toUpperCase() + '*');
+    L.push('🆚 vs *' + d.rival + '*');
+    if(d.cond) L.push('🏟 Somos *' + d.cond.toUpperCase() + '*');
+    if(d.fecha) L.push('📅 ' + d.fecha);
+    const hs = [];
+    if(d.cit) hs.push('Citación ' + d.cit + ' hs');
+    if(d.hora) hs.push('Partido ' + d.hora + ' hs');
+    if(hs.length) L.push('🕘 ' + hs.join(' · '));
+    if(d.lugar){ L.push('📍 ' + d.lugar); L.push(convMaps(d.lugar)); }
+    L.push('');
+    L.push('*Citados (' + d.citados.length + '):*');
+    d.citados.forEach(p => L.push((p.number ? p.number + ' · ' : '• ') + p.name + (p.sube ? ' (sube de ' + p.sube + ')' : '')));
+    const rec = String(d.record || '').trim();
+    if(rec){ L.push(''); L.push('*Recordatorios:*'); rec.split('\n').forEach(x => { if(x.trim()) L.push(x.trim()); }); }
+    return L.join('\n');
+  }
+
+  // ---- Placa (1080×1350, estilo pizarra táctica) ----
+  const convLogo = new Image(); try{ if(window.__BO_LOGO_ICO) convLogo.src = window.__BO_LOGO_ICO; }catch(e){}
+  function convRR(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function convAjustar(ctx, txt, maxW, font, size, min){
+    let s = size; ctx.font = font.replace('#', s);
+    while(ctx.measureText(txt).width > maxW && s > min){ s -= 2; ctx.font = font.replace('#', s); }
+    if(ctx.measureText(txt).width > maxW){ while(txt.length > 3 && ctx.measureText(txt + '…').width > maxW) txt = txt.slice(0, -1); txt += '…'; }
+    return txt;
+  }
+  function convPlaca(canvas, d){
+    const W = 1080, H = 1350; canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    // pizarra
+    ctx.fillStyle = '#3D4F63'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(74,94,116,0.9)'; ctx.lineWidth = 1.5;
+    for(let x = 0; x <= W; x += 36){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for(let y = 0; y <= H; y += 36){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // líneas de cancha (tiza)
+    ctx.save(); ctx.strokeStyle = 'rgba(242,246,248,0.10)'; ctx.lineWidth = 6;
+    ctx.strokeRect(60, 60, W - 120, H - 120);
+    ctx.beginPath(); ctx.moveTo(60, H / 2); ctx.lineTo(W - 60, H / 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, 150, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(W / 2, 60, 250, 0, Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(W / 2, H - 60, 250, Math.PI, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#E5342A'; ctx.fillRect(0, 0, 14, H);
+    const X = 90, AW = W - 180;
+    // marca
+    let lx = X;
+    if(convLogo.complete && convLogo.naturalWidth){ const h = 64, w = h * convLogo.naturalWidth / convLogo.naturalHeight; convRR(ctx, X, 70, w, h, 10); ctx.save(); ctx.clip(); ctx.drawImage(convLogo, X, 70, w, h); ctx.restore(); lx = X + w + 18; }
+    ctx.fillStyle = '#F2F6F8'; ctx.font = '700 34px Oswald, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillText('BENCHONE', lx, 103);
+    if(d.club){ ctx.textAlign = 'right'; ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = '#D5E0EA'; ctx.fillText(convAjustar(ctx, d.club.toUpperCase(), 420, '600 #px Inter, sans-serif', 26, 18), X + AW, 103); }
+    // título
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#E5342A'; ctx.font = '700 30px Oswald, sans-serif';
+    ctx.fillText('CONVOCATORIA · ' + String(d.cat.label).toUpperCase(), X, 205);
+    ctx.fillStyle = '#F2F6F8';
+    const rival = convAjustar(ctx, 'VS ' + String(d.rival).toUpperCase(), AW, '700 #px Oswald, sans-serif', 96, 54);
+    ctx.fillText(rival, X, 300);
+    // datos
+    const datos = [];
+    if(d.cond) datos.push(['🏟', 'Somos ' + d.cond.toLowerCase()]);
+    if(d.fecha) datos.push(['📅', d.fecha]);
+    const hs = []; if(d.cit) hs.push('Citación ' + d.cit); if(d.hora) hs.push('Partido ' + d.hora);
+    if(hs.length) datos.push(['🕘', hs.join(' · ') + ' hs']);
+    if(d.lugar) datos.push(['📍', d.lugar]);
+    let y = 360;
+    datos.forEach(([ico, t]) => {
+      ctx.font = '34px sans-serif'; ctx.fillText(ico, X, y + 34);
+      ctx.fillStyle = '#F2F6F8'; ctx.fillText(convAjustar(ctx, t, AW - 60, '500 #px Inter, sans-serif', 34, 22), X + 56, y + 34);
+      y += 54;
+    });
+    y += 18;
+    // lista de citados
+    const recL = String(d.record || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
+    const recH = recL.length ? 70 + recL.length * 44 : 0;
+    const finLista = H - 110 - recH - (recL.length ? 26 : 0);
+    ctx.fillStyle = '#C7D4E0'; ctx.font = '600 24px Inter, sans-serif';
+    ctx.fillText('CITADOS (' + d.citados.length + ')', X, y + 24); y += 44;
+    const n = d.citados.length, cols = n > 9 ? 2 : 1, filas = Math.max(1, Math.ceil(n / cols));
+    const rowH = Math.min(70, Math.floor((finLista - y) / filas)), colW = (AW - (cols - 1) * 24) / cols;
+    d.citados.forEach((p, i) => {
+      const c = Math.floor(i / filas), r = i % filas, x0 = X + c * (colW + 24), y0 = y + r * rowH;
+      ctx.fillStyle = 'rgba(46,61,78,0.92)'; convRR(ctx, x0, y0, colW, rowH - 10, 12); ctx.fill();
+      const cr = (rowH - 10) / 2 - 7, cx = x0 + 12 + cr, cy = y0 + (rowH - 10) / 2;
+      ctx.fillStyle = '#389BD6'; ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '700 ' + Math.round(cr * 0.95) + 'px Oswald, sans-serif'; ctx.fillText(String(p.number || '–').slice(0, 3), cx, cy + 1);
+      ctx.textAlign = 'left';
+      const tx = cx + cr + 16, fs = Math.min(32, Math.round(rowH * 0.46));
+      ctx.fillStyle = '#F2F6F8';
+      ctx.fillText(convAjustar(ctx, p.name + (p.sube ? ' ⬆' : ''), x0 + colW - tx - 12, '600 #px Inter, sans-serif', fs, 16), tx, cy + 1);
+      ctx.textBaseline = 'alphabetic';
+    });
+    // recordatorios
+    if(recL.length){
+      const ry = H - 110 - recH;
+      ctx.fillStyle = 'rgba(230,175,70,0.16)'; convRR(ctx, X, ry, AW, recH, 16); ctx.fill();
+      ctx.strokeStyle = 'rgba(230,175,70,0.75)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#E6AF46'; ctx.font = '700 26px Oswald, sans-serif'; ctx.fillText('RECORDATORIOS', X + 26, ry + 44);
+      recL.forEach((t, i) => { ctx.fillStyle = '#F2F6F8'; ctx.fillText(convAjustar(ctx, t, AW - 52, '500 #px Inter, sans-serif', 28, 18), X + 26, ry + 92 + i * 44); });
+    }
+    ctx.fillStyle = '#C7D4E0'; ctx.font = '500 22px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Hecho con BenchOne · benchone.app', W / 2, H - 62);
+    ctx.textAlign = 'left';
+  }
+
+  function abrirConvocatoria(){
+    const base = matchesFiltrados().slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+    if(!base.length){ toast('Primero cargá algún partido.'); return; }
+    const hoy = new Date(); const hoyK = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+    const prox = base.find(m => m.date && m.date >= hoyK) || base[base.length - 1];
+    const cat = convCat();
+    let ov = document.getElementById('convModal');
+    if(ov) ov.remove();
+    ov = document.createElement('div');
+    ov.className = 'cloud-modal-overlay'; ov.id = 'convModal';
+    ov.innerHTML = '<div class="cloud-modal conv-modal"><div class="cloud-modal-head"><h3>📲 Enviar convocatoria</h3><button class="cloud-close" id="convClose">✕</button></div>'
+      + '<div class="conv-body">'
+      + '<label class="conv-lbl">Partido</label><select id="convMatch" class="conv-in">'
+      + base.map(m => '<option value="' + m.id + '"' + (m === prox ? ' selected' : '') + '>' + escapeHtml((m.date ? convFecha(m.date) + ' · ' : '') + 'vs ' + (m.rival || '?')) + '</option>').join('') + '</select>'
+      + '<label class="conv-lbl">Citados · tocá para tildar <span id="convCuenta" class="conv-cuenta"></span></label><div id="convChips" class="conv-chips"></div>'
+      + '<label class="conv-lbl">Condición</label><div class="conv-cond" id="convCond"><button type="button" data-c="local">🏠 Local</button><button type="button" data-c="visitante">✈️ Visitante</button><button type="button" data-c="neutral">⚖️ Neutral</button></div>'
+      + '<div class="conv-row"><div><label class="conv-lbl">Citación</label><input id="convCit" type="time" class="conv-in"></div><div><label class="conv-lbl">Partido</label><input id="convHora" type="time" class="conv-in"></div></div>'
+      + '<label class="conv-lbl">Lugar / dirección</label><input id="convLugar" class="conv-in" placeholder="Ej: Club Ferro, Federico Lacroze 3000">'
+      + '<label class="conv-lbl">Recordatorios</label><textarea id="convRec" class="conv-in" rows="4"></textarea>'
+      + '<div id="convAviso" class="conv-aviso" style="display:none;"></div>'
+      + '<div class="conv-tabs"><button class="conv-tab on" data-v="txt">💬 Texto</button><button class="conv-tab" data-v="img">🖼 Placa</button></div>'
+      + '<pre id="convPrev" class="conv-prev"></pre>'
+      + '<canvas id="convCanvas" class="conv-canvas" style="display:none;"></canvas>'
+      + '<div class="conv-acc" id="convAccTxt"><button class="conv-b" id="convCopy">📋 Copiar texto</button><button class="conv-b conv-wa" id="convWa">💬 Abrir WhatsApp</button></div>'
+      + '<div class="conv-acc" id="convAccImg" style="display:none;"><button class="conv-b conv-wa" id="convShare">📤 Compartir placa</button><button class="conv-b" id="convDown">⬇ Descargar</button></div>'
+      + '</div></div>';
+    document.body.appendChild(ov);
+    const $ = (s) => ov.querySelector(s);
+    const recK = 'bo_conv_rec_' + cat.id;
+    $('#convRec').value = convGet(recK, CONV_RECORD_DEF);
+    let vista = 'txt';
+    function partido(){ return base.find(m => String(m.id) === $('#convMatch').value) || prox; }
+    function cargarCampos(){
+      const m = partido();
+      let g = {}; try{ g = JSON.parse(convGet('bo_conv_' + m.id, '{}')) || {}; }catch(e){}
+      $('#convCit').value = g.cit || '';
+      $('#convHora').value = g.hora || '';
+      $('#convLugar').value = g.lugar != null ? g.lugar : (m.condicion === 'local' ? convGet('bo_conv_sede_' + cat.id, '') : '');
+    }
+    function pintarChips(){
+      const m = partido(); const calls = m.calls || {};
+      const lista = squad.map(p => ({ id:p.id, name:p.name, number:p.number || '', position:p.position || '' }))
+        .concat((m.invitados || []).map(inv => ({ id:inv.id, name:inv.name, number:inv.number || '', position:inv.position || '', sube:true })))
+        .sort((a, b) => convGrupo(a) - convGrupo(b) || convNum(a) - convNum(b) || String(a.name).localeCompare(String(b.name)));
+      $('#convChips').innerHTML = lista.map(p => '<button type="button" class="conv-chip' + (calls[p.id] === 'yes' ? ' on' : '') + '" data-pid="' + p.id + '">'
+        + '<span class="conv-chip-n">' + escapeHtml(String(p.number || '–')) + '</span>' + escapeHtml(p.name) + (p.sube ? ' ⬆' : '') + '</button>').join('');
+      $('#convCuenta').textContent = '(' + lista.filter(p => calls[p.id] === 'yes').length + ')';
+    }
+    function pintarCond(){ const c = partido().condicion || ''; ov.querySelectorAll('#convCond button').forEach(b => b.classList.toggle('on', b.dataset.c === c)); }
+    $('#convCond').addEventListener('click', async (e) => {
+      const b = e.target.closest('button'); if(!b) return;
+      const m = partido(); m.condicion = (m.condicion === b.dataset.c) ? '' : b.dataset.c;
+      if(m.condicion === 'local' && !$('#convLugar').value.trim()) $('#convLugar').value = convGet('bo_conv_sede_' + cat.id, '');
+      pintarCond(); guardar(); pintar(); cambioCitados = true;
+      try{ if(window.__sb) await window.__sb.from('stat_matches').update({ condicion:m.condicion || null }).eq('id', m.id); }catch(err){ console.error('condicion', err); }
+    });
+    function campos(){ return { cit:$('#convCit').value, hora:$('#convHora').value, lugar:$('#convLugar').value.trim(), record:$('#convRec').value }; }
+    function guardar(){
+      const m = partido(), f = campos();
+      convSet('bo_conv_' + m.id, JSON.stringify({ cit:f.cit, hora:f.hora, lugar:f.lugar }));
+      convSet(recK, f.record);
+      if(m.condicion === 'local' && f.lugar) convSet('bo_conv_sede_' + cat.id, f.lugar);
+    }
+    function pintar(){
+      const d = convDatos(partido(), campos());
+      const av = $('#convAviso');
+      if(!d.citados.length){ av.style.display = ''; av.textContent = 'Tildá arriba los jugadores citados.'; }
+      else av.style.display = 'none';
+      $('#convPrev').textContent = convTexto(d);
+      if(vista === 'img') convPlaca($('#convCanvas'), d);
+    }
+    let t = null;
+    function cambio(){ guardar(); clearTimeout(t); t = setTimeout(pintar, 150); }
+    $('#convMatch').addEventListener('change', () => { cargarCampos(); pintarChips(); pintarCond(); pintar(); });
+    let cambioCitados = false;
+    $('#convChips').addEventListener('click', (e) => {
+      const b = e.target.closest('.conv-chip'); if(!b) return;
+      const m = partido(); m.calls = m.calls || {};
+      const pid = b.dataset.pid;
+      if(m.calls[pid] === 'yes') delete m.calls[pid]; else m.calls[pid] = 'yes';
+      cambioCitados = true; saveCalls(m); pintarChips(); pintar();
+    });
+    ['#convCit', '#convHora', '#convLugar', '#convRec'].forEach(s => $(s).addEventListener('input', cambio));
+    ov.querySelectorAll('.conv-tab').forEach(b => b.addEventListener('click', () => {
+      vista = b.dataset.v;
+      ov.querySelectorAll('.conv-tab').forEach(x => x.classList.toggle('on', x === b));
+      $('#convPrev').style.display = vista === 'txt' ? '' : 'none';
+      $('#convCanvas').style.display = vista === 'img' ? '' : 'none';
+      $('#convAccTxt').style.display = vista === 'txt' ? '' : 'none';
+      $('#convAccImg').style.display = vista === 'img' ? '' : 'none';
+      pintar();
+    }));
+    const cerrar = () => { ov.remove(); if(cambioCitados) renderCalls(); };
+    $('#convClose').addEventListener('click', cerrar);
+    ov.addEventListener('click', (e) => { if(e.target === ov) cerrar(); });
+    $('#convCopy').addEventListener('click', async () => {
+      const txt = $('#convPrev').textContent;
+      try{ await navigator.clipboard.writeText(txt); toast('✓ Texto copiado. Pegalo en el grupo.'); }
+      catch(e){ const r = document.createRange(); r.selectNodeContents($('#convPrev')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Seleccioné el texto: copialo con Ctrl+C.'); }
+    });
+    $('#convWa').addEventListener('click', () => { window.open('https://wa.me/?text=' + encodeURIComponent($('#convPrev').textContent), '_blank'); });
+    function nombreArchivo(){ const m = partido(); return 'convocatoria-' + (cat.label || 'cat') + '-' + String(m.rival || 'partido').replace(/[^\w\-]+/g, '_') + '.png'; }
+    function blob(){ return new Promise(res => $('#convCanvas').toBlob(res, 'image/png')); }
+    $('#convDown').addEventListener('click', async () => {
+      const b = await blob(); if(!b) return;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nombreArchivo(); document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    });
+    $('#convShare').addEventListener('click', async () => {
+      const b = await blob(); if(!b) return;
+      const file = new File([b], nombreArchivo(), { type:'image/png' });
+      if(navigator.canShare && navigator.canShare({ files:[file] })){
+        try{ await navigator.share({ files:[file], text:'Convocatoria ' + cat.label + ' vs ' + (partido().rival || '') }); }catch(e){}
+      } else { $('#convDown').click(); toast('Tu navegador no comparte imágenes: la descargué para que la mandes.'); }
+    });
+    cargarCampos(); pintarChips(); pintarCond();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(pintar);
+    pintar();
+  }
+
   function renderCalls(){
     // Cargar las causas personalizadas (las mismas de Presentismo) para poder usarlas acá.
     loadCustomCauses();
@@ -20130,8 +20418,8 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     // (no vaciamos wrap: ya limpiamos arriba y pusimos la barra de filtro)
     // Botón para subir un jugador de otra categoría
     const topBar = document.createElement('div');
-    topBar.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:10px;';
-    topBar.innerHTML = '<button id="btnSubirJugador" class="btn small" style="background:rgba(56,155,214,0.15);border:1px solid var(--accent-2);color:var(--accent-2);font-weight:600;">⬆ Subir jugador de otra categoría</button>';
+    topBar.style.cssText = 'display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;';
+    topBar.innerHTML = '<button id="btnEnviarConv" class="btn small conv-btn-main">📲 Enviar convocatoria</button><button id="btnSubirJugador" class="btn small" style="background:rgba(56,155,214,0.15);border:1px solid var(--accent-2);color:var(--accent-2);font-weight:600;">⬆ Subir jugador de otra categoría</button>';
     wrap.appendChild(topBar);
     const legend = document.createElement('div');
     legend.className = 'calls-legend';
@@ -20144,6 +20432,8 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     // Listener del botón subir jugador
     const btnSubir = document.getElementById('btnSubirJugador');
     if(btnSubir) btnSubir.addEventListener('click', abrirSelectorInvitado);
+    const btnConv = document.getElementById('btnEnviarConv');
+    if(btnConv) btnConv.addEventListener('click', abrirConvocatoria);
     // Listeners de la columna "Previos": al escribir, guardamos el número por jugador.
     // Se guarda en el ajuste de la categoría (mismo lugar que ya suma al "Citado" de la ficha).
     let prevGuardarTimer = null;
