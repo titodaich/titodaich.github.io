@@ -3379,5 +3379,211 @@ document.addEventListener('click', (e) => {
 });
 </script>
 
+<script>
+/* ═══════════ SOLAPA EQUIPOS: profes y permisos de cada club ═══════════ */
+(function(){
+  const CATS = ['1era','3era','4ta','5ta','6ta','7ma','8va','promo'];
+  const ROLES = { owner:'Administrador del club', coordinador:'Coordinación (edita todo)', lectura:'Coordinación (solo mira)', dt:'Director técnico', ayudante:'Ayudante' };
+  const e = (s) => (typeof escapeAdmin === 'function') ? escapeAdmin(s) : String(s == null ? '' : s);
+  const catL = (c) => c === 'promo' ? 'Promo' : c;
+  const catsTxt = (cs) => (!cs || !cs.length) ? 'todas' : cs.map(catL).join(' · ');
+  const conCats = (r) => r === 'dt' || r === 'ayudante';
+  let datos = [], filtro = '', verTodos = false;
+  const APP = 'https://benchone.app/';
+
+  function chips(sel){ return '<div class="eqa-cats">' + CATS.map(c => '<button type="button" class="eqa-cat' + (sel && sel.includes(c) ? ' on' : '') + '" data-c="' + c + '">' + catL(c) + '</button>').join('') + '</div>'; }
+  function selRol(v){ return '<select class="filter-select eqa-rol">' + Object.keys(ROLES).map(r => '<option value="' + r + '"' + (r === v ? ' selected' : '') + '>' + ROLES[r] + '</option>').join('') + '</select>'; }
+  function leerCats(box){ return [...box.querySelectorAll('.eqa-cat.on')].map(b => b.dataset.c); }
+  function conectarForm(box){
+    box.querySelectorAll('.eqa-cat').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+    const rs = box.querySelector('.eqa-rol'), cw = box.querySelector('.eqa-cats');
+    const ver = () => { if(cw) cw.style.display = (conCats(rs.value) || rs.value === 'owner' || rs.value === 'coordinador') ? '' : 'none'; };
+    rs.addEventListener('change', ver); ver();
+  }
+  function avisar(m){ alert(m); }
+
+  async function cargar(){
+    const cont = document.getElementById('eqaLista');
+    cont.innerHTML = '<p class="eqa-muted">Cargando clubes…</p>';
+    const { data, error } = await sb.rpc('admin_equipos');
+    if(error){ cont.innerHTML = '<p class="eqa-muted">' + (/No autorizado/i.test(error.message || '') ? 'Tu cuenta no es administradora.' : /admin_equipos|function/i.test(error.message || '') ? 'Falta correr <b>8-admin-equipos.sql</b> en Supabase.' : 'Error: ' + e(error.message)) + '</p>'; return; }
+    datos = data || []; pintar();
+  }
+
+  function pintar(){
+    const cont = document.getElementById('eqaLista');
+    const f = filtro.toLowerCase();
+    let lista = datos.filter(c => !f || (c.club || '').toLowerCase().includes(f) || (c.integrantes || []).some(m => ((m.email || '') + ' ' + (m.nombre || '')).toLowerCase().includes(f)));
+    const enEquipo = lista.filter(c => c.n > 1 || c.pendientes > 0);
+    const resumen = document.getElementById('eqaResumen');
+    if(resumen) resumen.textContent = datos.filter(c => c.n > 1).length + ' clubes trabajan en equipo · ' + datos.length + ' clubes en total';
+    if(!verTodos && !f) lista = enEquipo;
+    if(!lista.length){ cont.innerHTML = '<p class="eqa-muted">' + (f ? 'No hay clubes con ese nombre o mail.' : 'Ningún club trabaja en equipo todavía. Buscá un club por nombre o mail para armarle el equipo.') + '</p>'; return; }
+    cont.innerHTML = lista.slice(0, 60).map(c => '<div class="eqa-club" data-club="' + e(c.club_id) + '">'
+      + '<div class="eqa-club-h"><div><b>' + e(c.club || 'Sin nombre') + '</b> <span class="eqa-muted">· ' + c.n + ' integrante' + (c.n == 1 ? '' : 's') + (c.pendientes ? ' · ' + c.pendientes + ' invitación' + (c.pendientes == 1 ? '' : 'es') + ' pendiente' + (c.pendientes == 1 ? '' : 's') : '') + '</span></div><span class="eqa-flecha">▾</span></div>'
+      + '<div class="eqa-club-b" style="display:none;"></div></div>').join('')
+      + (lista.length > 60 ? '<p class="eqa-muted">Mostrando 60 de ' + lista.length + '. Buscá para afinar.</p>' : '');
+    cont.querySelectorAll('.eqa-club-h').forEach(h => h.addEventListener('click', () => {
+      const box = h.parentNode, b = box.querySelector('.eqa-club-b');
+      const abrir = b.style.display === 'none';
+      b.style.display = abrir ? '' : 'none'; box.classList.toggle('abierto', abrir);
+      if(abrir) pintarClub(box, datos.find(x => x.club_id === box.dataset.club));
+    }));
+  }
+
+  // Quién edita y quién solo mira cada categoría
+  function matriz(c){
+    const ms = c.integrantes || [];
+    const nom = (m) => e(m.nombre || (m.email || '').split('@')[0]);
+    const edita = (m, cat) => m.rol === 'owner' || m.rol === 'coordinador' || (conCats(m.rol) && (!m.categorias || !m.categorias.length || m.categorias.includes(cat) || (cat === 'promo' && m.categorias.includes('promo'))));
+    const filas = CATS.map(cat => {
+      const ed = ms.filter(m => edita(m, cat)), mi = ms.filter(m => !edita(m, cat));
+      const dirige = (m) => m.categorias && (m.categorias.includes(cat));
+      const dts = ms.filter(m => (conCats(m.rol) || m.rol === 'owner' || m.rol === 'coordinador') && dirige(m));
+      return '<tr><td><b>' + catL(cat) + '</b></td><td>' + (dts.length ? dts.map(nom).join(', ') : '<span class="eqa-muted">—</span>') + '</td>'
+        + '<td>' + ed.map(m => '<span class="eqa-p ed">' + nom(m) + '</span>').join(' ') + '</td>'
+        + '<td>' + (mi.length ? mi.map(m => '<span class="eqa-p ve">' + nom(m) + '</span>').join(' ') : '<span class="eqa-muted">—</span>') + '</td></tr>';
+    }).join('');
+    return '<div class="eqa-add-t" style="margin:4px 0 6px;">Permisos por categoría</div>'
+      + '<div class="table-wrap" style="margin-bottom:14px;"><table class="eqa-t eqa-mx"><thead><tr><th>Categoría</th><th>DT</th><th>✏️ Puede editar</th><th>👀 Solo mira</th></tr></thead><tbody>' + filas + '</tbody></table></div>'
+      + '<div class="eqa-add-t" style="margin:4px 0 6px;">Integrantes</div>';
+  }
+
+  function pintarClub(box, c){
+    const b = box.querySelector('.eqa-club-b');
+    b.innerHTML = matriz(c) + '<table class="eqa-t"><thead><tr><th>Integrante</th><th>Rol</th><th>Categorías</th><th style="text-align:right;">Acción</th></tr></thead><tbody>'
+      + (c.integrantes || []).map((m, i) => '<tr data-i="' + i + '"><td><div class="uname">' + e(m.nombre || (m.email || '').split('@')[0]) + '</div><div class="uemail">' + e(m.email || '') + '</div></td>'
+        + '<td>' + e(ROLES[m.rol] || m.rol) + '</td><td>' + (conCats(m.rol) ? e(catsTxt(m.categorias)) : (m.categorias && m.categorias.length ? 'Dirige ' + e(catsTxt(m.categorias)) + ' <span class="eqa-muted">· ve y edita todas</span>' : '<span class="eqa-muted">todas</span>')) + '</td>'
+        + '<td style="text-align:right;white-space:nowrap;"><button class="eqa-b eqa-edit">Editar</button></td></tr>'
+        + '<tr class="eqa-form-row" style="display:none;"><td colspan="4"></td></tr>').join('')
+      + '</tbody></table>'
+      + '<div class="eqa-add"><div class="eqa-add-t">Sumar a alguien al club</div>'
+      + '<div class="eqa-row"><input class="search eqa-nom" placeholder="Nombre (ej: Nico)"><input class="search eqa-mail" type="email" placeholder="Mail (si ya tiene cuenta)"></div>'
+      + selRol('dt') + chips([])
+      + '<div class="eqa-row"><button class="eqa-b eqa-main eqa-addmail">＋ Agregar por mail</button><button class="eqa-b eqa-link">🔗 Crear link de invitación</button></div>'
+      + '<div class="eqa-res"></div></div>';
+    // editar integrante
+    b.querySelectorAll('.eqa-edit').forEach(btn => btn.addEventListener('click', () => {
+      const tr = btn.closest('tr'), m = c.integrantes[+tr.dataset.i], fr = tr.nextElementSibling, td = fr.querySelector('td');
+      if(fr.style.display === ''){ fr.style.display = 'none'; return; }
+      fr.style.display = '';
+      td.innerHTML = '<div class="eqa-form"><input class="search eqa-enom" value="' + e(m.nombre || '') + '" placeholder="Nombre">' + selRol(m.rol) + chips(m.categorias || [])
+        + '<div class="eqa-row"><button class="eqa-b eqa-main eqa-save">Guardar</button><button class="eqa-b eqa-del">Quitar del club</button></div></div>';
+      conectarForm(td);
+      td.querySelector('.eqa-save').addEventListener('click', async () => {
+        const rol = td.querySelector('.eqa-rol').value, cats = (conCats(rol) || rol === 'owner' || rol === 'coordinador') ? (leerCats(td).length ? leerCats(td) : null) : null;
+        if(conCats(rol) && !cats.length){ avisar('Elegí al menos una categoría.'); return; }
+        const { error } = await sb.rpc('admin_actualizar_miembro', { p_club:c.club_id, p_user:m.user_id, p_rol:rol, p_categorias:cats, p_nombre:td.querySelector('.eqa-enom').value.trim() || null });
+        if(error){ avisar('No se pudo guardar: ' + error.message); return; }
+        await recargarYAbrir(c.club_id);
+      });
+      td.querySelector('.eqa-del').addEventListener('click', async () => {
+        if(!confirm('¿Quitar a ' + (m.nombre || m.email) + ' de ' + c.club + '? Lo que cargó queda guardado en el club.')) return;
+        const { error } = await sb.rpc('admin_quitar_miembro', { p_club:c.club_id, p_user:m.user_id });
+        if(error){ avisar('No se pudo quitar: ' + error.message); return; }
+        await recargarYAbrir(c.club_id);
+      });
+    }));
+    // sumar
+    const add = b.querySelector('.eqa-add'); conectarForm(add);
+    const leerAdd = () => { const rol = add.querySelector('.eqa-rol').value; return { rol, cats: conCats(rol) ? leerCats(add) : null, nombre: add.querySelector('.eqa-nom').value.trim() || null }; };
+    add.querySelector('.eqa-addmail').addEventListener('click', async () => {
+      const mail = add.querySelector('.eqa-mail').value.trim(); const x = leerAdd();
+      if(!mail){ avisar('Escribí el mail con el que esa persona entra a BenchOne.'); return; }
+      if(conCats(x.rol) && !x.cats.length){ avisar('Elegí al menos una categoría.'); return; }
+      const { error } = await sb.rpc('admin_agregar_por_email', { p_club:c.club_id, p_email:mail, p_rol:x.rol, p_categorias:x.cats, p_nombre:x.nombre });
+      if(error){ add.querySelector('.eqa-res').innerHTML = '<div class="eqa-err">' + e(error.message) + '</div>'; return; }
+      await recargarYAbrir(c.club_id);
+    });
+    add.querySelector('.eqa-link').addEventListener('click', async () => {
+      const x = leerAdd();
+      if(conCats(x.rol) && !x.cats.length){ avisar('Elegí al menos una categoría.'); return; }
+      const { data, error } = await sb.rpc('admin_crear_invitacion', { p_club:c.club_id, p_rol:x.rol, p_categorias:x.cats, p_nombre:x.nombre });
+      if(error){ avisar('No se pudo crear: ' + error.message); return; }
+      const link = APP + '?invitacion=' + data;
+      const txt = 'Hola' + (x.nombre ? ' ' + x.nombre : '') + '! Te sumo a ' + c.club + ' en BenchOne 👇\n' + link + '\n\nAbrilo, creá tu cuenta (o entrá con la tuya) y quedás adentro del club.';
+      add.querySelector('.eqa-res').innerHTML = '<div class="eqa-link-box"><code>' + e(link) + '</code><div class="eqa-row"><button class="eqa-b eqa-copy">📋 Copiar mensaje</button><a class="eqa-b eqa-wa" target="_blank" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">💬 WhatsApp</a></div><div class="eqa-muted">Vale 14 días, para una sola persona.</div></div>';
+      add.querySelector('.eqa-copy').addEventListener('click', async () => { try{ await navigator.clipboard.writeText(txt); add.querySelector('.eqa-copy').textContent = '✓ Copiado'; }catch(err){ prompt('Copiá el link:', link); } });
+    });
+  }
+
+  async function recargarYAbrir(clubId){
+    const { data, error } = await sb.rpc('admin_equipos');
+    if(!error) datos = data || [];
+    pintar();
+    const box = document.querySelector('.eqa-club[data-club="' + clubId + '"]');
+    if(box){ box.querySelector('.eqa-club-h').click(); box.scrollIntoView({ block:'nearest' }); }
+  }
+
+  function montar(){
+    const tabs = document.getElementById('adminTabs'), nov = document.getElementById('tab-novedades');
+    if(!tabs || !nov) return false;
+    if(!document.querySelector('.admin-tab[data-tab="equipos"]')){
+      const bt = document.createElement('button'); bt.className = 'admin-tab'; bt.dataset.tab = 'equipos'; bt.textContent = '👔 Coordinadores';
+      tabs.appendChild(bt);
+    }
+    let sec = document.getElementById('tab-equipos');
+    if(!sec){
+      sec = document.createElement('div'); sec.className = 'tab-section'; sec.id = 'tab-equipos'; sec.dataset.tab = 'equipos';
+      sec.innerHTML = '<div class="section-head"><h2>👔 Coordinadores y permisos</h2><div class="toolbar"><input class="search" id="eqaBuscar" placeholder="Buscar club, profe o mail…"><label class="eqa-muted" style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="eqaTodos"> Ver todos los clubes</label></div></div>'
+        + '<p class="eqa-muted" id="eqaResumen" style="margin:-6px 0 12px;"></p>'
+        + '<p class="eqa-txt">Desde acá armás el equipo de cualquier club: quién es el administrador, qué profe edita cada categoría y quién solo mira. Si la persona ya tiene cuenta, la sumás <b>por mail</b> en un paso; si no, le mandás un <b>link de invitación</b>.</p>'
+        + '<div class="eqa-roles">'
+        + '<div class="eqa-rolc"><b>👑 Administrador del club</b>Edita todo, invita y quita profes, cambia permisos.</div>'
+        + '<div class="eqa-rolc"><b>🧭 Coordinación (edita todo)</b>Ve y edita todas las categorías. No maneja el equipo.</div>'
+        + '<div class="eqa-rolc"><b>👀 Coordinación (solo mira)</b>Ve todas las categorías y el panel de coordinación. No modifica nada.</div>'
+        + '<div class="eqa-rolc"><b>📋 Director técnico / Ayudante</b>Edita solo sus categorías. Las demás las ve en modo lectura.</div>'
+        + '</div><div id="eqaLista"></div>';
+      sec.querySelector('#eqaBuscar').addEventListener('input', (ev) => { filtro = ev.target.value.trim(); pintar(); });
+      sec.querySelector('#eqaTodos').addEventListener('change', (ev) => { verTodos = ev.target.checked; pintar(); });
+    }
+    if(nov.nextElementSibling !== sec) nov.after(sec);   // siempre junto a las otras solapas
+    return true;
+  }
+  let cargado = false;
+  document.addEventListener('click', (ev) => {
+    const t = ev.target.closest('.admin-tab'); if(!t) return;
+    if(t.dataset.tab === 'equipos'){ montar(); if(typeof activarSolapa === 'function') activarSolapa('equipos'); if(!cargado){ cargado = true; cargar(); } }
+  });
+  // Se monta apenas existe la barra; y se reacomoda junto a las demás solapas cada pocos segundos (el panel las mueve al cargar).
+  setInterval(() => { try{ montar(); }catch(err){} }, 1500);
+
+  const css = document.createElement('style');
+  css.textContent = '.eqa-muted{color:var(--muted);font-size:12.5px;}'
+    + '.eqa-txt{font-size:13.5px;color:var(--chalk);line-height:1.5;margin:0 0 14px;max-width:760px;}'
+    + '.eqa-club{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:8px;}'
+    + '.eqa-club.abierto{border-color:var(--accent-2);}'
+    + '.eqa-club-h{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;cursor:pointer;}'
+    + '.eqa-club-h:hover{background:var(--panel-2);}'
+    + '.eqa-club.abierto .eqa-flecha{transform:rotate(180deg);}'
+    + '.eqa-club-b{padding:0 16px 16px;}'
+    + '.eqa-t{width:100%;border-collapse:collapse;margin-bottom:12px;}'
+    + '.eqa-t td,.eqa-t th{padding:9px 10px;}'
+    + '.eqa-cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}'
+    + '.eqa-cat{background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:16px;padding:5px 12px;font-size:12.5px;cursor:pointer;}'
+    + '.eqa-cat.on{background:rgba(76,200,130,0.16);border-color:#4CC882;color:var(--chalk);font-weight:600;}'
+    + '.eqa-b{background:var(--panel-2);border:1px solid var(--line);color:var(--chalk);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;}'
+    + '.eqa-b:hover{border-color:var(--accent-2);}'
+    + '.eqa-main{background:var(--accent-2);border-color:var(--accent-2);color:#fff;}'
+    + '.eqa-wa{background:#4CC882;border-color:#4CC882;color:#08140D;}'
+    + '.eqa-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;}'
+    + '.eqa-row .search{flex:1;min-width:180px;}'
+    + '.eqa-add{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;}'
+    + '.eqa-add-t{font-family:Oswald,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}'
+    + '.eqa-form{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;}'
+    + '.eqa-err{background:rgba(240,85,63,0.14);border:1px solid var(--danger);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:6px;}'
+    + '.eqa-p{display:inline-block;border-radius:6px;padding:2px 8px;margin:2px 2px 2px 0;font-size:12px;}'
+    + '.eqa-p.ed{background:rgba(76,200,130,0.16);color:#8FE0B1;}'
+    + '.eqa-p.ve{background:rgba(56,155,214,0.14);color:#9FD0EE;}'
+    + '.eqa-mx td{font-size:13px;vertical-align:top;}'
+    + '.eqa-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0 0 14px;}'
+    + '.eqa-rolc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;}'
+    + '.eqa-rolc b{display:block;font-family:Oswald,sans-serif;font-size:13.5px;letter-spacing:.4px;margin-bottom:2px;}'
+    + '.eqa-link-box{margin-top:8px;border:1px dashed var(--accent-2);border-radius:10px;padding:10px;}'
+    + '.eqa-link-box code{font-family:"JetBrains Mono",monospace;font-size:12px;color:#9FD0EE;word-break:break-all;}';
+  document.head.appendChild(css);
+})();
+</script>
+
 </body>
 </html>
