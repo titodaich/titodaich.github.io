@@ -1767,6 +1767,16 @@ button.zc-cel:hover,button.zc-cel:active{background:rgba(56,155,214,0.22);color:
 .novedad-cartel .nc-text{font-size:13px;color:var(--muted);line-height:1.5;margin:0;}
 .novedad-cartel .nc-close{background:transparent;border:none;color:var(--muted);font-size:18px;cursor:pointer;flex-shrink:0;padding:0 4px;line-height:1;}
 .novedad-cartel .nc-close:hover{color:var(--chalk);}
+.mt-cmt-card{margin:14px 0;padding:14px 16px;background:var(--panel-2);border:1px solid rgba(230,175,70,0.45);border-radius:12px;}
+.mt-cmt-head{display:flex;justify-content:space-between;align-items:center;font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.5px;color:#E6AF46;margin-bottom:8px;}
+.mt-cmt-st{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);letter-spacing:0;}
+#mtComentario{width:100%;box-sizing:border-box;resize:vertical;min-height:70px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--chalk);font-family:'Inter',sans-serif;font-size:14px;line-height:1.45;padding:10px 12px;}
+#mtComentario:focus{outline:none;border-color:#E6AF46;}
+.mt-cmt-hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4;}
+.mt-prev{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(56,155,214,0.10);border:1px solid rgba(56,155,214,0.4);font-size:13px;line-height:1.45;}
+.mt-prev b{color:var(--chalk);}.mt-prev .mt-prev-t{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.5px;color:#389BD6;margin-bottom:4px;}
+.mt-prev-c{margin-top:4px;font-style:italic;color:#F2E3C2;white-space:pre-wrap;}
+.mt-cmt-ico{margin-left:6px;cursor:help;font-size:14px;}
 .tags-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
   background:linear-gradient(135deg, rgba(56,155,214,0.12), rgba(56,155,214,0.05));
   border:1px solid rgba(56,155,214,0.35);border-radius:12px;padding:14px 18px;margin-bottom:16px;}
@@ -4558,11 +4568,25 @@ body.bo-en-informes .export-bar{display:none !important;}
     if(!c || !sb) return false;
     const { data, error } = await sb.rpc('aceptar_invitacion', { p_codigo:c });
     try{ localStorage.removeItem('bo_invitacion'); }catch(e){}
-    if(error){ window.__invitacionError = error.message || 'No se pudo usar la invitación'; return false; }
+    if(error){ window.__invitacionError = window.__boLimpiarError(error.message) || 'No se pudo usar la invitación'; return false; }
     try{ localStorage.setItem('bo_inv_ok_' + c, '1'); }catch(e){}
     window.__clubIdCache = null; window.__clubIdCacheUser = null; window.__invitacionAceptada = data;
     return true;
   };
+  // ¿El club tiene el equipo habilitado (pack Club pago)? null = no se sabe (sin conexión o falta el SQL): no se limita.
+  window.__boEquipoEstado = async function(forzar){
+    try{
+      const sb = window.__sb; const id = window.__getClubId ? await window.__getClubId() : null;
+      if(!sb || !id) return null;
+      const c = window.__boEquipoCache;
+      if(!forzar && c && c.id === String(id) && Date.now() - c.t < 10 * 60 * 1000) return c.ok;
+      const r = await sb.rpc('bo_club_equipo_ok', { p_club:String(id) });
+      if(r.error || typeof r.data !== 'boolean') return null;
+      window.__boEquipoCache = { id:String(id), ok:!!r.data, t:Date.now() };
+      return !!r.data;
+    }catch(e){ return null; }
+  };
+  window.__boLimpiarError = (m) => String(m || '').replace(/^BO_SIN_PACK_CLUB:\s*/, '');
   window.__puedeEditar = function(cat){
     const rol = window.__miRol || 'owner';
     if(rol === 'owner' || rol === 'coordinador') return true;
@@ -5061,6 +5085,13 @@ body.bo-en-informes .export-bar{display:none !important;}
               <span class="score-num" id="scoreAgainst">0</span>
             </div>
           </div>
+        </div>
+
+        <div class="mt-cmt-card">
+          <div class="mt-cmt-head"><span>📝 Comentario del partido</span><span class="mt-cmt-st" id="mtComentarioSt"></span></div>
+          <textarea id="mtComentario" rows="3" maxlength="600" placeholder="Algo puntual que pasó: “Defendimos 10 min con arquero jugador”, “expulsado el 5 a los 12′”, “cancha muy chica”…"></textarea>
+          <div class="mt-cmt-hint">Lo ve la coordinación en el resumen del lunes y queda guardado para cuando vuelvan a jugar con este rival.</div>
+          <div id="mtPrevio"></div>
         </div>
 
         <div class="tags-banner">
@@ -6854,7 +6885,7 @@ window.__PAY = {
     amigo: {
       name:'Amigo', maxCategories:99, badge:'', note:'Tu precio distintivo', soloFundador:true,
       desc:'Gracias por estar desde el principio. Crecemos día a día. Precio distintivo amigo.',
-      feature:'Todas las herramientas, todas las categorías.',
+      feature:'Todas las herramientas, todas las categorías y el equipo del club.',
       durations: [
         { months:1, ars:17000, usd:16, mpLink:'https://mpago.la/1Ct5bkc', stripeLink:'', comparacion:'tu precio de amigo' },
         { months:3, ars:42000, usd:46, mpLink:'https://mpago.la/23nvGM1', stripeLink:'', comparacion:'tu precio de amigo', promo:'Precio amigo', promoNota:'Gracias por bancar el proyecto desde el arranque. Incluye hasta enero.' }
@@ -6883,9 +6914,9 @@ window.__PAY = {
       ]
     },
     club: {
-      name:'Club', maxCategories:8, badge:'Mejor precio', note:'Todas las categorías',
-      desc:'Ideal para coordinadores y clubes que gestionan todas las inferiores.',
-      feature:'Todas las herramientas incluidas.',
+      name:'Club', maxCategories:8, badge:'Mejor precio', note:'Todas las categorías + equipo del club',
+      desc:'Para clubes que gestionan todas las inferiores con su cuerpo técnico y coordinación.',
+      feature:'Todas las herramientas + equipo del club: cada profe con su cuenta, coordinación y resúmenes del lunes y del mes.',
       durations: [
         { months:1, ars:26000, usd:23, mpLink:'https://mpago.la/1e9L2MW', stripeLink:'', comparacion:'≈ una pizza grande al mes' },
         { months:3, ars:68000, usd:59, mpLink:'https://mpago.la/1hyyATj', stripeLink:'', comparacion:'≈ $750 por día', promo:'Oferta lanzamiento', promoNota:'Ideal para cerrar la temporada y comenzar la que viene. Incluye hasta enero.' },
@@ -7232,7 +7263,7 @@ function initInactividad(){
       // Pasaron más de 6 horas sin actividad: cerramos sesión.
       try{ localStorage.removeItem(CLAVE); }catch(e){}
       const sb = window.__sb || window.__sbClient;
-      if(sb){ try{ await sb.auth.signOut(); }catch(e){} }
+      if(sb){ try{ window.__boSaliendoAProposito = true; await sb.auth.signOut(); }catch(e){} }
       // Recargamos para volver a la pantalla de login limpia.
       try{ location.reload(); }catch(e){}
     }
@@ -7476,7 +7507,7 @@ async function guardarPerfil(userId, email, perfil){
         const { data: prof } = await sb.from('profiles').select('is_blocked').eq('id', session.user.id).maybeSingle();
         if(prof && prof.is_blocked){
           window.__clubIdCache=null; window.__clubIdCacheUser=null; window.__clubNombre=null;
-          await sb.auth.signOut();
+          window.__boSaliendoAProposito = true; await sb.auth.signOut();
           return;
         }
       }catch(e){}
@@ -7610,8 +7641,8 @@ form.addEventListener('submit', async (e) => {
       if(window.__cargarAlias) setTimeout(window.__cargarAlias, 950);
       if(window.__cargarNotificaciones) setTimeout(window.__cargarNotificaciones, 800);
     } else {
-      // Sin sesión (requiere confirmar email). Guardamos lo posible igual.
-      try{ await guardarPerfil((data.user && data.user.id), email, perfil); }catch(e){}
+      // Sin sesión (requiere confirmar email): los datos ya quedaron en la cuenta y la base arma el perfil sola.
+      // (Antes se intentaba guardar el perfil acá sin sesión y la base lo rechazaba.)
       showSuccess('Cuenta creada. Revisá tu email para confirmarla y después iniciá sesión.');
       setMode('signin');
     }
@@ -7652,7 +7683,7 @@ form.addEventListener('submit', async (e) => {
       const { data: prof } = await sb.from('profiles').select('is_blocked').eq('id', data.user.id).maybeSingle();
       if(prof && prof.is_blocked){
         window.__clubIdCache=null; window.__clubIdCacheUser=null; window.__clubNombre=null;
-        await sb.auth.signOut();
+        window.__boSaliendoAProposito = true; await sb.auth.signOut();
         showError('Tu cuenta fue suspendida. Contactá al administrador.');
         return;
       }
@@ -8291,7 +8322,7 @@ let clubId = null;
 })();
 
 // Versión publicada: se muestra abajo de las novedades (campanita). Cambiarla en cada subida.
-window.__BO_VERSION = '17/12 · BS';
+window.__BO_VERSION = '17/12 · BV';
   // Logo de BenchOne embebido (así sale siempre en imágenes y PDF, aunque no haya internet).
   window.__BO_LOGO_ICO = 'data:image/jpeg;base64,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';
   window.__boMarca = function(px){ px = px || 18; return '<span style="display:inline-flex;align-items:center;gap:' + Math.round(px*0.45) + 'px;white-space:nowrap;"><img src="' + window.__BO_LOGO_ICO + '" alt="" style="height:' + Math.round(px*2.8) + 'px;width:auto;border-radius:' + Math.round(px*0.3) + 'px;display:block;border:1px solid #33495E;">BENCHONE<span style="color:#E5342A;">·</span></span>'; };
@@ -16204,6 +16235,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         id:m.id, rival:soloTexto(m.rival), date:(/^\d{4}-\d{2}-\d{2}/.test(soloTexto(m.match_date)) ? m.match_date : ''), createdAt:soloTexto(m.created_at),
         competencia:soloTexto(m.competencia),
         condicion:soloTexto(m.condicion),
+        comentario:soloTexto(m.comentario),
         goalsFor:soloObjetos(m.goals_for), goalsAgainst:soloObjetos(m.goals_against),
         assists:soloObjetos(m.assists), cards:soloObjetos(m.cards),
         calls:(m.calls && typeof m.calls === 'object' && !Array.isArray(m.calls)) ? m.calls : {},
@@ -17400,7 +17432,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td class="mt-num"><span class="mt-fecha-badge">Partido ${idx+1}</span></td>
-      <td><input class="mt-rival-in" value="${escapeHtml(m.rival||'')}" placeholder="Escribí el rival"></td>
+      <td><div style="display:flex;align-items:center;"><input class="mt-rival-in" value="${escapeHtml(m.rival||'')}" placeholder="Escribí el rival">${(m.comentario||'').trim() ? `<span class="mt-cmt-ico" title="${escapeHtml(m.comentario)}">📝</span>` : ''}</div></td>
       <td class="mt-gf"><span class="${cls==='win'?'win':''}">${s.f}</span></td>
       <td class="mt-gc"><span class="${cls==='loss'?'loss':''}">${s.a}</span></td>
       <td class="mt-cond">
@@ -17714,10 +17746,61 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         saveMatchRow(m);
       };
     }
+    // Comentario del partido (lo escribe el DT; aparece en los resúmenes de coordinación)
+    const cmt = document.getElementById('mtComentario'), cmtSt = document.getElementById('mtComentarioSt');
+    if(cmt){
+      cmt.value = m.comentario || '';
+      if(cmtSt) cmtSt.textContent = '';
+      const soloMira = window.__puedeEditar && !window.__puedeEditar(catActual());
+      cmt.disabled = !!soloMira;
+      cmt.oninput = () => {
+        m.comentario = cmt.value;
+        if(cmtSt) cmtSt.textContent = 'Guardando…';
+        clearTimeout(saveTimers['cmt_' + m.id]);
+        saveTimers['cmt_' + m.id] = setTimeout(async () => {
+          try{
+            const { error } = await window.__sb.from('stat_matches').update({ comentario: (m.comentario || '').trim() || null }).eq('id', m.id);
+            if(error){
+              if(cmtSt) cmtSt.textContent = /comentario|column/i.test(error.message || '') ? 'Falta activar los comentarios (SQL 14)' : 'No se pudo guardar';
+              return;
+            }
+            if(cmtSt) cmtSt.textContent = 'Guardado ✓';
+          }catch(e){ if(cmtSt) cmtSt.textContent = 'Sin conexión: no se guardó'; }
+        }, 900);
+      };
+    }
+    pintarPartidoAnterior(m);
     renderGoals();
     document.getElementById('matchList').style.display = 'none';
     document.getElementById('matchDetail').style.display = 'block';
     window.scrollTo(0,0);
+  }
+
+  // Partido anterior contra el mismo rival (cualquier temporada): resultado y comentario, para preparar la revancha.
+  async function pintarPartidoAnterior(m){
+    const box = document.getElementById('mtPrevio'); if(!box) return;
+    box.innerHTML = '';
+    const rival = (m.rival || '').trim(); if(rival.length < 2) return;
+    const sb = window.__sb; const cid = window.__getClubId ? await window.__getClubId() : null; if(!sb || !cid) return;
+    try{
+      const cat = catActual();
+      let q = sb.from('stat_matches').select('id,match_date,temporada,goals_for,goals_against,comentario,condicion').eq('club_id', cid).ilike('rival', rival).neq('id', m.id);
+      q = cat ? q.eq('categoria', cat) : q.is('categoria', null);
+      let r = await q;
+      if(r.error) return;
+      const antes = (r.data || []).filter(x => !m.date || !x.match_date || x.match_date < m.date)
+        .sort((a, b) => String(b.match_date || '').localeCompare(String(a.match_date || '')));
+      if(!antes.length || (currentMatch && currentMatch.id !== m.id)) return;
+      const ult = antes[0];
+      const gf = Array.isArray(ult.goals_for) ? ult.goals_for.length : 0, gc = Array.isArray(ult.goals_against) ? ult.goals_against.length : 0;
+      const res = gf > gc ? 'Ganamos' : (gf < gc ? 'Perdimos' : 'Empatamos');
+      const fecha = ult.match_date ? ult.match_date.split('-').reverse().join('/') : 'sin fecha';
+      const lugar = ult.condicion === 'local' ? ' · de local' : (ult.condicion === 'visitante' ? ' · de visitante' : '');
+      box.innerHTML = '<div class="mt-prev"><div class="mt-prev-t">🔁 LA ÚLTIMA VEZ CONTRA ' + escapeHtml(rival.toUpperCase()) + '</div>'
+        + '<div><b>' + res + ' ' + gf + '-' + gc + '</b> · ' + escapeHtml(fecha) + lugar + (antes.length > 1 ? ' <span style="color:var(--muted);">(' + antes.length + ' partidos antes)</span>' : '') + '</div>'
+        + (ult.comentario ? '<div class="mt-prev-c">📝 ' + escapeHtml(ult.comentario) + '</div>' : '<div style="color:var(--muted);margin-top:4px;">Ese partido no tiene comentario.</div>')
+        + '</div>';
+    }catch(e){}
   }
 
   const fmtMinM = (s) => { s=Math.round(s||0); const mm=Math.floor(s/60),x=s%60; return String(mm).padStart(2,'0')+':'+String(x).padStart(2,'0'); };
@@ -23925,6 +24008,34 @@ try{
   // Exponer el cliente para que otras secciones (scouting, etc.) puedan usarlo.
   window.__sb = sb;
 
+  // ─── SESIÓN VENCIDA ───
+  // Si la sesión guardada vence (pasa sola con el tiempo), la app seguía abierta pero sin poder guardar:
+  // la base rechazaba todo. Ahora aparece un cartel para volver a entrar.
+  window.__boSesionVencida = function(){
+    try{
+      if(!document.body.classList.contains('editor-active') || document.getElementById('boSesionVencida')) return;
+      const d = document.createElement('div');
+      d.id = 'boSesionVencida';
+      d.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100000;width:min(92vw,520px);box-sizing:border-box;background:#7f1d1d;color:#fff;border:1px solid #f87171;border-radius:12px;padding:12px 14px;font:600 14px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center;';
+      d.innerHTML = '<span>🔒 Tu sesión se cerró. Volvé a entrar para que se guarden los cambios.</span>';
+      const bt = document.createElement('button');
+      bt.textContent = 'Entrar';
+      bt.style.cssText = 'background:#fff;color:#7f1d1d;border:0;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer;white-space:nowrap;';
+      bt.onclick = function(){ location.reload(); };
+      d.appendChild(bt);
+      document.body.appendChild(d);
+    }catch(e){}
+  };
+  try{
+    sb.auth.onAuthStateChange(function(ev, sesion){
+      if(ev === 'SIGNED_IN'){ window.__boSaliendoAProposito = false; const v = document.getElementById('boSesionVencida'); if(v) v.remove(); return; }
+      if(ev !== 'SIGNED_OUT' || window.__boSaliendoAProposito) return;
+      setTimeout(async function(){
+        try{ const s2 = await sb.auth.getSession(); if(!(s2 && s2.data && s2.data.session)) window.__boSesionVencida(); }catch(e){}
+      }, 1500);
+    });
+  }catch(e){}
+
   // ─── Interceptor global de "suscripción vencida" ───
   // Envolvemos .from() para que CUALQUIER escritura (insert/update/
   // upsert/delete) que falle por la regla de suscripción muestre el
@@ -24011,7 +24122,19 @@ try{
                 }
                 // Si igual no se pudo guardar, se avisa: antes la app seguía como si nada y el cambio se perdía en silencio.
                 if(noLlego(res) && !GUARDADO_SIN_AVISO[tabla]) avisarNoGuardado();
-                if(tabla !== 'section_usage' && tabla !== 'app_sessions') anotar('guardado', tabla, metodo, res);
+                // Rechazo de permisos SIN sesión: la sesión venció (pasa sola con el tiempo). Se intenta renovarla y,
+                // si se puede, se repite el guardado (la base lo rechazó, así que no se duplica nada). Si no, se avisa.
+                if(res && res.error && (res.error.code === '42501' || res.status === 401)){
+                  try{
+                    const ses = await sb.auth.getSession();
+                    if(!(ses && ses.data && ses.data.session)){
+                      const rf = await sb.auth.refreshSession();
+                      if(rf && rf.data && rf.data.session){ res = await enviar(); }
+                      else if(window.__boSesionVencida){ window.__boSesionVencida(); res.__sesion = true; }
+                    }
+                  }catch(e){}
+                }
+                if(tabla !== 'section_usage' && tabla !== 'app_sessions' && !(res && res.__sesion)) anotar('guardado', tabla, metodo, res);
                 try{
                   if(res && res.error && window.__esErrorSuscripcion) window.__esErrorSuscripcion(res.error);
                 }catch(e){}
@@ -24690,7 +24813,7 @@ try{
     document.getElementById('payBlockBtn').addEventListener('click', ()=> openPlansModal());
     document.getElementById('payBlockLogout').addEventListener('click', async ()=>{
       window.__clubIdCache=null; window.__clubIdCacheUser=null; window.__clubNombre=null;
-      try{ await sb.auth.signOut(); }catch(e){}
+      try{ window.__boSaliendoAProposito = true; await sb.auth.signOut(); }catch(e){}
       location.reload();
     });
   }
@@ -24982,7 +25105,7 @@ if(window.__currentUserEmail){
 
 document.getElementById('logoutBtn').addEventListener('click', async () => {
   window.__clubIdCache = null; window.__clubIdCacheUser = null; window.__clubNombre = null;
-  if(sb){ try{ await sb.auth.signOut(); }catch(e){} }
+  if(sb){ try{ window.__boSaliendoAProposito = true; await sb.auth.signOut(); }catch(e){} }
   window.__currentUserEmail = null;
   // recargar deja el editor en estado limpio y muestra el login de nuevo
   window.location.reload();
@@ -30244,12 +30367,37 @@ async function exportarGrupoOrdenado(nombre, clips){
         pintarCopias(body.querySelector('#clbCopias'));
       } else if(s === 'actividad'){
         if(window.__boActividad) window.__boActividad(body);
-      } else if(s === 'coord'){
-        if(window.__boCoordinacion) window.__boCoordinacion(body);
       } else {
-        if(window.__boEquipoClub) window.__boEquipoClub(body);
-        else body.innerHTML = '<p class="clb-muted">Próximamente.</p>';
+        body.dataset.turno = s;
+        body.innerHTML = '<p class="clb-muted">Cargando…</p>';
+        (window.__boEquipoEstado ? window.__boEquipoEstado() : Promise.resolve(null)).then(ok => {
+          if(!body.isConnected || body.dataset.turno !== s) return;
+          if(ok === false){ sinPackClub(body); return; }
+          if(s === 'coord'){ if(window.__boCoordinacion) window.__boCoordinacion(body); }
+          else if(window.__boEquipoClub) window.__boEquipoClub(body);
+          else body.innerHTML = '<p class="clb-muted">Próximamente.</p>';
+        });
       }
+    }
+    // Sin pack Club: se explica qué incluye y cómo conseguirlo
+    function sinPackClub(cont){
+      const dueno = (window.__miRol || 'owner') === 'owner';
+      const P = window.__PAY || {};
+      const wa = 'https://wa.me/' + (P.whatsapp || '5491164517593') + '?text=' + encodeURIComponent('Hola! Quiero el pack Club de BenchOne para trabajar con todo el cuerpo técnico.');
+      cont.innerHTML = '<div class="clb-pack">'
+        + '<div class="clb-pack-t">👥 El equipo del club es del <b>pack Club</b></div>'
+        + (dueno
+          ? '<p class="clb-txt">Con el pack Club activo podés trabajar con todo el cuerpo técnico en la misma app:</p>'
+            + '<ul class="clb-pack-l"><li>Invitar a cada profe con su cuenta: <b>edita solo sus categorías</b> y ve las demás.</li>'
+            + '<li>Sumar a la <b>coordinación</b>, que mira todo sin cambiar nada.</li>'
+            + '<li><b>Resumen del fin de semana</b> cada lunes 9:00 e <b>informe mensual</b> el día 1, en PDF.</li>'
+            + '<li>Registro de cambios: quién cargó qué y cuándo.</li></ul>'
+            + '<div class="clb-pack-b">' + (window.__openPlansModal ? '<button class="clb-b clb-main" id="clbVerPacks">Ver packs</button>' : '')
+            + '<a class="clb-b" target="_blank" href="' + wa + '">💬 Consultar por WhatsApp</a></div>'
+          : '<p class="clb-txt">Este club no tiene el pack Club activo, así que por ahora no podés ver ni cargar sus datos. Avisale al administrador del club para que lo active o lo renueve.</p>')
+        + '</div>';
+      const vp = cont.querySelector('#clbVerPacks');
+      if(vp) vp.addEventListener('click', () => { const o = document.getElementById('clubPanel'); if(o) o.remove(); window.__openPlansModal(); });
     }
     // El panel de coordinación (resúmenes e informes) lo ven solo el administrador y la coordinación
     const esJefe = ['owner','coordinador','lectura'].includes(window.__miRol || 'owner');
@@ -30258,6 +30406,29 @@ async function exportarGrupoOrdenado(nombre, clips){
     ir(seccion || ((window.__miRol === 'coordinador' || window.__miRol === 'lectura') ? 'coord' : 'equipo'));
   }
   window.__abrirPanelClub = abrir;
+
+  // Profe o coordinador invitado a un club que no tiene el pack Club: se le avisa una vez por sesión.
+  let avisadoSinPack = false;
+  setInterval(async () => {
+    try{
+      if(avisadoSinPack || !document.body.classList.contains('editor-active')) return;
+      const rol = window.__miRol; if(!rol) return;
+      if(rol === 'owner'){ avisadoSinPack = true; return; }
+      const ok = window.__boEquipoEstado ? await window.__boEquipoEstado() : null;
+      if(ok === null) return;
+      avisadoSinPack = true;
+      if(ok) return;
+      if(document.getElementById('boSinPack')) return;
+      const ov = document.createElement('div'); ov.className = 'cloud-modal-overlay'; ov.id = 'boSinPack';
+      ov.innerHTML = '<div class="cloud-modal clb-modal"><div class="cloud-modal-head"><h3>🔒 Club sin pack Club</h3><button class="cloud-close">✕</button></div>'
+        + '<div class="clb-body"><p class="clb-txt">Este club no tiene el <b>pack Club</b> activo, así que por ahora no podés ver ni cargar sus datos.</p>'
+        + '<p class="clb-txt">Avisale al administrador del club para que lo active o lo renueve. Apenas lo haga, entrás de nuevo y está todo como lo dejaste.</p>'
+        + '<button class="clb-b clb-main" id="boSinPackOk">Entendido</button></div></div>';
+      document.body.appendChild(ov);
+      const cerrar = () => ov.remove();
+      ov.querySelector('.cloud-close').onclick = cerrar; ov.querySelector('#boSinPackOk').onclick = cerrar;
+    }catch(e){}
+  }, 3000);
 
   const css = document.createElement('style');
   css.textContent = '.clb-modal{max-width:560px;}'
@@ -30271,7 +30442,11 @@ async function exportarGrupoOrdenado(nombre, clips){
     + '.clb-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:13.5px;}'
     + '.clb-b{background:var(--panel-2);border:1px solid var(--line);color:var(--chalk);border-radius:8px;padding:8px 12px;font-family:Oswald,sans-serif;font-size:13px;cursor:pointer;white-space:nowrap;}'
     + '.clb-b.clb-main{width:100%;background:#389BD6;border-color:#389BD6;color:#fff;font-size:14px;padding:10px;}'
-    + '.clb-b:disabled{opacity:.6;}';
+    + '.clb-b:disabled{opacity:.6;}'
+    + '.clb-pack{border:1px solid #E6AF46;background:linear-gradient(180deg,rgba(230,175,70,0.12),transparent);border-radius:12px;padding:16px;}'
+    + '.clb-pack-t{font-family:Oswald,sans-serif;font-size:17px;margin-bottom:8px;}.clb-pack-t b{color:#E6AF46;font-weight:600;}'
+    + '.clb-pack-l{margin:0 0 14px;padding-left:18px;font-size:13.5px;line-height:1.55;}.clb-pack-l li{margin-bottom:4px;}'
+    + '.clb-pack-b{display:flex;flex-direction:column;gap:8px;}.clb-pack-b a.clb-b{text-align:center;text-decoration:none;}';
   document.head.appendChild(css);
 
   function ponerBoton(){
@@ -30362,7 +30537,7 @@ async function exportarGrupoOrdenado(nombre, clips){
       e.currentTarget.disabled = true;
       const rr = await sb.rpc('crear_invitacion', { p_club:id, p_rol:rol, p_categorias:cats, p_nombre:nombre || null });
       e.currentTarget.disabled = false;
-      if(rr.error){ aviso('No se pudo crear: ' + rr.error.message); return; }
+      if(rr.error){ aviso('No se pudo crear: ' + window.__boLimpiarError(rr.error.message)); return; }
       const txt = msjInvitacion(nombre, rr.data);
       inv.querySelector('#eqLink').innerHTML = '<div class="eq-linkbox"><div class="eq-link">' + esc(linkDe(rr.data)) + '</div>'
         + '<div class="eq-acc"><button class="clb-b" id="eqCopy">📋 Copiar</button><a class="clb-b eq-wa" target="_blank" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">💬 Mandar por WhatsApp</a></div>'
@@ -30687,8 +30862,14 @@ async function exportarGrupoOrdenado(nombre, clips){
   async function datos(sem){
     const sb = window.__sb; const clubId = window.__getClubId ? String(await window.__getClubId() || '') : '';
     if(!sb || !clubId) return null;
+    const COLS_P = 'id,categoria,rival,match_date,goals_for,goals_against,cards,condicion,calls,invitados,assists';
+    const leerPartidos = async () => {
+      let r = await sb.from('stat_matches').select(COLS_P + ',comentario').eq('club_id', clubId).gte('match_date', sem.desde).lte('match_date', sem.hasta);
+      if(r.error && /comentario/i.test(r.error.message || '')) r = await sb.from('stat_matches').select(COLS_P).eq('club_id', clubId).gte('match_date', sem.desde).lte('match_date', sem.hasta);
+      return r;
+    };
     const [rm, rp, re, rc] = await Promise.all([
-      sb.from('stat_matches').select('id,categoria,rival,match_date,goals_for,goals_against,cards,condicion,calls,invitados,assists').eq('club_id', clubId).gte('match_date', sem.desde).lte('match_date', sem.hasta),
+      leerPartidos(),
       sb.from('players').select('id,name,categoria,position,temporada,archivado').eq('club_id', clubId),
       sb.rpc('equipo_club', { p_club:clubId }),
       sb.from('clubs').select('name').eq('id', clubId).maybeSingle()
@@ -30714,6 +30895,7 @@ async function exportarGrupoOrdenado(nombre, clips){
       const calls = (m.calls && typeof m.calls === 'object' && !Array.isArray(m.calls)) ? m.calls : {};
       (Array.isArray(m.invitados) ? m.invitados : []).forEach(inv => { if(inv && inv.id && inv.name) nom[inv.id] = nom[inv.id] || inv.name; });
       return { cat:m.categoria, rival:m.rival || 'Rival', fecha:m.match_date, cond:m.condicion, gf:gf.length, gc:golesRival, goleadores:cuenta(gf), minutos, rf, rc, calls,
+        comentario: (typeof m.comentario === 'string' ? m.comentario.trim() : ''),
         golesPorJug: gf.map(x => nom[x && x.player_id]).filter(Boolean),
         asistPorJug: (Array.isArray(m.assists) ? m.assists : []).map(x => nom[x && x.player_id]).filter(Boolean), tarjetasPorJug: cs.map(c => ({ n:nom[c && c.player_id], t:c && c.type })).filter(x => x.n),
         amarillas:cuenta(cs.filter(c => c && c.type === 'amarilla')), rojas:cuenta(cs.filter(c => c && c.type === 'roja')), sinDatos };
@@ -30755,6 +30937,7 @@ async function exportarGrupoOrdenado(nombre, clips){
       if(p.amarillas.length) ext.push('🟨 ' + p.amarillas.join(', '));
       if(p.rojas.length) ext.push('🟥 ' + p.rojas.join(', '));
       if(ext.length) L.push('   ' + ext.join(' · '));
+      if(p.comentario) L.push('   📝 _' + p.comentario.replace(/\s*\n+\s*/g, ' ') + '_');
       if(p.minutos.length) L.push('   ⏱ ' + p.minutos.map(x => x.n + ' ' + x.min + '′').join(', '));
     });
     if(d.sinPartido.length) L.push('', '💤 Sin partido: ' + d.sinPartido.map(catL).join(', '));
@@ -30777,6 +30960,7 @@ async function exportarGrupoOrdenado(nombre, clips){
             + (p.rf != null ? '<div class="rs-x">🎯 Remates al arco: <b>' + p.rf + '</b> a favor · <b>' + p.rc + '</b> en contra</div>' : '')
             + (p.goleadores.length ? '<div class="rs-x">⚽ ' + esc(p.goleadores.join(', ')) + '</div>' : '')
             + (p.amarillas.length || p.rojas.length ? '<div class="rs-x">' + (p.amarillas.length ? '🟨 ' + esc(p.amarillas.join(', ')) : '') + (p.rojas.length ? ' 🟥 ' + esc(p.rojas.join(', ')) : '') + '</div>' : '')
+            + (p.comentario ? '<div class="rs-cmt">📝 ' + esc(p.comentario) + '</div>' : '')
             + (p.minutos.length ? '<details class="rs-min"><summary>⏱ Minutaje (' + p.minutos.length + ')</summary><div class="rs-min-l">' + p.minutos.map(x => { const bajo = !x.arq && x.min < d.umbral(p.cat); return '<span class="rs-mn' + (bajo ? ' bajo' : '') + '">' + esc(x.n) + (x.arq ? ' 🧤' : '') + ' <b>' + x.min + '′</b></span>'; }).join('') + '</div></details>' : '<div class="rs-x clb-muted">⏱ sin minutaje cargado</div>'))
         + '</div>';
     }).join('');
@@ -30819,6 +31003,7 @@ async function exportarGrupoOrdenado(nombre, clips){
     const rol = window.__miRol; if(!rol) return false;
     if(!['owner','coordinador','lectura'].includes(rol)) return true;
     const ahora = new Date(); if(ahora.getDay() !== 1 || ahora.getHours() < 9) return true;
+    if(window.__boEquipoEstado && await window.__boEquipoEstado() === false) return true;
     if(document.querySelector('.boa-cartel-fondo, .plans-overlay, #boBienvenida, #clubPanel')) return false;
     const sem = semana(0); const clave = 'bo_resumen_visto_' + sem.desde;
     try{ if(localStorage.getItem(clave)) return true; }catch(e){}
@@ -30847,6 +31032,7 @@ async function exportarGrupoOrdenado(nombre, clips){
     + '.rs-top{display:flex;gap:6px;align-items:baseline;}.rs-f{margin-left:auto;color:var(--muted);font-size:12px;}'
     + '.rs-res{margin-top:3px;}.rs-score{font-family:Oswald,sans-serif;font-size:18px;margin-right:4px;}'
     + '.rs-x{color:#C7D4E0;font-size:12.5px;margin-top:2px;}.rs-warn{color:#E6AF46;}'
+    + '.rs-cmt{margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(230,175,70,0.10);border:1px solid rgba(230,175,70,0.35);color:#F2E3C2;font-size:12.5px;line-height:1.4;font-style:italic;white-space:pre-wrap;}'
     + '.rs-alerta{background:rgba(229,52,42,0.12);border:1px solid rgba(229,52,42,0.5);border-radius:10px;padding:8px 11px;font-size:12.5px;margin-top:10px;line-height:1.45;}'
     + '.rs-min{margin-top:5px;font-size:12.5px;}.rs-min summary{cursor:pointer;color:#9FD0EE;}'
     + '.rs-min-l{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}'
@@ -30905,6 +31091,7 @@ async function exportarGrupoOrdenado(nombre, clips){
   .pdf-row:last-child{border-bottom:none;}
   .pdf-row > .pdf-chip{justify-self:start;}
   .pdf-row .rv b{font-size:13px;}.pdf-row .rv small{display:block;color:#8CA2B3;font-size:10.5px;margin-top:2px;}
+  .pdf-row .rv .pdf-cmt{display:block;margin-top:5px;padding:5px 8px;border-radius:6px;background:rgba(230,175,70,0.12);border-left:3px solid #E6AF46;color:#EDE0C4;font-size:10.5px;line-height:1.35;font-style:italic;}
   .pdf-row .dt{color:#8CA2B3;font-size:10.5px;text-align:right;}
   .pdf-res{display:inline-block;width:100%;text-align:center;border-radius:8px;padding:4px 0;font-family:Oswald,Arial,sans-serif;font-size:17px;font-weight:700;color:#fff;}
   .pdf-res.g{background:#1F9D5B;}.pdf-res.e{background:#B7862A;}.pdf-res.p{background:#C9342C;}.pdf-res.nd{background:#3B4E60;font-size:10px;padding:7px 0;}
@@ -31029,9 +31216,11 @@ async function exportarGrupoOrdenado(nombre, clips){
     }
     const filasRes = d.partidos.map(p => '<div class="pdf-row" style="--cc:' + colorCat(p.cat) + ';"><span class="pdf-chip">' + esc(catL(p.cat)) + '</span>'
       + '<span class="rv"><b>vs ' + esc(p.rival) + '</b>' + (cond(p.cond) ? ' <span style="color:#8CA2B3;">(' + cond(p.cond) + ')</span>' : '')
-      + '<small>' + esc(fd(p.fecha)) + (p.goleadores.length ? ' · ⚽ ' + esc(p.goleadores.join(', ')) : '') + (p.amarillas.length ? ' · 🟨 ' + esc(p.amarillas.join(', ')) : '') + (p.rojas.length ? ' · 🟥 ' + esc(p.rojas.join(', ')) : '') + '</small></span>'
+      + '<small>' + esc(fd(p.fecha)) + (p.goleadores.length ? ' · ⚽ ' + esc(p.goleadores.join(', ')) : '') + (p.amarillas.length ? ' · 🟨 ' + esc(p.amarillas.join(', ')) : '') + (p.rojas.length ? ' · 🟥 ' + esc(p.rojas.join(', ')) : '') + '</small>'
+      + (p.comentario ? '<em class="pdf-cmt">📝 ' + esc(p.comentario.length > 220 ? p.comentario.slice(0, 217) + '…' : p.comentario) + '</em>' : '') + '</span>'
       + '<span class="pdf-res ' + clRes(p) + '">' + (p.sinDatos ? 'SIN CARGAR' : p.gf + '-' + p.gc) + '</span><span class="dt">' + (d.dtDe(p.cat) ? 'DT ' + esc(d.dtDe(p.cat)) : '') + '</span></div>');
-    for(let i = 0; i < filasRes.length; i += 8) agregar('<div class="pdf-box pdf-res-l">' + filasRes.slice(i, i + 8).join('') + '</div>' + (i + 8 >= filasRes.length && d.sinPartido.length ? '<div class="pdf-note">Sin partido: ' + esc(d.sinPartido.map(catL).join(', ')) + '</div>' : ''));
+    const porCaja = d.partidos.some(p => p.comentario) ? 5 : 8;
+    for(let i = 0; i < filasRes.length; i += porCaja) agregar('<div class="pdf-box pdf-res-l">' + filasRes.slice(i, i + porCaja).join('') + '</div>' + (i + porCaja >= filasRes.length && d.sinPartido.length ? '<div class="pdf-note">Sin partido: ' + esc(d.sinPartido.map(catL).join(', ')) + '</div>' : ''));
 
     // ── 2) REMATES AL ARCO: nosotros vs ellos ──
     const conRem = d.partidos.filter(p => p.rf != null);
@@ -31231,6 +31420,7 @@ async function exportarGrupoOrdenado(nombre, clips){
     const rol = window.__miRol; if(!rol) return false;
     if(!['owner','coordinador','lectura'].includes(rol)) return true;
     const h = new Date(); if(h.getDate() > 3 || h.getHours() < 9) return true;
+    if(window.__boEquipoEstado && await window.__boEquipoEstado() === false) return true;
     if(document.querySelector('.boa-cartel-fondo, .plans-overlay, #boBienvenida, #clubPanel, #boResumenLunes')) return false;
     const m = mes(0), clave = 'bo_informe_mes_' + m.desde;
     try{ if(localStorage.getItem(clave)) return true; }catch(e){}
