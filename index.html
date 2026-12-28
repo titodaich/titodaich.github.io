@@ -1581,6 +1581,13 @@ button.zc-cel:hover,button.zc-cel:active{background:rgba(56,155,214,0.22);color:
 .prf-fila .evp-av{width:30px;height:30px;font-size:11px;flex:none;}
 .prf-fila .prf-nom{flex:1;min-width:0;}
 .prf-del{background:transparent;border:1px solid var(--line);color:var(--danger,#e5342a);border-radius:8px;width:34px;height:34px;cursor:pointer;flex:none;}
+.per-sel{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-left:auto;margin-right:8px;}
+.per-op{background:transparent;border:none;color:var(--muted);font-size:12px;font-weight:700;padding:6px 10px;cursor:pointer;white-space:nowrap;}
+.per-op.on{background:var(--accent-2,#389bd6);color:#fff;}
+@media (max-width:640px){ .per-sel{order:3;width:100%;margin:8px 0 0;} .per-op{flex:1;} }
+.evp-cuats.evp-n3{grid-template-columns:1fr 1fr 1fr;}
+.evp-n3 .evp-cuat-h{flex-direction:column;align-items:flex-start;gap:2px;}
+@media (max-width:900px){ .evp-cuats.evp-n3{grid-template-columns:1fr;} }
 /* Evaluaciones de varios profes (promocionales) */
 .evp-tag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(56,155,214,.15);color:var(--accent-2,#389bd6);border:1px solid rgba(56,155,214,.35);border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:2px;}
 .evp-cuats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px;}
@@ -4735,6 +4742,110 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .pl-wa-ico{width:22px;height:22px;margin-right:8px;flex:none;}
 .pl-medida-btn{background:#25D366 !important;color:#fff !important;box-shadow:0 6px 18px rgba(37,211,102,.28);display:flex !important;align-items:center;justify-content:center;white-space:nowrap;}
 .pl-medida-btn:hover{background:#1ebe5a !important;}
+
+/* ═══ PROFE · TESTS ═══ */
+.pft-filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.pft-f{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12.5px;cursor:pointer;}
+.pft-f.on{background:var(--accent-2,#389bd6);border-color:var(--accent-2,#389bd6);color:#fff;font-weight:700;}
+.pft-carr{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+.pft-tc{flex:0 0 168px;text-align:left;border:1px solid var(--line);background:var(--panel-2,#0f1925);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;color:var(--chalk,#e8eef5);cursor:pointer;position:relative;}
+.pft-tc.on{border-color:var(--accent-2,#389bd6);background:rgba(56,155,214,.13);box-shadow:0 0 0 1px var(--accent-2,#389bd6) inset;}
+.pft-tc b{font-size:14.5px;line-height:1.2;}
+.pft-tc-f{font:700 10px/1 'JetBrains Mono',monospace;letter-spacing:1px;color:var(--muted);}
+.pft-tc-k{font-size:11px;font-weight:700;}
+.pft-tc-n{position:absolute;right:10px;top:9px;font:700 10px/1 'JetBrains Mono',monospace;color:var(--muted);}
+.pft-add{flex:0 0 104px;align-items:center;justify-content:center;border:1px dashed var(--accent,#e5342a);color:#ff6b62;font-weight:800;font-size:14px;background:transparent;}
+.pft-vacio{text-align:center;border:1px dashed var(--line);border-radius:16px;padding:34px 18px;max-width:560px;margin:10px auto;}
+.pft-vacio-ico{font-size:40px;margin-bottom:6px;}
+.pft-vacio p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:8px 0 16px;}
+.pft-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.pft-hd h3{font-family:'Oswald',sans-serif;font-size:22px;letter-spacing:.3px;margin:0;}
+.pft-hd p{color:var(--muted);font-size:13px;margin:4px 0 0;line-height:1.4;}
+.pft-acc{display:flex;gap:6px;flex-wrap:wrap;}
+.pft-desc{background:var(--panel-2,#0f1925);border:1px solid var(--line);border-left:3px solid var(--accent-2,#389bd6);border-radius:10px;padding:10px 12px;margin-bottom:12px;}
+.pft-desc b{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);}
+.pft-desc p{margin:5px 0 0;font-size:13.5px;line-height:1.5;color:var(--chalk,#e8eef5);}
+.pft-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+.pft-tile{background:var(--panel-2,#0f1925);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0;}
+.pft-tile small{display:block;font:700 9.5px/1.2 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);}
+.pft-tile b{display:block;font-family:'Oswald',sans-serif;font-size:25px;margin-top:6px;line-height:1.05;}
+.pft-tile i{display:block;font-style:normal;color:var(--muted);font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pft-oro{color:#E6AF46;}
+.pft-up{color:#4cc980;font-weight:800;}.pft-dn{color:#e5534b;font-weight:800;}.pft-eq{color:var(--muted);font-weight:800;}
+.pft-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start;}
+.pft-col2{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.pft-card{background:var(--panel,#121d2b);border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0;}
+.pft-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;}
+.pft-ch b{font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;}
+.pft-ch span{font-size:11px;color:var(--muted);}
+.pft-rk{display:flex;align-items:center;gap:9px;width:100%;background:transparent;border:none;border-radius:9px;padding:5px 4px;color:inherit;cursor:pointer;text-align:left;}
+.pft-rk:hover,.pft-rk.sel{background:rgba(56,155,214,.10);}
+.pft-pos{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.06);color:var(--muted);flex:none;}
+.pft-m1{background:#E6AF46;color:#1a1306;}.pft-m2{background:#b9c4cf;color:#11161c;}.pft-m3{background:#c98a55;color:#1b1006;}
+.pft-nm{width:110px;font-size:14px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pft-br{flex:1;height:16px;border-radius:6px;background:rgba(255,255,255,.06);position:relative;overflow:hidden;min-width:40px;}
+.pft-br em{position:absolute;left:0;top:0;bottom:0;border-radius:6px;}
+.pft-b1{background:linear-gradient(90deg,#2f9e63,#4cc980);}.pft-b2{background:linear-gradient(90deg,#b8862f,#E6AF46);}.pft-b3{background:linear-gradient(90deg,#a63a33,#e5534b);}
+.pft-gh{position:absolute;top:3px;bottom:3px;width:3px;margin-left:-1px;border-radius:2px;background:#fff;opacity:.6;}
+.pft-v{width:50px;text-align:right;font-weight:800;font-size:15px;flex:none;}
+.pft-e{width:60px;text-align:right;font-size:12px;flex:none;white-space:nowrap;}
+.pft-leg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:8px;}
+.pft-leg i{width:3px;height:11px;background:#fff;opacity:.6;border-radius:2px;display:inline-block;}
+.pft-leg2{display:flex;gap:12px;font-size:11px;color:var(--muted);margin-top:6px;flex-wrap:wrap;}
+.pft-leg2 i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+.pft-sin{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+.pft-sin span{border:1px dashed rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;}
+.pft-svg{width:100%;height:auto;display:block;}
+.pft-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pft-chip{font-size:11px;font-weight:700;border:1px solid;border-radius:20px;padding:3px 9px;white-space:nowrap;}
+.pft-chip.pft-up{border-color:#4cc980;}.pft-chip.pft-dn{border-color:#e5534b;}
+.pft-oro-b{color:#E6AF46;border-color:#E6AF46;}
+/* modal */
+.pft-modal{max-width:520px;width:100%;display:flex;flex-direction:column;max-height:92vh;font-family:-apple-system,'Segoe UI',Inter,Roboto,Arial,sans-serif;color:var(--chalk,#e8eef5);}
+.pft-modal button,.pft-modal input,.pft-modal select,.pft-modal textarea{font-family:inherit;}
+.pft-form,.pft-pie{padding-left:14px !important;padding-right:14px !important;}
+.pft-form{overflow-y:auto;padding:2px 2px 8px;display:flex;flex-direction:column;gap:10px;}
+.pft-form label{display:flex;flex-direction:column;gap:5px;font:700 10.5px/1 'JetBrains Mono',monospace;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);}
+.pft-form .cuarteto-input{font-size:15px;line-height:1.3;font-weight:400;font-family:inherit;text-transform:none;letter-spacing:0;color:var(--chalk,#e8eef5);width:100%;}
+.pft-r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pft-mejor{display:flex;gap:6px;}
+.pft-mejor button{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;padding:9px;font-size:13.5px;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:0;}
+.pft-mejor button.on{background:var(--accent-2,#389bd6);border-color:var(--accent-2,#389bd6);color:#fff;}
+.pft-auto{display:flex;gap:8px;align-items:flex-start;background:rgba(76,201,128,.10);border:1px solid rgba(76,201,128,.35);border-radius:10px;padding:9px 11px;font-size:12.5px;color:#bfeccf;line-height:1.4;}
+.pft-jl{display:flex;flex-direction:column;}
+.pft-j{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);}
+.pft-j.no{opacity:.65;}
+.pft-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1f3a55;color:#9fd0f3;font-size:11px;font-weight:800;flex:none;}
+.pft-jn{flex:1;min-width:0;display:flex;flex-direction:column;}
+.pft-jn b{color:var(--chalk,#e8eef5);font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pft-jn small{font-size:11px;color:var(--muted);}
+.pft-nohizo{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;height:38px;min-width:38px;padding:0 8px;font-size:12px;cursor:pointer;flex:none;}
+.pft-nohizo.on{color:#e5534b;border-color:rgba(229,83,75,.5);}
+.pft-in{width:92px;height:42px;flex:none;text-align:right;background:var(--bg,#0b141f);border:1px solid var(--line);border-radius:9px;padding:0 11px;color:var(--chalk,#e8eef5);font-size:17px;font-weight:800;}
+.pft-in:focus{outline:none;border-color:var(--accent-2,#389bd6);box-shadow:0 0 0 3px rgba(56,155,214,.25);}
+.pft-in:disabled{background:transparent;}
+.pft-nota{font-size:11.5px;color:var(--muted);margin:2px 0 0;}
+.pft-pie{display:flex;gap:8px;justify-content:flex-end;padding-top:10px;padding-bottom:12px;border-top:1px solid var(--line);}
+.pft-pie .primary{flex:1;color:#fff !important;font-weight:800;}
+.pft-form .cuarteto-input{font-family:-apple-system,'Segoe UI',Inter,Roboto,Arial,sans-serif !important;}
+@media (max-width:900px){
+  .pft-grid{grid-template-columns:1fr;}
+  .pft-col2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+}
+@media (max-width:640px){
+  .pft-tiles{grid-template-columns:1fr 1fr;gap:8px;}
+  .pft-tile b{font-size:21px;}
+  .pft-col2{display:flex;}
+  .pft-nm{width:84px;font-size:13px;}
+  .pft-v{width:44px;font-size:14px;}
+  .pft-e{width:50px;font-size:11px;}
+  .pft-hd h3{font-size:19px;}
+  .pft-acc{width:100%;}
+  .pft-acc .btn{flex:1;}
+  .pft-tc{flex-basis:150px;}
+  .pf-vistas .pf-vista{font-size:12px;padding:8px 4px;}
+  .pft-modal{max-height:100vh;height:100%;border-radius:0;}
+}
 </style>
 </head>
 <body>
@@ -8522,7 +8633,7 @@ let clubId = null;
 })();
 
 // Versión publicada: se muestra abajo de las novedades (campanita). Cambiarla en cada subida.
-window.__BO_VERSION = '28/12 · EVP2';
+window.__BO_VERSION = '28/12 · TST2';
   // Logo de BenchOne embebido (así sale siempre en imágenes y PDF, aunque no haya internet).
   window.__BO_LOGO_ICO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACiAJYDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4lYHPLE0znvUpOOpFRMSx6V2HIKKXNNzg9KWgBe1Ki73xnFNz7VIoAIODQAhT3o2gdTVq0sb/AFGR006xubt0G5xBEXKj3xV2Xwr4gXTWupdJvouyRfZ3Lv8Ahjge5qblWRX03S5dQJk3CK3U4MrDOT6KO5/St+Hw1oEqeW+oarDLj/WGGJ0/FdwOPxo0XTZjptvYySC0uDGVAm+TZIQcBs9PmwCT0zXF/YPEun66qyWmow3YcB/Ojdec/wAWeCP0ptqNtASvc2tY0K80a5jWfZNbzAtBdw5McwHBwSAQw4ypwRkZ6gnO2/Su+ube61Lwpe2EUMtyRJFPCkSFyjhthYAcgFGIJ9lz0Fc7P4P8VwsA3hvVWUjKvHau6sPUECm1ZiWqMQqOwo24q1d2N7YXIt9Qsrm0mK7xHcRNGxB6HDAHHB5qAgdwaQDCOKMe4p3HpR+BoEJj3oCg9zSg89KcM+lADfL9zRUm72ooAp2+2fUI4G6HJOPQDNdAJLC3hHm2GmYzgNLAp/UmuX0slvEUYP8Acb+VbGvWaS6fYyEcmWUH8BHj+Zoi9GymrNI0Rqml7Sh0/QSP732dM/zpU1DS/wCKx0LHobeP/GuUGnwZ5QU4abARnaB7YpXfYLLudeNQ0QEH7B4fPqDAn+NNl1DRjExTT9BBx0EKf41yn9mW3cD8qhmsIVX5UH5UNvsPTubmhymW5viqxhN4wsYwvTtW0dvcCuK0zUv7LE0f2ZpN7A5VsYxV/wD4Sj1sJP8Av5/9aiM0lqDg2zpvMO7AHFTm4cxiNncqvCqWJA+g7Vyn/CVKDxp0g/7aD/CgeKk3ZOnyn6SD/Cq9pEXIzr43GOnQ8VcjnONoYrnpiuLHjBQuBpcn180f4U9PGOG/5Bkp9vMH+FNVI9xODOw1eW1S50H+0EtLiLyZz/pQDL/rvc043/horhdI8Mcd/IT/ABrk9Su4/EVpYtNatB9mSRdrOG3bn3Z6celZraPaE4Ea/XFJvXRAkehC+8LmPnS/C+f+uEf/AMVUyX/hMKFOkeFSfVoE/wDiq82XR7UDmNfyp66RZ/8APJT+FHM+wWXc9Ge58KyABdJ8LLz/AAxIP/ZquQW/hy5hPleHtBmQ/KTHER+TKwIPuDmvLjpFmBxEv5V0fw/hS3vtViBIRfKYL2z81OMtbNCa0vczPE+nQ6N4ouLG1lla3wk0XmNllV0DhWPcjOM98Z70VY8dOW8aynbgfZrf/wBFLRSe4HL6Tz4kjx/db+VdLrCbdDsHPeecf+Oxf41zejD/AIqaPn+F/wCVdPrjg6LYRgHieck/VYv8KUPhZUt0YQwTTsnoDUbEj7o57VUtdev7C4ZPPlWBjyiMRg+opXS3BJvYvZPANG3fxg4rUh1K7ljV1vp2UjIPmtz+tW49Sv1OPt1z/wB/W/xrX2d+pnznOi1j3Elf0pRBH2UY+ldUmpX5AzfXP/f1v8asJqeog8Xtz/39P+NP2K7h7RnHNbxkcIPypq20Weg+mK7satqZGP7Quv8Av63+NOTVb/I/0+5P/bVv8afsPMXtWcQLaPGNgxTlht1fqmfqK7v+1NRYYOoXJHT/AFrf41ImpX3l7GumdTwVlAkB+oYGj2PmHtTjFTYcfpTgOpFdZJb6NcqRe6asLnpcWB8ph7lD8jfTC/UVk6no0thGLqC5S6sWbYtyildrH+B0PKN6DJB7E84mUHEammZJz0q9Zac+oKUtHDToC8kbELhB/GD6Dv6dee0MMMDo0lxPsRSBtQZdvp6fU8Ui3Bjh8qEGMF95YHDEj7uT7dvfmnFJay2IqOUlanv+H9egy48lZmFs7SRjAEhG3d6kD09M84rQ8EY/tbVd3/TL/wBmrOup2mkaQoilhlggwM9zjtnrxV/wPj+1NU3f9Mv/AGap+3oWrqGpW8cMD4zkIHH2a34/7ZLRSeNSG8ZSkHP+j2/b/pktFS9y1sczpB2+I4zj+B/5V0WtjGkWJ55mm/8AQYq5zSR/xUac/wAD/wAq39aY/wBmWSt0EspH5R0ofCxy3RlxxPKFba/l7wrMoziql7bxMCFjCspx8pOP1qfJBypwfUVKZI5mb7QpwehQDI/z709GrEap3MmxvpNPn8uTJgJ5H933FdPBKjgOjhlIyCDwa525tlYnbkjsSKj0/UJNOm2OC8LHkd19xUwnyOz2LlHm1W52Stx1NS71A68VRhmWZBIjbkYZBB61HqZn/sWWa3d45FdAGB9Sc11OVlcwSu7Goso6inq4yOeK4Y3Orjpezf8AfVAutXHIvph/wKsvrC7GnsfM70S7jgHNTpJwBkV54b/WV5F/P/31Viz8T6jayhbw/aIj1yMMPof8aaxMeonRl0PQVbkHrVy0uZLZmaNI3jkUxywycpMh6ow7g/mDgjBANZdpOlzAk0bhkcAhvUVYDjJXmulWMGZ2u6T/AGXeRPCZGsbpPOtZX5LLnDKT3ZGyrfQHuKrSWLf2bFdQSCbeCzIinMQBI+b8R16e9bOouZvC00ZAb7NMlwh9N37t/wA8x/8AfIrmhOxCo0rqgyMr1APXArBqMW00aPmkk4u1tyy9hOmmPeyFFj3BF+cEsxGcAD0HJzin+DsnUtTAAz+6/wDZqZqciqxht3kWIKoMLHIGBkHPcnJOeuSetN8IMf7R1IZIJ8v/ANmqZpRmkgoylKDlLr+Qni/aPFsnBz9ngz/36Wio/FgYeKnLHOYITn/tmtFZPc1Wxz2lnHiJM/3G/lW7q+Tp9pn+/L/JKwtMH/FRJ/uN/Kt3VMmxtc/35f5JRD4WVPdGVjgU7BwTg+pqZhDGq7owxKq33z3HOaVLsx52xw4xwNlVypbsz5m1dIqvgDJru/hr8P8ARviJ4d12C7nm02/tZYvst8gMiLlWykkf8Skgcr8w7bulcFdyI+WSNY+OQmcfXmvZf2cXf7D4iBGV82DP/fL1vgqMK1dU56p3/I87OcVVwuClXpO0lb80eTa3oXiH4eeJW0nXbRkB+ZCrb4p07SROOGHv+BAPAuNcpd+H5pYmDRl4+nY5PBr6ce/8HePrXV/Bt7bxXps7iSK5sZjsmgdDt86I9VPo6/RgRkV4V44+Ees+AzNqVhcy6n4fmYZuVTa9ueyzoCQp9HHyn1B+WtcRg54dc0HzQ79vUxy7OaeMfs6q5Kq6Pr5r+vv3OEKrupdox0xSn0xzQBzXAe0RtGPSqN1Cu0nFaJPHIqH7JPev5dqhf1b+Ffcmk1cpOxs+F5pP7CRWzhXYD6cH+prfRxnOazLC3Syso7aM5CDr6nuass59cV2Q0ikzmk7ttFi7uANFvUB2l0VPr+8U/wBK59VLOI40Lu3CqOSan1K7R2S0Q7ipEkmO3Hyj9SfyqK0Mn2tEUfKzKG9xkdfas5NSlYpXjBsk1Pd/aNypUoUbZg8EY4/pTvCR26hqBxn/AFf9arXc73MjTTPukIA3euPX1NTeEzi91Bh1Bj/9mqJNOd0OnFqmk97Id4pIbxKzD/n3g/8ARa0UniYg+ImOOfIh/wDRa0VL3LWxgabx4hTn+Fv5Vu6pj7Fa+u+T+SVh6ft/4SBOc/K38q2dUIFpagZzvkP6JSj8LKluUZv9Yox/yzX/ANBFRBT2Bz6CpJCd6/7i/wAqWMjymUSmNyQc5IyPTIqmryM07RRTn+4a9j/Z4k8vT/EOGIJlh/8AQXrx++cOxwd3Ay2Mbj3Nes/AJ9mmeIDnnzYf/QXrry3TFx+f5M8jiHXLp/L80cV4zuNR0j4za5q+lX09rexapO6TRHDKd5/Me3Q17D8OfjXZeIHTSPE5h03VWHlrL92C7B4K4PAJ6FTlT+leT+Ol834leISc86jP/wChmsCy8PajruoLp2lWj3Ny3O1Rwo6bmPRR7milialCq/Z6pvbuGJy7D4zCwdb3Woq0tmtPyPbfH3wViupZdW8C2rRT53S6J/C3qbck5B/6ZH/gJ6LXh6W91NqclhGkcN1ErMUufk+ZeqkEcH2OPfFfUHhiK78HfD2OHxL4j+3/AGWPdLdT4VIU/uBj8zKOgLcnsOgrxjxz430Xxz46iutJ0na8MTrJqsoKz3YwMBh3Udmb5u2cYA6MwwlOmlUj7rf2f8v6/wAjiyLNK9ecqFRc6j9tbfO9v8/zOJh1uMXZtNQ0yxs5kO04tlAz+OcVrtP5irlhgdAvAH0A4rH1S4stTh+w2tsJ7hCMT9BEP97uPrx6U7TbN7CHy5Lkyk/wj7q/Tv8Ayrzqcne2/mfSzStc2FJY4AOT0AFZuoan9nna1gjL3C8MGGBGff39qtCRt3B4xWgLu3uY/J1a2N6mMCXdtuIv9yQ9R/stlfp1rSV7aGcbX1OZj+RcsWZ2OWJ6k+tbFtZyJdRPI0ICuCzGdMdf97pUOp6NNpjRzGYXFpPk290g2iQDqCP4XGQGU9PcEE5+QTnGayg1HdFVIuasmWZbSeO2MriIKMD5ZUY/kDmn+FSVvtQJxjMf9apO3ynFXPC5Bu9QGRjMfX8am65lYuKfK+Yf4jJbxAxX/njD/wCi1opNdOdcYDBAii/9AWik9xmHp/GuKSeiN/KtXUWJht+Twz/+y1lWmDrinttb+Vad8cwwAer/APstKOzKluVpgVZGwcGNcH14qPdz60+Th1zgjavy/gKTEaNh9yn0IB/rVNamcXoivMQUNer/AAIfZpuvNjP72Lj/AIC1eVXnlZPkklcd/X29q9O+B7tHp2tHbkGaIf8AjrV15dpio/P8jyeIHfL5/L80WL7wfqfij4p6/IA1jp41KcPdyLkNhzkRj+I/oO57V2tzqnhH4YeG1RgqeZysSfPcXTDuT3+pwB2rnfGnxTtdFabT9IK3+qfdZm5jgP8AtH+Jv9n868Yup9Q1a5l1fVLqS5mdgrSStknOcAegGPpXZUxFLCNqj703u+39f8OeVQwWJzSMXifcpK1l1f8AXf7l1NvxZ411zxnflr2VrfT1bdDYRt8iehb+83ufwxXMySm3kBG5lPDKrbcj0zVlcCmNEHOSK8epOVSTlJ3Z9XQo06EFTpxtFCDXWWMIlhGiDoqkgVJHryFv39uyj1Vs1CbZR2FQSWwI4FTzzXU15YPodJb3MU6ebCwZT0Iq2jZ6muT0mR7fVBED8smQR79Qa6TzAB+Fb058yuYzjyuxq2jJcxS6XNzHdYCE9I5h/q3/ADO0/wCyx9q54pIGZJEMbqSGVuCpHUGtASHn5se47UmoSxy61LPNmTzisrnOCWZQWP5kmiavqKLsZz8J0Jqz4bbbd32PVP60Si2NvKyI3y/dJfPfHTFReH2P2u9xxkp/Ws2rNGkZcyZPq4zrDnOf3cf/AKAKKNUX/iaHP/PNP/QRRTcSecxrQj+21/3W/lV++OEhPu//ALLWbbHGtqT/AHW/lV69JMcPPPzf0qI7M0e6IXc5DKcEKB+lQ55q4kcZiRpFHmY+SMf8tff2/rjiqTHk8VUk1qyINPRDJeV61b0rxHrGj6Neadps5tlunDSzpw+ACNoPbqeetVG9TUscQjIdgN/Yddv/ANepg5KV4uwVYQnHlqK6Et7UD55R77T1Puf8KuSkNp0hPXzI/wCTVAHJP1qxGIpLWSOSbyyWVlJQsDjOen1rXlsrITd3dlPPFODe9T/Z7UnH29c+vkvS/ZLYHP8AaSH6QPWfKyuZFfGTQ+AOlWvsduef7ST6eQ9Ma1hHW4aQf7Cbc/if8KfKw5kUbOMyasJBwsfzE+/YVtk/LkVWQJGmxFCqOwpwcg4/StIR5VYiT5mWlYBcjmobndJelApLcIAOuQAMU0zCNC5/h5x/T86bbuTOsr/O28E57knv+tEtbIS0uyWWK4EM8k0brnHLDHOai0A4urzHqn9aSZxi5Hcn/wBmo8PgG7vCfVP61E/iRVO/K7/1sXNUydSz/wBMo/8A0AUUakSdSIyOI0/9BFFUQ9zEh/5DIB/ut/Krl8QIoB7t/wCy1Sg41gf7rfyqzfscRf8AAv6VklaLN27tFfdz1x702RsH1z+tRs21ST0pq3MC8mUbj3wePaldbMLE6Dbyx+f9BTsmqv2qH/noPyNL9qgxxIPyNWpRXUnlk+hbDe1OD/LjNU/tcH/PQfkaUXkH/PQfkaamu4uV9i3il4qp9sgzzKPyNL9tg/56j8jT549w5X2LQb1p+4bapfbLfORKPyNL9utwPv8A5A0c8e4cr7F0k4pN+MktjHUmqJ1AHiKNmPqeBQBJOwaY8Doo4ApOougcj6k5mM0gxkRqcjP8R9auWxTz1DAsCRkDr16iqyJiPd0UHGfep47loYNiRRFt27eRk+w/n+dKL1uxTWlkiW5hZRO+9CgbnBwevp1qLQW23N3/AMA/rT5LiCWK4Mdv5bMFJw5I6jP681DohK3F1n1X+tE7cysFO/K7/wBbF+/51Bv9xP8A0EUUl4P9NJxn5E/9BFFVchoxouNYB/2W/lVm/H7uGQ5wSwz2zxVJnEGorK+dnIJA6Zq8upRpC0S3a+WxDFCcgkdDg9/es01Zo27MzpNrLjNQeUlav263/wCesP8A3yv+FH222P8Ay0gB/wB0f4VLiu5Sb7GV5Ke1L5MftWoL22H/AC1g/wC+F/wpxv7boJYP++F/wo5V3HzMyvIj9qPs6e1aov7cdJYP++V/wpw1KH/nvB/3wv8AhRyxFzMyPIT2oECe1bB1KArgzQY/3F/woGoWwGBLb8/7C/4Ucq7hzMyPs8ee1OEKA44rWGo2w/5bQf8AfC/4Uo1G1HSW3/74X/CjlXcOZmcoQc8dKkV19RV7+0bUf8trf/vhf8KcNTtB0mt/++F/wqrLuLUgW8kS38pZmVQcgBunrimrezpkLcuMnnDdatLq1sCf39v/AN+0/wAKd/a9sW5ntj/2yT/4mnzPuT7Ndii9zI0ZVpmIPYtmpNDOZronoSv9auf2vaHgzWo/7Zp/hQL+wx8lxCO+FAH6AUt3e5SVlZIfeNm8P+4v/oIoqu83nzGToMADPoBiirMW9ShcgFDkCqBAz0FFFYy3NobBgegpMD0FFFSWLgY6CjA9BRRQAgAx0FGBjoKKKADA9BRgegoooBAQMdBTcD0FFFIaHADA4FBAyOBRRQITA9B0pQB6CiigYYHoKsW4HmDgUUVSJexqJRRRXSjlZ//Z';
   window.__boMarca = function(px){ px = px || 18; return '<span style="display:inline-flex;align-items:center;gap:' + Math.round(px*0.45) + 'px;white-space:nowrap;"><img src="' + window.__BO_LOGO_ICO + '" alt="" style="height:' + Math.round(px*2.8) + 'px;width:auto;border-radius:' + Math.round(px*0.3) + 'px;display:block;border:1px solid #33495E;">BENCHONE<span style="color:#E5342A;">·</span></span>'; };
@@ -22650,7 +22761,62 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
       if(!PF_ITEMS.length) PF_ITEMS = PF_DEFAULT.map(d => ({ id:d.viejo, nombre:d.nombre, viejo:d.viejo }));
     }catch(e){ console.error('cargar items físicos', e); PF_ITEMS = PF_DEFAULT.map(d => ({ id:d.viejo, nombre:d.nombre, viejo:d.viejo })); sembrandoPF = null; }
   }
-  const PF_MOMENTOS = [ { cod:10, corto:'Pretemp.', largo:'Pretemporada', boton:'Pretemporada' }, { cod:11, corto:'1° cuat.', largo:'1° cuatrimestre', boton:'1° cuatrim.' }, { cod:12, corto:'2° cuat.', largo:'2° cuatrimestre', boton:'2° cuatrim.' } ];
+  // ---------- Unidad de tiempo: 2 cuatrimestres o 3 trimestres (lo elige cada club) ----------
+  // Se guarda en eval_items (grupo "__config", categoría "__club"), así no hace falta tocar la base.
+  let PERIODOS = 2;
+  const perNom = () => PERIODOS === 3 ? 'trimestre' : 'cuatrimestre';
+  const perLargo = c => c + '° ' + perNom();
+  const perCorto = c => c + '° ' + (PERIODOS === 3 ? 'trim.' : 'cuat.');
+  const perRango = () => PERIODOS === 3 ? [1,2,3] : [1,2];
+  let PF_MOMENTOS = [];
+  function armarMomentosPF(){
+    PF_MOMENTOS = [{ cod:10, corto:'Pretemp.', largo:'Pretemporada', boton:'Pretemporada' }]
+      .concat(perRango().map(c => ({ cod:10 + c, corto: perCorto(c), largo: perLargo(c), boton: c + '° ' + (PERIODOS === 3 ? 'trim.' : 'cuatrim.') })));
+  }
+  armarMomentosPF();
+  let periodosFila = null;
+  async function cargarPeriodos(){
+    try{
+      const clubId = await window.__getClubId();
+      const cache = localStorage.getItem('bo_periodos_' + clubId);
+      if(cache === '3' || cache === '2') PERIODOS = Number(cache);
+      const { data } = await window.__sb.from('eval_items').select('*').eq('club_id', clubId).eq('categoria', '__club').eq('activo', true);
+      const f = (data || []).find(d => d.grupo === '__config' && /^periodos=/.test(d.nombre || ''));
+      periodosFila = f || null;
+      if(f){ const n = Number(String(f.nombre).split('=')[1]); if(n === 2 || n === 3){ PERIODOS = n; try{ localStorage.setItem('bo_periodos_' + clubId, String(n)); }catch(e){} } }
+    }catch(e){}
+    armarMomentosPF();
+  }
+  async function guardarPeriodos(n){
+    const sb = window.__sb; const clubId = await window.__getClubId();
+    if(periodosFila && periodosFila.id){
+      const { error } = await sb.from('eval_items').update({ nombre: 'periodos=' + n }).eq('id', periodosFila.id);
+      if(error) throw error;
+    } else {
+      const { error } = await sb.from('eval_items').insert({ club_id: clubId, categoria: '__club', grupo: '__config', nombre: 'periodos=' + n, orden: 0, activo: true });
+      if(error) throw error;
+    }
+    PERIODOS = n; armarMomentosPF();
+    try{ localStorage.setItem('bo_periodos_' + clubId, String(n)); }catch(e){}
+  }
+  // Selector chico en la cabecera de Evaluaciones
+  const selectorPeriodos = () => `<div class="per-sel" title="Unidad de tiempo del club">
+      <button type="button" class="per-op${PERIODOS===2?' on':''}" data-per="2">2 cuatrimestres</button>
+      <button type="button" class="per-op${PERIODOS===3?' on':''}" data-per="3">3 trimestres</button>
+    </div>`;
+  function engancharPeriodos(box, player){
+    box.querySelectorAll('.per-op').forEach(b => b.addEventListener('click', async () => {
+      const n = Number(b.dataset.per); if(n === PERIODOS) return;
+      const msg = n === 3
+        ? '¿Pasar a 3 trimestres?\n\nEs para todo el club: evaluaciones, preparación física y seguimiento. Lo cargado en el 1° y 2° sigue igual.'
+        : '¿Volver a 2 cuatrimestres?\n\nEs para todo el club. Lo que se haya cargado en el 3° trimestre no se borra: vuelve a verse si cambian otra vez a trimestres.';
+      if(!confirm(msg)) return;
+      try{ await guardarPeriodos(n); toast(n === 3 ? 'Ahora el club trabaja en 3 trimestres' : 'Ahora el club trabaja en 2 cuatrimestres'); }
+      catch(e){ console.error(e); toast('No se pudo cambiar'); return; }
+      renderEvaluaciones(player);
+      if(typeof renderSeguimiento === 'function') renderSeguimiento(player);
+    }));
+  }
 
   // Ítems reales de la categoría actual (se cargan de la base)
   let EVAL_ITEMS = [];
@@ -22742,6 +22908,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     if(!box) return;
     box.innerHTML = `<div class="pc-card"><div class="pc-card-head"><h3>📈 Evaluaciones</h3></div><p class="rd-empty">Cargando…</p></div>`;
 
+    await cargarPeriodos();
     await cargarItemsEval();
     await cargarItemsPF();
 
@@ -22775,13 +22942,13 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         <div class="pc-card">
           <div class="pc-card-head">
             <h3>📈 Evaluaciones</h3>
-            <button class="btn small" id="evEditItems">⚙ Configurar ítems</button>
+            ${selectorPeriodos()}<button class="btn small" id="evEditItems">⚙ Configurar ítems</button>
           </div>
           <p class="rd-empty">Todavía no hay ítems de evaluación para esta categoría.</p>
           ${bloqueFisico(player, porPF)}
         </div>`;
       document.getElementById('evEditItems') && document.getElementById('evEditItems').addEventListener('click', () => abrirEditorItems(player));
-      engancharFisico(box, player, porPF);
+      engancharFisico(box, player, porPF); engancharPeriodos(box, player);
       return;
     }
 
@@ -22793,20 +22960,20 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     EVAL_ITEMS.forEach(item => {
       if(item.grupo !== grupoActual){
         grupoActual = item.grupo;
-        filas += `<tr class="ev-grupo"><td colspan="3">${escapeHtml(grupoActual)}</td></tr>`;
+        filas += `<tr class="ev-grupo"><td colspan="${PERIODOS + 1}">${escapeHtml(grupoActual)}</td></tr>`;
       }
       let celdas = '';
-      for(let c = 1; c <= 2; c++){
+      for(let c = 1; c <= PERIODOS; c++){
         const n = notaDe(porCuat[c], item.id);
         celdas += `<td class="ev-celda">${n ? `<span class="ev-nota" style="color:${colorNota(n)}">${n}</span>` : '<span class="ev-vacio">—</span>'}</td>`;
       }
-      const obsF = filaObsItem(item.id, [{ nombre:'1° cuat.', ev:porCuat[1] }, { nombre:'2° cuat.', ev:porCuat[2] }], 3);
+      const obsF = filaObsItem(item.id, perRango().map(c => ({ nombre: perCorto(c), ev: porCuat[c] })), PERIODOS + 1);
       filas += `<tr${obsF ? ' class="con-obs"' : ''}><td class="ev-item">${escapeHtml(item.nombre)}</td>${celdas}</tr>` + obsF;
     });
 
     // Promedio por cuatrimestre
     let promedios = '<tr class="ev-prom"><td class="ev-item"><b>Promedio</b></td>';
-    for(let c = 1; c <= 2; c++){
+    for(let c = 1; c <= PERIODOS; c++){
       const ev = porCuat[c];
       if(ev){
         const vals = EVAL_ITEMS.map(i => Number(notaDe(ev, i.id))).filter(v => v > 0);
@@ -22818,12 +22985,12 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     }
     promedios += '</tr>';
 
-    const hayAlguna = Object.keys(porCuat).length > 0;
-    const botones = [1,2].map(c => {
+    const hayAlguna = perRango().some(c => porCuat[c]);
+    const botones = perRango().map(c => {
       const hecho = !!porCuat[c];
       return `<button class="btn ev-btn${hecho ? ' hecho' : ' pendiente'}" data-cuat="${c}">
         <span class="evb-ico">${hecho ? '✎' : '+'}</span>
-        <span class="evb-txt">${c}° cuatrimestre</span>
+        <span class="evb-txt">${perLargo(c)}</span>
         <span class="evb-est">${hecho ? 'Editar' : 'Calificar'}</span>
       </button>`;
     }).join('');
@@ -22831,15 +22998,15 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     // Cartel de ayuda cuando todavía no evaluó nada
     const ayuda = hayAlguna ? '' : `
       <div class="ev-ayuda">
-        <b>👉 Para empezar</b>, tocá <b>“1° cuatrimestre”</b> y ponele nota del 1 al 10 a cada ítem.
-        Después, en el segundo cuatrimestre volvés a evaluarlo y ves la evolución acá abajo.
+        <b>👉 Para empezar</b>, tocá <b>“${perLargo(1)}”</b> y ponele nota del 1 al 10 a cada ítem.
+        En cada ${perNom()} siguiente volvés a evaluarlo y ves la evolución acá abajo.
       </div>`;
 
     box.innerHTML = `
       <div class="pc-card">
         <div class="pc-card-head">
           <h3>📈 Evaluaciones ${window.__getTemporada ? window.__getTemporada() : ''}</h3>
-          <button class="btn small" id="evEditItems">⚙ Configurar ítems</button>
+          ${selectorPeriodos()}<button class="btn small" id="evEditItems">⚙ Configurar ítems</button>
         </div>
         <div class="ev-dos"><div class="ev-col-main">
         <div class="ev-sub-tit">📋 Técnico · Táctico · Actitudinal</div>
@@ -22847,16 +23014,16 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         ${ayuda}
         <div class="ev-tabla-wrap">
           <table class="ev-tabla">
-            <thead><tr><th></th><th>1° cuat.</th><th>2° cuat.</th></tr></thead>
+            <thead><tr><th></th>${perRango().map(c => `<th>${perCorto(c)}</th>`).join('')}</tr></thead>
             <tbody>${filas}${promedios}</tbody>
           </table>
         </div>
-        ${evalsCuat.some(e => e.observaciones) ? `<div class="ev-obs">${evalsCuat.filter(e=>e.observaciones).map(e=>`<div><b>${e.trimestre}° cuatrimestre:</b> ${escapeHtml(e.observaciones)}</div>`).join('')}</div>` : ''}
+        ${evalsCuat.some(e => e.observaciones && e.trimestre <= PERIODOS) ? `<div class="ev-obs">${evalsCuat.filter(e=>e.observaciones && e.trimestre <= PERIODOS).map(e=>`<div><b>${perLargo(e.trimestre)}:</b> ${escapeHtml(e.observaciones)}</div>`).join('')}</div>` : ''}
         </div>
         ${bloqueFisico(player, porPF)}
         </div>
       </div>`;
-    engancharFisico(box, player, porPF);
+    engancharFisico(box, player, porPF); engancharPeriodos(box, player);
 
     box.querySelectorAll('.ev-btn').forEach(b =>
       b.dataset.cuat && b.addEventListener('click', () => abrirEvaluacion(player, parseInt(b.dataset.cuat,10), porCuat[b.dataset.cuat]))
@@ -22966,10 +23133,10 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
   }
 
   function renderEvalPromo(box, player, evalsCuat, porPF, notaDe){
-    const porC = { 1: [], 2: [] };
+    const porC = {}; perRango().forEach(c => porC[c] = []);
     evalsCuat.forEach(e => { if(porC[e.trimestre]) porC[e.trimestre].push(e); });
-    [1,2].forEach(c => porC[c].sort((a,b) => nombreEval(a).localeCompare(nombreEval(b))));
-    const evaluadores = [...new Set(evalsCuat.map(nombreEval))].sort((a,b)=>a.localeCompare(b));
+    perRango().forEach(c => porC[c].sort((a,b) => nombreEval(a).localeCompare(nombreEval(b))));
+    const evaluadores = [...new Set(evalsCuat.filter(e => porC[e.trimestre]).map(nombreEval))].sort((a,b)=>a.localeCompare(b));
     if(vistaEvalPromo !== 'todos' && !evaluadores.includes(vistaEvalPromo)) vistaEvalPromo = 'todos';
 
     // Nota de un ítem en un cuatrimestre según la vista (promedio de todos o un profe)
@@ -22983,30 +23150,32 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
 
     let filas = '', grupoActual = '';
     EVAL_ITEMS.forEach(item => {
-      if(item.grupo !== grupoActual){ grupoActual = item.grupo; filas += `<tr class="ev-grupo"><td colspan="4">${escapeHtml(grupoActual)}</td></tr>`; }
-      const a = notaVista(1, item.id), b = notaVista(2, item.id);
+      if(item.grupo !== grupoActual){ grupoActual = item.grupo; filas += `<tr class="ev-grupo"><td colspan="${PERIODOS + 2}">${escapeHtml(grupoActual)}</td></tr>`; }
+      const vals = perRango().map(c => notaVista(c, item.id));
       const celda = x => `<td class="ev-celda">${x ? `<span class="ev-nota" style="color:${colorNota(x.v)}">${fmtN(x)}</span>` : '<span class="ev-vacio">—</span>'}</td>`;
+      // Evolución: del primer período con nota al último
+      const con = vals.filter(Boolean);
       let evo = '<span class="ev-vacio">—</span>';
-      if(a && b){ const d = b.v - a.v; evo = Math.abs(d) < 0.05 ? '<span class="evp-igual">=</span>' : `<span class="evp-dif" style="color:${d>0?'var(--success)':'var(--danger)'}">${d>0?'▲':'▼'} ${Math.abs(d).toFixed(1)}</span>`; }
-      filas += `<tr><td class="ev-item">${escapeHtml(item.nombre)}</td>${celda(a)}${celda(b)}<td class="ev-celda">${evo}</td></tr>`;
+      if(con.length >= 2){ const d = con[con.length-1].v - con[0].v; evo = Math.abs(d) < 0.05 ? '<span class="evp-igual">=</span>' : `<span class="evp-dif" style="color:${d>0?'var(--success)':'var(--danger)'}">${d>0?'▲':'▼'} ${Math.abs(d).toFixed(1)}</span>`; }
+      filas += `<tr><td class="ev-item">${escapeHtml(item.nombre)}</td>${vals.map(celda).join('')}<td class="ev-celda">${evo}</td></tr>`;
     });
     const promC = c => { const vs = EVAL_ITEMS.map(i => notaVista(c, i.id)).filter(Boolean).map(x => x.v); return vs.length ? vs.reduce((a,b)=>a+b,0)/vs.length : 0; };
-    const p1 = promC(1), p2 = promC(2);
-    const dP = (p1 && p2) ? p2 - p1 : null;
+    const proms = perRango().map(promC);
+    const pCon = proms.filter(v => v > 0);
+    const dP = pCon.length >= 2 ? pCon[pCon.length-1] - pCon[0] : null;
     filas += `<tr class="ev-prom"><td class="ev-item"><b>Promedio</b></td>
-      <td class="ev-celda">${p1 ? `<b style="color:${colorNota(p1)}">${p1.toFixed(1)}</b>` : '<span class="ev-vacio">—</span>'}</td>
-      <td class="ev-celda">${p2 ? `<b style="color:${colorNota(p2)}">${p2.toFixed(1)}</b>` : '<span class="ev-vacio">—</span>'}</td>
+      ${proms.map(pv => `<td class="ev-celda">${pv ? `<b style="color:${colorNota(pv)}">${pv.toFixed(1)}</b>` : '<span class="ev-vacio">—</span>'}</td>`).join('')}
       <td class="ev-celda">${dP === null ? '<span class="ev-vacio">—</span>' : (Math.abs(dP) < 0.05 ? '<span class="evp-igual">=</span>' : `<b style="color:${dP>0?'var(--success)':'var(--danger)'}">${dP>0?'▲':'▼'} ${Math.abs(dP).toFixed(1)}</b>`)}</td></tr>`;
 
     // Tarjetas por cuatrimestre: quién evaluó + sumar evaluación
-    const tarjetas = [1,2].map(c => {
+    const tarjetas = perRango().map(c => {
       const chips = porC[c].map(e => {
         const vs = EVAL_ITEMS.map(i => Number(notaDe(e, i.id))).filter(v => v > 0);
         const pr = vs.length ? vs.reduce((a,b)=>a+b,0)/vs.length : 0;
         return `<button type="button" class="evp-chip" data-cuat="${c}" data-id="${e.id}"><span class="evp-av">${escapeHtml(nombreEval(e).slice(0,2).toUpperCase())}</span><span class="evp-nom">${escapeHtml(nombreEval(e))}</span>${pr ? `<b style="color:${colorNota(pr)}">${pr.toFixed(1)}</b>` : ''}<span class="evp-ed">✎</span></button>`;
       }).join('');
       return `<div class="evp-cuat">
-        <div class="evp-cuat-h"><span>${c}° cuatrimestre</span><small>${porC[c].length ? porC[c].length + (porC[c].length === 1 ? ' profe evaluó' : ' profes evaluaron') : 'Sin evaluaciones'}</small></div>
+        <div class="evp-cuat-h"><span>${perLargo(c)}</span><small>${porC[c].length ? porC[c].length + (porC[c].length === 1 ? ' profe evaluó' : ' profes evaluaron') : 'Sin evaluaciones'}</small></div>
         <div class="evp-chips">${chips}<button type="button" class="evp-add" data-cuat="${c}">+ Evaluar</button></div>
       </div>`;
     }).join('');
@@ -23015,35 +23184,35 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         <button type="button" class="evp-vista${vistaEvalPromo==='todos'?' on':''}" data-v="todos">👥 Promedio de todos</button>
         ${evaluadores.map(n => `<button type="button" class="evp-vista${vistaEvalPromo===n?' on':''}" data-v="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}
       </div>` : '';
-    const ayuda = evalsCuat.length ? '' : `<div class="ev-ayuda"><b>👉 Promocionales:</b> cada profe carga su propia evaluación del cuatrimestre con <b>“+ Evaluar”</b>. La tabla muestra el promedio de todos o la de cada uno, y la evolución del 1° al 2° cuatrimestre.</div>`;
-    const obsTodas = evalsCuat.filter(e => e.observaciones);
+    const ayuda = evalsCuat.length ? '' : `<div class="ev-ayuda"><b>👉 Promocionales:</b> cada profe carga su propia evaluación del ${perNom()} con <b>“+ Evaluar”</b>. La tabla muestra el promedio de todos o la de cada uno, y la evolución entre ${PERIODOS === 3 ? 'trimestres' : 'cuatrimestres'}.</div>`;
+    const obsTodas = evalsCuat.filter(e => e.observaciones && porC[e.trimestre]);
 
     box.innerHTML = `
       <div class="pc-card">
         <div class="pc-card-head">
           <h3>📈 Evaluaciones ${window.__getTemporada ? window.__getTemporada() : ''}</h3>
-          <button class="btn small" id="evEditItems">⚙ Configurar ítems</button>
+          ${selectorPeriodos()}<button class="btn small" id="evEditItems">⚙ Configurar ítems</button>
         </div>
         <div class="ev-dos"><div class="ev-col-main">
         <div class="ev-sub-tit">📋 Técnico · Táctico · Actitudinal <span class="evp-tag">Varios profes</span><button type="button" class="btn small evp-profes-btn" id="evpProfes">👥 Profes</button></div>
-        <div class="evp-cuats">${tarjetas}</div>
+        <div class="evp-cuats evp-n${PERIODOS}">${tarjetas}</div>
         ${ayuda}${vistas}
         <div class="ev-tabla-wrap">
           <table class="ev-tabla">
-            <thead><tr><th></th><th>1° cuat.</th><th>2° cuat.</th><th>Evol.</th></tr></thead>
+            <thead><tr><th></th>${perRango().map(c => `<th>${perCorto(c)}</th>`).join('')}<th>Evol.</th></tr></thead>
             <tbody>${filas}</tbody>
           </table>
         </div>
-        ${obsTodas.length ? `<div class="ev-obs">${obsTodas.map(e=>`<div><b>${e.trimestre}° cuat. · ${escapeHtml(nombreEval(e))}:</b> ${escapeHtml(e.observaciones)}</div>`).join('')}</div>` : ''}
+        ${obsTodas.length ? `<div class="ev-obs">${obsTodas.map(e=>`<div><b>${perCorto(e.trimestre)} · ${escapeHtml(nombreEval(e))}:</b> ${escapeHtml(e.observaciones)}</div>`).join('')}</div>` : ''}
         </div>
         ${bloqueFisico(player, porPF)}
         </div>
       </div>`;
-    engancharFisico(box, player, porPF);
+    engancharFisico(box, player, porPF); engancharPeriodos(box, player);
     box.querySelectorAll('.evp-vista').forEach(b => b.addEventListener('click', () => { vistaEvalPromo = b.dataset.v; renderEvalPromo(box, player, evalsCuat, porPF, notaDe); }));
     box.querySelectorAll('.evp-chip').forEach(b => b.addEventListener('click', () => {
       const e = evalsCuat.find(x => String(x.id) === b.dataset.id);
-      abrirEvaluacion(player, parseInt(b.dataset.cuat,10), e, { promo: true, evaluador: nombreEval(e), titulo: '📈 ' + b.dataset.cuat + '° cuat. · ' + nombreEval(e) });
+      abrirEvaluacion(player, parseInt(b.dataset.cuat,10), e, { promo: true, evaluador: nombreEval(e), titulo: '📈 ' + perCorto(b.dataset.cuat) + ' · ' + nombreEval(e) });
     }));
     box.querySelectorAll('.evp-add').forEach(b => b.addEventListener('click', () => {
       const c = parseInt(b.dataset.cuat,10);
@@ -23077,7 +23246,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         if(n) previo = n;
         celdas += `<td class="ev-celda">${n ? `<span class="ev-nota" style="color:${colorNota(n)}">${n}</span>${flecha}` : '<span class="ev-vacio">—</span>'}</td>`;
       });
-      const obsF = filaObsItem(it.id, PF_MOMENTOS.map(mo => ({ nombre: mo.corto, ev: porPF[mo.cod] })), 4);
+      const obsF = filaObsItem(it.id, PF_MOMENTOS.map(mo => ({ nombre: mo.corto, ev: porPF[mo.cod] })), PF_MOMENTOS.length + 1);
       filas += `<tr${obsF ? ' class="con-obs"' : ''}><td class="ev-item">${escapeHtml(it.nombre)}</td>${celdas}</tr>` + obsF;
     });
     let prom = '<tr class="ev-prom"><td class="ev-item"><b>Promedio</b></td>';
@@ -23143,7 +23312,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     m.innerHTML = `
       <div class="cloud-modal ev-modal-ancho" style="max-width:440px;">
         <div class="cloud-modal-head">
-          <h3>${opts && opts.titulo ? opts.titulo : '📈 ' + cuatrimestre + '° cuatrimestre'} · ${escapeHtml(player.name||'')}</h3>
+          <h3>${opts && opts.titulo ? opts.titulo : '📈 ' + perLargo(cuatrimestre)} · ${escapeHtml(player.name||'')}</h3>
           <button class="cloud-close" id="evalClose">✕</button>
         </div>
         <div style="padding:4px 2px;">
@@ -23242,7 +23411,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         if(!evaluador){ toast('Elegí quién evalúa'); return; }
         const previa = (opts.existentes || []).find(e => (e.evaluador||'').toLowerCase() === evaluador.toLowerCase());
         if(previa){
-          if(!confirm(evaluador + ' ya evaluó este cuatrimestre. ¿Reemplazar su evaluación?')) return;
+          if(!confirm(evaluador + ' ya evaluó este ' + perNom() + '. ¿Reemplazar su evaluación?')) return;
           evaluador = previa.evaluador;
         }
       }
@@ -23415,18 +23584,19 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
 
     const porTrim = {};
     segs.forEach(s => { porTrim[s.trimestre] = s; });
+    await cargarPeriodos();
 
-    const bloques = [1,2].map(t => {
+    const bloques = perRango().map(t => {
       const s = porTrim[t];
       const tieneTexto = s && s.texto && s.texto.trim();
       return `<div class="seg-bloque${tieneTexto ? ' con-texto' : ''}">
         <div class="seg-head">
-          <span class="seg-titulo">${t}° cuatrimestre</span>
+          <span class="seg-titulo">${perLargo(t)}</span>
           <button class="btn small seg-btn" data-trim="${t}">${tieneTexto ? '✎ Editar' : '+ Escribir'}</button>
         </div>
         ${tieneTexto
           ? `<p class="seg-texto">${escapeHtml(s.texto).replace(/\n/g,'<br>')}</p>`
-          : '<p class="seg-vacio">Todavía no escribiste el seguimiento de este trimestre.</p>'}
+          : `<p class="seg-vacio">Todavía no escribiste el seguimiento de este ${perNom()}.</p>`}
       </div>`;
     }).join('');
 
@@ -23454,7 +23624,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     m.innerHTML = `
       <div class="cloud-modal" style="max-width:480px;">
         <div class="cloud-modal-head">
-          <h3>📝 ${trimestre}° cuatrimestre · ${escapeHtml(player.name||'')}</h3>
+          <h3>📝 ${perLargo(trimestre)} · ${escapeHtml(player.name||'')}</h3>
           <button class="cloud-close" id="segClose">✕</button>
         </div>
         <div style="padding:4px 2px;">
@@ -23497,7 +23667,7 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
 
     const del = document.getElementById('segDel');
     if(del) del.addEventListener('click', async () => {
-      if(!confirm('¿Borrar el seguimiento de este trimestre?')) return;
+      if(!confirm('¿Borrar el seguimiento de este ' + perNom() + '?')) return;
       try{
         const sb = window.__sb;
         await sb.from('player_followups').delete().eq('id', actual.id);
@@ -29607,7 +29777,7 @@ async function exportarGrupoOrdenado(nombre, clips){
       <div class="scout-head pf-head">
         <div>
           <h2 class="scout-title">🏋️ Preparación física</h2>
-          <p class="scout-sub">El espacio del profe: qué se trabaja cada día y cuánto esfuerzo le costó a cada jugador.</p>
+          <p class="scout-sub">El espacio del profe: qué se trabaja cada día, cuánto esfuerzo le costó a cada jugador y cómo evoluciona en los tests.</p>
         </div>
       </div>
       ${faltaBase ? '<div class="pf-falta">⚠️ Falta preparar la base de datos para esta solapa. Corré una vez el SQL <b>solapa_profe.sql</b> en Supabase y recargá.</div>' : ''}
@@ -29615,8 +29785,9 @@ async function exportarGrupoOrdenado(nombre, clips){
         <button type="button" class="pf-vista${vista === 'semana' ? ' on' : ''}" data-v="semana">📅 Semana</button>
         <button type="button" class="pf-vista pf-vista-w${vista === 'carga' ? ' on' : ''}" data-v="carga">📊 Wellness${(() => { const hk = clave(new Date()); const n = sesionesSemana(lunesDe(new Date())).filter(x => x.fecha <= hk && !Object.keys(x.rpe || {}).some(k => x.rpe[k] && x.rpe[k].rpe)).length; return n ? `<span class="pf-vista-n">${n}</span>` : ''; })()}</button>
         <button type="button" class="pf-vista${vista === 'mes' ? ' on' : ''}" data-v="mes">📋 Mes</button>
+        <button type="button" class="pf-vista${vista === 'tests' ? ' on' : ''}" data-v="tests">⏱️ Tests</button>
       </div>
-      ${vista === 'mes' ? `<div class="pf-nav">
+      ${vista === 'tests' ? '' : vista === 'mes' ? `<div class="pf-nav">
         <button type="button" class="btn small" id="pfMPrev" aria-label="Mes anterior">◀</button>
         <div class="pf-nav-txt"><b>${nombreMes(mesSel)}</b>${claveMes(mesSel) === claveMes(new Date()) ? '<span class="pf-hoy">Este mes</span>' : ''}</div>
         <button type="button" class="btn small" id="pfMNext" aria-label="Mes siguiente">▶</button>
@@ -29630,6 +29801,7 @@ async function exportarGrupoOrdenado(nombre, clips){
     page.innerHTML = cabeza + '<div id="pfCuerpo"></div>';
     pintarCola();
     page.querySelectorAll('.pf-vista').forEach(b => b.addEventListener('click', () => { vista = b.dataset.v; render(); }));
+    if(vista === 'tests') return renderTests();
     if(vista === 'mes'){
       page.querySelector('#pfMPrev').addEventListener('click', () => { mesSel = new Date(mesSel.getFullYear(), mesSel.getMonth() - 1, 1); render(); });
       page.querySelector('#pfMNext').addEventListener('click', () => { mesSel = new Date(mesSel.getFullYear(), mesSel.getMonth() + 1, 1); render(); });
@@ -29639,6 +29811,344 @@ async function exportarGrupoOrdenado(nombre, clips){
     page.querySelector('#pfNext').addEventListener('click', () => { lunes = sumar(lunes, 7); sesionRPE = null; render(); });
     const h = page.querySelector('#pfHoy'); if(h) h.addEventListener('click', () => { lunes = lunesDe(new Date()); sesionRPE = null; render(); });
     if(vista === 'semana') renderSemana(); else renderCarga();
+  }
+
+  // ───── TESTS ─────
+  // Tests físicos con fecha, descripción y resultado de cada jugador. Tabla: pf_tests.
+  // resultados = { idJugador: { v: número, no: 'lesion'|'no', obs } }
+  const TIPOS_TEST = [
+    { id:'velocidad',   nom:'Velocidad',   ico:'⚡', col:'#E6AF46' },
+    { id:'resistencia', nom:'Resistencia', ico:'🫁', col:'#389BD6' },
+    { id:'potencia',    nom:'Potencia',    ico:'💥', col:'#B46BE0' },
+    { id:'fuerza',      nom:'Fuerza',      ico:'🏋️', col:'#E5342A' },
+    { id:'otro',        nom:'Otro',        ico:'📏', col:'#9DB4C8' }
+  ];
+  // Tipos propios del club (ej. "Agilidad", "Flexibilidad"): se guardan como "+Nombre"
+  const PALETA_TIPOS = ['#3CC4D8','#4CC980','#F28C38','#E05B9B','#8C7CF0','#C9B037','#5AA9E6'];
+  let tiposPropiosTest = [], tiposPropiosKey = '';
+  const colorPropio = nom => { let h = 0; String(nom).split('').forEach(c => h = (h * 31 + c.charCodeAt(0)) >>> 0); return PALETA_TIPOS[h % PALETA_TIPOS.length]; };
+  const tipoTest = id => {
+    if(id && String(id).charAt(0) === '+'){ const nom = String(id).slice(1); return { id, nom, ico:'🏷️', col: colorPropio(nom) }; }
+    return TIPOS_TEST.find(t => t.id === id) || TIPOS_TEST[4];
+  };
+  const todosLosTipos = () => TIPOS_TEST.slice(0, 4).concat(tiposPropiosTest.map(n => tipoTest('+' + n)), [TIPOS_TEST[4]]);
+  async function cargarTiposPropios(){
+    try{
+      const clubId = await window.__getClubId(); if(tiposPropiosKey === String(clubId)) return;
+      const { data } = await window.__sb.from('eval_items').select('*').eq('club_id', clubId).eq('categoria', '__club').eq('activo', true);
+      tiposPropiosTest = (data || []).filter(d => d.grupo === '__tipos_test' && (d.nombre||'').trim()).map(d => d.nombre.trim());
+      // También los que ya se usaron en algún test
+      tests.forEach(t => { if(t.tipo && t.tipo.charAt(0) === '+' && !tiposPropiosTest.includes(t.tipo.slice(1))) tiposPropiosTest.push(t.tipo.slice(1)); });
+      tiposPropiosKey = String(clubId);
+    }catch(e){}
+  }
+  async function agregarTipoPropio(nom){
+    nom = String(nom || '').trim().slice(0, 30); if(!nom) return null;
+    const ya = TIPOS_TEST.find(t => t.nom.toLowerCase() === nom.toLowerCase()); if(ya) return ya.id;
+    const ex = tiposPropiosTest.find(n => n.toLowerCase() === nom.toLowerCase()); if(ex) return '+' + ex;
+    tiposPropiosTest.push(nom);
+    try{ const clubId = await window.__getClubId(); await window.__sb.from('eval_items').insert({ club_id: String(clubId), categoria: '__club', grupo: '__tipos_test', nombre: nom, orden: tiposPropiosTest.length, activo: true }); }catch(e){ console.error('tipo propio', e); }
+    return '+' + nom;
+  }
+  let tests = [], testsKey = '', testSel = null, testFiltro = 'todos', testJug = null, faltaTests = false, lesionadosHoy = new Set();
+  const numTest = v => { if(v === null || v === undefined || v === '') return null; const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+  let decTest = null;   // decimales del test que se está mostrando (1,90 y no 1,9)
+  const decimalesDe = t => { let d = 0; Object.values((t && t.resultados) || {}).forEach(r => { const v = numTest(r && r.v); if(v != null){ const m = String(v).split('.')[1]; d = Math.max(d, m ? Math.min(m.length, 2) : 0); } }); return d; };
+  const fmtTest = n => n == null ? '—' : Number(n).toLocaleString('es-AR', decTest == null ? { maximumFractionDigits: 2 } : { minimumFractionDigits: decTest, maximumFractionDigits: decTest });
+  const fechaCorta = k => { const d = deClave(k); return String(d.getDate()).padStart(2,'0') + ' ' + ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][d.getMonth()]; };
+  const fechaLarga = k => { const d = deClave(k); return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear(); };
+  const mismoTest = (a, b) => String(a.nombre||'').trim().toLowerCase() === String(b.nombre||'').trim().toLowerCase();
+  const valorDe = (t, pid) => { const r = t && t.resultados && t.resultados[pid]; return r ? numTest(r.v) : null; };
+  const mejorQue = (t, a, b) => t.mejor === 'menos' ? a < b : a > b;
+  // El test anterior con el mismo nombre (para comparar)
+  const testAnterior = t => tests.filter(x => x.id !== t.id && mismoTest(x, t) && x.fecha < t.fecha).sort((a,b) => b.fecha.localeCompare(a.fecha))[0] || null;
+  // Ranking: de la mejor a la peor marca
+  function rankingDe(t){
+    const filas = jugadores.map(p => ({ p, v: valorDe(t, p.id), r: (t.resultados || {})[p.id] || {} }));
+    const con = filas.filter(f => f.v != null).sort((a, b) => t.mejor === 'menos' ? a.v - b.v : b.v - a.v);
+    const sin = filas.filter(f => f.v == null);
+    return { con, sin };
+  }
+  async function cargarTests(forzar){
+    const sb = window.__sb; let clubId = null;
+    try{ clubId = await window.__getClubId(); }catch(e){}
+    const key = clubId + '|' + cat() + '|' + temp();
+    if(!forzar && key === testsKey) return;
+    testsKey = key; tests = []; faltaTests = false; lesionadosHoy = new Set();
+    if(!sb || !clubId) return;
+    try{
+      const r = await sb.from('pf_tests').select('*').eq('club_id', clubId).eq('categoria', cat()).eq('temporada', temp()).order('fecha', { ascending: false });
+      if(r.error){ const m = String(r.error.message||''); if(r.error.code === '42P01' || r.error.code === 'PGRST205' || /pf_tests|does not exist|schema cache/i.test(m)) faltaTests = true; else console.error('pf tests', r.error); }
+      else tests = (r.data || []).map(t => Object.assign({}, t, { fecha: String(t.fecha).slice(0,10), resultados: t.resultados || {} })).sort((a,b) => b.fecha.localeCompare(a.fecha) || String(b.created_at||'').localeCompare(String(a.created_at||'')));
+    }catch(e){ console.error('pf tests', e); }
+    try{
+      const hoy = clave(new Date());
+      const ri = await sb.from('player_incidents').select('player_id,desde,hasta,tipo').eq('club_id', clubId).eq('tipo', 'lesion');
+      (ri.data || []).forEach(i => { if(String(i.desde||'').slice(0,10) <= hoy && (!i.hasta || String(i.hasta).slice(0,10) >= hoy)) lesionadosHoy.add(String(i.player_id)); });
+    }catch(e){}
+  }
+
+  async function renderTests(){
+    const cuerpo = document.getElementById('pfCuerpo'); if(!cuerpo) return;
+    if(!testsKey) cuerpo.innerHTML = '<div class="pf-cargando">Cargando tests…</div>';
+    await cargarTests(); await cargarTiposPropios();
+    if(faltaTests){ cuerpo.innerHTML = '<div class="pf-falta">⚠️ Para usar Tests falta correr una vez el SQL <b>24-tests-fisicos.sql</b> en Supabase y recargar.</div>'; return; }
+    const lista = tests.filter(t => testFiltro === 'todos' || (t.tipo || 'otro') === testFiltro);
+    if(!testSel || !tests.find(t => t.id === testSel)) testSel = lista[0] ? lista[0].id : (tests[0] ? tests[0].id : null);
+    const t = tests.find(x => x.id === testSel);
+    const tiposUsados = todosLosTipos().filter(tt => tests.some(x => (x.tipo || 'otro') === tt.id));
+    const filtros = tiposUsados.length > 1 ? `<div class="pft-filtros"><button type="button" class="pft-f${testFiltro==='todos'?' on':''}" data-f="todos">Todos</button>${tiposUsados.map(tt => `<button type="button" class="pft-f${testFiltro===tt.id?' on':''}" data-f="${tt.id}">${tt.ico} ${tt.nom}</button>`).join('')}</div>` : '';
+    const carr = `<div class="pft-carr">${lista.map(x => { const tt = tipoTest(x.tipo); const n = Object.values(x.resultados||{}).filter(r => numTest(r && r.v) != null).length;
+      return `<button type="button" class="pft-tc${x.id === testSel ? ' on' : ''}" data-id="${x.id}"><span class="pft-tc-f">${fechaCorta(x.fecha)}</span><b>${esc(x.nombre)}</b><span class="pft-tc-k" style="color:${tt.col}">● ${tt.nom}</span><span class="pft-tc-n">${n}/${jugadores.length}</span></button>`; }).join('')}
+      <button type="button" class="pft-tc pft-add" id="pftNuevo">+ Test</button></div>`;
+    if(!t){
+      cuerpo.innerHTML = filtros + carr + `<div class="pft-vacio"><div class="pft-vacio-ico">⏱️</div><b>Todavía no hay tests en ${esc(cat() || 'esta categoría')}</b><p>Creá el primero con <b>+ Test</b>: ponés fecha, nombre y descripción, y el plantel se carga solo para anotar el resultado de cada jugador.</p><button type="button" class="btn primary" id="pftNuevo2">+ Nuevo test</button></div>`;
+      engancharTests(cuerpo, null); return;
+    }
+    decTest = Math.max(decimalesDe(t), serieMismoTest(t).reduce((m, x) => Math.max(m, decimalesDe(x)), 0));
+    const ant = testAnterior(t);
+    const { con, sin } = rankingDe(t);
+    const vals = con.map(f => f.v);
+    const prom = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+    let promAnt = null, mejoraron = 0, compar = 0;
+    if(ant){ const va = jugadores.map(p => valorDe(ant, p.id)).filter(v => v != null); promAnt = va.length ? va.reduce((a,b)=>a+b,0)/va.length : null;
+      con.forEach(f => { const a = valorDe(ant, f.p.id); if(a != null){ compar++; if(mejorQue(t, f.v, a)) mejoraron++; } }); }
+    const dif = (a, b) => t.mejor === 'menos' ? b - a : a - b;   // positivo = mejoró
+    const flecha = (d) => d == null ? '' : (Math.abs(d) < 1e-9 ? '<span class="pft-eq">=</span>' : `<span class="${d>0?'pft-up':'pft-dn'}">${d>0?'▲':'▼'} ${fmtTest(Math.abs(d))}</span>`);
+    const uni = t.unidad ? ' ' + esc(t.unidad) : '';
+    const tt = tipoTest(t.tipo);
+    // Escala de las barras: de la peor a la mejor marca (también la del test anterior)
+    const escala = vals.concat(ant ? jugadores.map(p => valorDe(ant, p.id)).filter(v => v != null) : []);
+    const lo = Math.min.apply(null, escala), hi = Math.max.apply(null, escala);
+    const pct = v => { if(hi === lo) return 80; const s = t.mejor === 'menos' ? (hi - v) / (hi - lo) : (v - lo) / (hi - lo); return 14 + s * 84; };
+    const n = con.length;
+    const colorPos = i => { const q = n <= 1 ? 0 : i / (n - 1); return q < 0.34 ? 'pft-b1' : (q < 0.67 ? 'pft-b2' : 'pft-b3'); };
+    const filas = con.map((f, i) => { const a = ant ? valorDe(ant, f.p.id) : null; const med = i < 3 ? ' pft-m' + (i+1) : '';
+      return `<button type="button" class="pft-rk${testJug === String(f.p.id) ? ' sel' : ''}" data-pid="${f.p.id}">
+        <span class="pft-pos${med}">${i+1}</span><span class="pft-nm">${esc(f.p.name)}</span>
+        <span class="pft-br"><em class="${colorPos(i)}" style="width:${pct(f.v).toFixed(1)}%"></em>${a != null ? `<i class="pft-gh" style="left:${pct(a).toFixed(1)}%"></i>` : ''}</span>
+        <span class="pft-v">${fmtTest(f.v)}</span><span class="pft-e">${a != null ? flecha(dif(f.v, a)) : ''}</span></button>`; }).join('');
+    const sinHtml = sin.length ? `<div class="pft-sin">Sin test: ${sin.map(f => `<span>${(f.r.no === 'lesion' || lesionadosHoy.has(String(f.p.id))) ? '🩹 ' : ''}${esc(f.p.name)}</span>`).join('')}</div>` : '';
+    const mejorF = con[0];
+    const tiles = `<div class="pft-tiles">
+      <div class="pft-tile"><small>Promedio del equipo</small><b>${fmtTest(prom)}${uni}</b><i>${promAnt != null && prom != null ? flecha(dif(prom, promAnt)) + ' vs ' + fechaLarga(ant.fecha).slice(0,5) : (ant ? '' : 'primer test')}</i></div>
+      <div class="pft-tile"><small>Mejor marca</small><b class="pft-oro">${mejorF ? fmtTest(mejorF.v) + uni : '—'}</b><i>${mejorF ? esc(mejorF.p.name) : ''}</i></div>
+      <div class="pft-tile"><small>Mejoraron</small><b class="pft-up">${ant ? mejoraron + ' de ' + compar : '—'}</b><i>${ant ? 'vs ' + fechaLarga(ant.fecha).slice(0,5) : 'falta un test anterior'}</i></div>
+      <div class="pft-tile"><small>Sin test</small><b class="${sin.length ? 'pft-dn' : ''}">${sin.length}</b><i>${sin.slice(0,3).map(f => esc(f.p.name)).join(' · ')}${sin.length > 3 ? '…' : ''}</i></div>
+    </div>`;
+    cuerpo.innerHTML = filtros + carr + `
+      <div class="pft-hd"><div><h3>${esc(t.nombre)} · ${fechaLarga(t.fecha)}</h3>
+        <p>${t.unidad ? esc(t.unidad) + ' · ' : ''}<b class="pft-up">${t.mejor === 'menos' ? 'menos es mejor' : 'más es mejor'}</b> · <span style="color:${tt.col}">${tt.ico} ${tt.nom}</span></p></div>
+        <div class="pft-acc"><button type="button" class="btn small" id="pftEditar">✎ Cargar / editar</button><button type="button" class="btn small" id="pftCompartir">📲 Compartir</button></div></div>
+      ${t.descripcion ? `<div class="pft-desc"><b>📝 Tarea realizada</b><p>${esc(t.descripcion).replace(/\n/g, '<br>')}</p></div>` : ''}
+      ${tiles}
+      <div class="pft-grid">
+        <div class="pft-card"><div class="pft-ch"><b>🏆 Ranking · mejor → peor</b><span>${n} con marca</span></div>
+          ${filas || '<p class="rd-empty">Todavía no cargaste resultados. Tocá <b>✎ Cargar / editar</b>.</p>'}
+          ${ant ? '<div class="pft-leg"><i></i>marca del test anterior · tocá un jugador para ver su evolución</div>' : '<div class="pft-leg">Tocá un jugador para ver su evolución</div>'}
+          ${sinHtml}</div>
+        <div class="pft-col2">${graficoEquipo(t)}${graficoJugador(t)}</div>
+      </div>`;
+    engancharTests(cuerpo, t);
+  }
+
+  // Gráfico de línea (SVG) simple: puntos [{x:'12 FEB', v}], invierte el eje cuando menos es mejor
+  function svgLinea(series, mejor, alto){
+    const H = alto || 150, W = 330, L = 38, R = 14, T = 16, B = 22;
+    const todos = series.flatMap(s => s.pts.map(p => p.v)).filter(v => v != null);
+    if(!todos.length) return '';
+    let lo = Math.min.apply(null, todos), hi = Math.max.apply(null, todos);
+    if(hi === lo){ hi += 1; lo -= 1; }
+    const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+    const n = series[0].pts.length;
+    const X = i => n === 1 ? (L + W - R) / 2 : L + (W - L - R) * i / (n - 1);
+    const Y = v => { const s = (v - lo) / (hi - lo); const q = mejor === 'menos' ? s : 1 - s; return T + (H - T - B) * q; };
+    let g = '';
+    for(let k = 0; k <= 3; k++){ const v = lo + (hi - lo) * k / 3; const y = Y(v); g += `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.07)"/><text x="0" y="${(y+3).toFixed(1)}" fill="#6f8399" font-size="9.5">${fmtTest(Math.round(v*100)/100)}</text>`; }
+    series[0].pts.forEach((p, i) => { g += `<text x="${X(i).toFixed(1)}" y="${H-4}" fill="#6f8399" font-size="9.5" text-anchor="middle">${p.x}</text>`; });
+    series.forEach(s => {
+      const pts = s.pts.map((p, i) => p.v == null ? null : [X(i), Y(p.v), p.v]).filter(Boolean);
+      if(!pts.length) return;
+      const d = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+      if(s.area && pts.length > 1) g += `<path d="${d} L${pts[pts.length-1][0].toFixed(1)} ${H-B} L${pts[0][0].toFixed(1)} ${H-B}Z" fill="${s.area}"/>`;
+      g += `<path d="${d}" fill="none" stroke="${s.col}" stroke-width="${s.w||3}" stroke-linecap="round" stroke-linejoin="round"${s.dash ? ' stroke-dasharray="4 4"' : ''}/>`;
+      pts.forEach((q, i) => { g += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === pts.length-1 ? 5.5 : 4}" fill="${s.col}"/>`; if(s.etq) g += `<text x="${q[0].toFixed(1)}" y="${(q[1]-9).toFixed(1)}" fill="#e8eef5" font-size="10.5" font-weight="700" text-anchor="middle">${fmtTest(q[2])}</text>`; });
+    });
+    return `<svg class="pft-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${g}</svg>`;
+  }
+  function serieMismoTest(t){ return tests.filter(x => mismoTest(x, t)).sort((a,b) => a.fecha.localeCompare(b.fecha)); }
+  function graficoEquipo(t){
+    const serie = serieMismoTest(t);
+    if(serie.length < 2) return `<div class="pft-card"><div class="pft-ch"><b>📈 Evolución del equipo</b><span>${esc(t.nombre)}</span></div><p class="rd-empty">Cuando cargues otro <b>${esc(t.nombre)}</b> vas a ver acá cómo evoluciona el equipo.</p></div>`;
+    const prom = serie.map(x => { const v = jugadores.map(p => valorDe(x, p.id)).filter(v => v != null); return { x: fechaCorta(x.fecha), v: v.length ? v.reduce((a,b)=>a+b,0)/v.length : null }; });
+    const best = serie.map(x => { const v = jugadores.map(p => valorDe(x, p.id)).filter(v => v != null); return { x: fechaCorta(x.fecha), v: v.length ? (t.mejor === 'menos' ? Math.min.apply(null, v) : Math.max.apply(null, v)) : null }; });
+    return `<div class="pft-card"><div class="pft-ch"><b>📈 Evolución del equipo</b><span>${esc(t.nombre)}</span></div>
+      ${svgLinea([{ pts: best, col:'#E6AF46', w:2, dash:true }, { pts: prom, col:'#389bd6', area:'rgba(56,155,214,.14)', etq:true }], t.mejor, 160)}
+      <div class="pft-leg2"><span><i style="background:#389bd6"></i>promedio</span><span><i style="background:#E6AF46"></i>mejor marca</span><span class="pft-up" style="margin-left:auto">${t.mejor === 'menos' ? '↓ menos es mejor' : '↑ más es mejor'}</span></div></div>`;
+  }
+  function graficoJugador(t){
+    const { con } = rankingDe(t);
+    const pid = testJug && jugadores.some(p => String(p.id) === testJug) ? testJug : (con[0] ? String(con[0].p.id) : null);
+    if(!pid) return '';
+    const p = jugadores.find(j => String(j.id) === pid);
+    const serie = serieMismoTest(t);
+    const pts = serie.map(x => ({ x: fechaCorta(x.fecha), v: valorDe(x, pid) }));
+    const pos = con.findIndex(f => String(f.p.id) === pid);
+    const conV = pts.filter(q => q.v != null);
+    let resumen = '';
+    if(conV.length >= 2){ const d = t.mejor === 'menos' ? conV[0].v - conV[conV.length-1].v : conV[conV.length-1].v - conV[0].v;
+      resumen = `<span class="pft-chip ${d >= 0 ? 'pft-up' : 'pft-dn'}">${d >= 0 ? '▲' : '▼'} ${fmtTest(Math.abs(d))}${t.unidad ? ' ' + esc(t.unidad) : ''} desde ${conV[0].x.toLowerCase()}</span>`; }
+    // Su puesto en los otros tests (el último de cada uno)
+    const otros = [];
+    tests.slice().sort((a,b) => b.fecha.localeCompare(a.fecha)).forEach(x => {
+      if(mismoTest(x, t) || otros.some(o => mismoTest(o.t, x))) return;
+      const r = rankingDe(x); const i = r.con.findIndex(f => String(f.p.id) === pid);
+      if(i >= 0) otros.push({ t: x, v: r.con[i].v, pos: i + 1 });
+    });
+    const chips = otros.slice(0, 3).map(o => `<span class="pft-chip" style="color:${tipoTest(o.t.tipo).col};border-color:${tipoTest(o.t.tipo).col}">${esc(o.t.nombre)} ${Number(o.v).toLocaleString('es-AR', { minimumFractionDigits: decimalesDe(o.t), maximumFractionDigits: decimalesDe(o.t) })}${o.t.unidad ? ' ' + esc(o.t.unidad) : ''} · ${o.pos}°</span>`).join('');
+    return `<div class="pft-card"><div class="pft-ch"><b>👤 ${esc(p ? p.name : '')} · evolución</b>${pos >= 0 ? `<span class="pft-chip pft-oro-b">${pos < 3 ? ['🥇','🥈','🥉'][pos] + ' ' : ''}${pos+1}° del equipo</span>` : ''}</div>
+      ${conV.length ? svgLinea([{ pts, col:'#4cc980', etq:true }], t.mejor, 130) : '<p class="rd-empty">No tiene marca en este test.</p>'}
+      ${(resumen || chips) ? `<div class="pft-chips">${resumen}${chips}</div>` : ''}</div>`;
+  }
+
+  function engancharTests(cuerpo, t){
+    cuerpo.querySelectorAll('.pft-f').forEach(b => b.addEventListener('click', () => { testFiltro = b.dataset.f; testSel = null; renderTests(); }));
+    cuerpo.querySelectorAll('.pft-tc[data-id]').forEach(b => b.addEventListener('click', () => { testSel = b.dataset.id; renderTests(); }));
+    ['pftNuevo','pftNuevo2'].forEach(id => { const b = cuerpo.querySelector('#' + id); if(b) b.addEventListener('click', () => abrirTest(null)); });
+    const ed = cuerpo.querySelector('#pftEditar'); if(ed) ed.addEventListener('click', () => abrirTest(t));
+    const co = cuerpo.querySelector('#pftCompartir'); if(co) co.addEventListener('click', () => compartirTest(t));
+    cuerpo.querySelectorAll('.pft-rk').forEach(b => b.addEventListener('click', () => { testJug = b.dataset.pid; renderTests(); }));
+    const sel = cuerpo.querySelector('.pft-tc.on'); if(sel && sel.scrollIntoView) try{ sel.scrollIntoView({ block:'nearest', inline:'nearest' }); }catch(e){}
+  }
+  function compartirTest(t){
+    if(!t) return;
+    const { con } = rankingDe(t); const ant = testAnterior(t);
+    const lin = con.map((f, i) => { const a = ant ? valorDe(ant, f.p.id) : null; const d = a != null ? (t.mejor === 'menos' ? a - f.v : f.v - a) : null;
+      return `${i < 3 ? ['🥇','🥈','🥉'][i] : (i+1) + '.'} ${f.p.name} — ${fmtTest(f.v)}${t.unidad ? ' ' + t.unidad : ''}${d != null && Math.abs(d) > 1e-9 ? (d > 0 ? ' ▲' : ' ▼') + fmtTest(Math.abs(d)) : ''}`; });
+    const txt = `⏱️ ${t.nombre} · ${fechaLarga(t.fecha)} · ${cat() || ''}\n${t.descripcion ? t.descripcion + '\n' : ''}\n${lin.join('\n')}\n\nBenchOne`;
+    if(navigator.share){ navigator.share({ text: txt }).catch(() => {}); return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  }
+
+  function opcionesTipo(sel){
+    const lista = todosLosTipos();
+    if(sel && !lista.some(x => x.id === sel)) lista.splice(lista.length - 1, 0, tipoTest(sel));
+    return lista.map(x => `<option value="${esc(x.id)}"${x.id === sel ? ' selected' : ''}>${x.ico} ${esc(x.nom)}</option>`).join('') + '<option value="__nuevo">➕ Agregar otro tipo…</option>';
+  }
+  function abrirTest(t){
+    let m = document.getElementById('pftModal'); if(m) m.remove();
+    decTest = t ? decimalesDe(t) || null : null;
+    m = document.createElement('div'); m.id = 'pftModal'; m.className = 'cloud-modal-overlay'; m.style.display = 'flex';
+    const nuevo = !t;
+    const base = t || { fecha: clave(new Date()), nombre: '', descripcion: '', tipo: 'velocidad', unidad: '', mejor: 'menos', resultados: {} };
+    const nombres = [...new Set(tests.map(x => x.nombre).filter(Boolean))];
+    const res = JSON.parse(JSON.stringify(base.resultados || {}));
+    m.innerHTML = `<div class="cloud-modal pft-modal">
+      <div class="cloud-modal-head"><h3>⏱️ ${nuevo ? 'Nuevo test' : 'Editar test'}</h3><button class="cloud-close" id="pftClose">✕</button></div>
+      <div class="pft-form">
+        <div class="pft-r2"><label>Fecha<input type="date" id="pftFecha" class="cuarteto-input" value="${base.fecha}"></label>
+          <label>Tipo<select id="pftTipo" class="cuarteto-input">${opcionesTipo(base.tipo || 'velocidad')}</select></label></div>
+        <label>Nombre del test<input id="pftNombre" class="cuarteto-input" list="pftNombres" maxlength="60" placeholder="Ej: Sprint 10 m, Salto CMJ, Yo-Yo" value="${esc(base.nombre)}"><datalist id="pftNombres">${nombres.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
+        <label>Descripción de la tarea realizada<textarea id="pftDesc" class="cuarteto-input" rows="4" maxlength="1000" placeholder="Qué se hizo y cómo: distancia, protocolo, intentos, descansos, superficie, calzado, condiciones…">${esc(base.descripcion||'')}</textarea></label>
+        <div class="pft-r2"><label>Unidad<input id="pftUni" class="cuarteto-input" maxlength="20" placeholder="seg, cm, metros…" value="${esc(base.unidad||'')}"></label>
+          <label>Es mejor<span class="pft-mejor"><button type="button" data-m="menos" class="${base.mejor === 'menos' ? 'on' : ''}">Menos</button><button type="button" data-m="mas" class="${base.mejor !== 'menos' ? 'on' : ''}">Más</button></span></label></div>
+        <div class="pft-auto">✅ <span><b>Plantel de ${esc(cat() || 'la categoría')} cargado automáticamente</b> · ${jugadores.length} jugadores.${lesionadosHoy.size ? ' Los lesionados aparecen marcados.' : ''}</span></div>
+        <div class="pft-jl" id="pftJl"></div>
+        <p class="pft-nota">Coma o punto para decimales. Al guardar, el ranking se ordena solo de la mejor a la peor marca.</p>
+      </div>
+      <div class="pft-pie">${nuevo ? '' : '<button class="btn small" id="pftBorrar">Borrar</button>'}<button class="btn primary" id="pftGuardar">Guardar</button></div>
+    </div>`;
+    document.body.appendChild(m);
+    let mejor = base.mejor === 'menos' ? 'menos' : 'mas';
+    // "➕ Agregar otro tipo…" dentro del desplegable
+    const selTipo = m.querySelector('#pftTipo'); let tipoPrevio = selTipo.value;
+    selTipo.addEventListener('change', async () => {
+      if(selTipo.value !== '__nuevo'){ tipoPrevio = selTipo.value; return; }
+      const nom = prompt('Nombre del nuevo tipo de test (ej: Agilidad, Flexibilidad, Coordinación):');
+      const id = nom ? await agregarTipoPropio(nom) : null;
+      selTipo.innerHTML = opcionesTipo(id || tipoPrevio);
+      tipoPrevio = selTipo.value;
+      if(id) aviso('Tipo "' + tipoTest(id).nom + '" agregado');
+    });
+    const cerrar = () => m.remove();
+    m.querySelector('#pftClose').addEventListener('click', cerrar);
+    m.addEventListener('click', e => { if(e.target === m) cerrar(); });
+    m.querySelectorAll('.pft-mejor button').forEach(b => b.addEventListener('click', () => { mejor = b.dataset.m; m.querySelectorAll('.pft-mejor button').forEach(x => x.classList.toggle('on', x === b)); }));
+    const inpNom = m.querySelector('#pftNombre');
+    // Si elige un test que ya hizo, se completan descripción, unidad, tipo y "es mejor"
+    inpNom.addEventListener('change', () => {
+      const prev = tests.find(x => mismoTest(x, { nombre: inpNom.value }));
+      if(!prev || !nuevo) return actualizarAnt();
+      if(!m.querySelector('#pftDesc').value) m.querySelector('#pftDesc').value = prev.descripcion || '';
+      if(!m.querySelector('#pftUni').value) m.querySelector('#pftUni').value = prev.unidad || '';
+      if(prev.tipo && prev.tipo.charAt(0) === '+' && !tiposPropiosTest.includes(prev.tipo.slice(1))){ tiposPropiosTest.push(prev.tipo.slice(1)); selTipo.innerHTML = opcionesTipo(prev.tipo); }
+      selTipo.value = prev.tipo || 'otro'; tipoPrevio = selTipo.value;
+      mejor = prev.mejor === 'menos' ? 'menos' : 'mas';
+      m.querySelectorAll('.pft-mejor button').forEach(x => x.classList.toggle('on', x.dataset.m === mejor));
+      actualizarAnt();
+    });
+    function anteriorDe(pid){
+      const nom = inpNom.value.trim(); const f = m.querySelector('#pftFecha').value || clave(new Date());
+      const prev = tests.filter(x => (!t || x.id !== t.id) && mismoTest(x, { nombre: nom }) && x.fecha < f).sort((a,b) => b.fecha.localeCompare(a.fecha))[0];
+      return prev ? valorDe(prev, pid) : null;
+    }
+    const txtAnt = pid => { const les = lesionadosHoy.has(String(pid)); const a = anteriorDe(pid); return (les ? '🩹 lesionado' : '') + (les && a != null ? ' · ' : '') + (a != null ? 'ant. ' + fmtTest(a) : ''); };
+    function actualizarAnt(){ m.querySelectorAll('.pft-j').forEach(row => { const sm = row.querySelector('.pft-jn small'); if(sm) sm.textContent = txtAnt(row.dataset.pid); }); }
+    function contar(){ const n = jugadores.filter(p => numTest((res[p.id]||{}).v) != null).length; m.querySelector('#pftGuardar').textContent = `Guardar · ${n} de ${jugadores.length} cargados`; }
+    function pintarJug(){
+      const jl = m.querySelector('#pftJl');
+      jl.innerHTML = jugadores.map(p => { const r = res[p.id] || {}; const les = lesionadosHoy.has(String(p.id)); const no = r.no;
+        return `<div class="pft-j${no ? ' no' : ''}" data-pid="${p.id}">
+          <span class="pft-av">${esc(String(p.number || '').trim() || (p.name||'?').slice(0,2).toUpperCase())}</span>
+          <span class="pft-jn"><b>${esc(p.name)}</b><small>${esc(txtAnt(p.id))}</small></span>
+          <button type="button" class="pft-nohizo${no ? ' on' : ''}" title="No hizo el test">${no ? 'No hizo' : '✕'}</button>
+          <input class="pft-in" inputmode="decimal" placeholder="—" value="${no ? '' : (r.v != null ? String(r.v).replace('.', ',') : '')}"${no ? ' disabled' : ''}>
+        </div>`; }).join('') || '<p class="rd-empty">No hay jugadores en el plantel de esta categoría. Cargalos en Estadísticas → Plantel.</p>';
+      jl.querySelectorAll('.pft-j').forEach(row => {
+        const pid = row.dataset.pid; const inp = row.querySelector('.pft-in');
+        inp.addEventListener('input', () => { const v = numTest(inp.value); res[pid] = Object.assign({}, res[pid] || {}); if(v == null) delete res[pid].v; else res[pid].v = v; delete res[pid].no; contar(); });
+        inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); const sig = row.nextElementSibling && row.nextElementSibling.querySelector('.pft-in:not([disabled])'); if(sig) sig.focus(); else inp.blur(); } });
+        row.querySelector('.pft-nohizo').addEventListener('click', () => {
+          const r = res[pid] = Object.assign({}, res[pid] || {});
+          if(r.no){ delete r.no; } else { r.no = lesionadosHoy.has(String(pid)) ? 'lesion' : 'no'; delete r.v; }
+          pintarJug(); contar();
+        });
+      });
+      contar();
+    }
+    // Lesionados: arrancan como "No hizo" en un test nuevo
+    if(nuevo) jugadores.forEach(p => { if(lesionadosHoy.has(String(p.id))) res[p.id] = { no: 'lesion' }; });
+    pintarJug();
+    m.querySelector('#pftFecha').addEventListener('change', actualizarAnt);
+    m.querySelector('#pftGuardar').addEventListener('click', async () => {
+      const nombre = inpNom.value.trim(); if(!nombre){ aviso('Ponele un nombre al test'); inpNom.focus(); return; }
+      const fecha = m.querySelector('#pftFecha').value; if(!fecha){ aviso('Elegí la fecha'); return; }
+      const limpio = {}; Object.keys(res).forEach(k => { const r = res[k] || {}; const o = {}; if(numTest(r.v) != null) o.v = numTest(r.v); if(r.no) o.no = r.no; if(r.obs) o.obs = r.obs; if(Object.keys(o).length) limpio[k] = o; });
+      const fila = { club_id: String(await window.__getClubId()), categoria: cat(), temporada: temp(), fecha, nombre, descripcion: m.querySelector('#pftDesc').value.trim() || null,
+        tipo: (selTipo.value === '__nuevo' ? 'otro' : selTipo.value), unidad: m.querySelector('#pftUni').value.trim() || null, mejor, resultados: limpio, updated_at: new Date().toISOString() };
+      const btn = m.querySelector('#pftGuardar'); btn.disabled = true;
+      try{
+        const sb = window.__sb;
+        const r = nuevo ? await sb.from('pf_tests').insert(fila).select().single() : await sb.from('pf_tests').update(fila).eq('id', t.id).select().single();
+        if(r.error) throw r.error;
+        const g = Object.assign({}, fila, r.data || {}, { fecha: String((r.data && r.data.fecha) || fecha).slice(0,10), resultados: (r.data && r.data.resultados) || limpio });
+        if(!g.id) g.id = (t && t.id) || ('tmp' + Date.now());
+        const i = tests.findIndex(x => x.id === g.id); if(i >= 0) tests[i] = g; else tests.push(g);
+        tests.sort((a,b) => b.fecha.localeCompare(a.fecha));
+        testSel = g.id; testFiltro = 'todos';
+        cerrar(); aviso('Test guardado'); renderTests();
+      }catch(e){
+        console.error('guardar test', e); btn.disabled = false;
+        const msg = String(e.message || '');
+        aviso(/pf_tests|does not exist|schema cache/i.test(msg) ? 'Falta correr el SQL 24-tests-fisicos.sql en Supabase' : (/row-level|permission/i.test(msg) ? 'Tu usuario no tiene permiso para cargar en esta categoría' : 'No se pudo guardar el test'));
+      }
+    });
+    const bo = m.querySelector('#pftBorrar');
+    if(bo) bo.addEventListener('click', async () => {
+      if(!confirm('¿Borrar el test "' + t.nombre + '" del ' + fechaLarga(t.fecha) + '? Se borran también sus resultados.')) return;
+      try{ const r = await window.__sb.from('pf_tests').delete().eq('id', t.id); if(r.error) throw r.error; tests = tests.filter(x => x.id !== t.id); testSel = null; cerrar(); aviso('Test borrado'); renderTests(); }
+      catch(e){ console.error(e); aviso('No se pudo borrar'); }
+    });
   }
 
   // ───── SEMANA ─────
@@ -30857,7 +31367,7 @@ async function exportarGrupoOrdenado(nombre, clips){
   montarSolapas();
   if(window.__onCategorySubscribe){
     window.__onCategorySubscribe(() => {
-      cargado = false; sesionRPE = null;
+      cargado = false; sesionRPE = null; testsKey = ''; testSel = null; testJug = null;
       const page = document.getElementById('pfPage');
       if(page && page.style.display !== 'none'){ page.innerHTML = '<div class="pf-cargando">Cargando…</div>'; asegurar(true).then(render); }
       else asegurar(true).then(() => { if(window.__dtRender) window.__dtRender(); });
