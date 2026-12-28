@@ -4675,6 +4675,26 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   .live-scoreboard{width:100% !important;max-width:100% !important;box-sizing:border-box;align-self:stretch;}
   .live-scoreboard .lsb-result{justify-content:center;width:100%;}
 }
+@media (min-width:821px){ .pl-grid:has(> .pl-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;} }
+.pl-medida{background:radial-gradient(120% 70% at 100% 0%,rgba(37,211,102,.13),transparent 60%),var(--card, #111a26);}
+.pl-medida-top{display:flex;align-items:center;gap:10px;margin:4px 0 6px;}
+.pl-medida-avs{display:inline-flex;}
+.pl-medida-avs i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 10px/1 'JetBrains Mono',monospace;color:#0b1220;background:var(--success);border:2px solid #111a26;margin-left:-8px;}
+.pl-medida-avs i:first-child{margin-left:0;background:#389bd6;color:#fff;}
+.pl-medida-avs i:nth-child(2){background:#E6AF46;}
+.pl-medida-avs i:last-child{background:rgba(255,255,255,.12);color:#fff;}
+.pl-medida-kick{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted,#8fa0b3);font-weight:700;}
+.pl-medida-list{list-style:none;margin:12px 0 14px;padding:0;display:flex;flex-direction:column;gap:9px;}
+.pl-medida-list li{position:relative;padding-left:26px;font-size:13.5px;line-height:1.35;color:var(--text,#e8eef5);}
+.pl-medida-list li::before{content:'✓';position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#0b1220;background:var(--success);}
+.pl-medida-precio{border-top:1px dashed rgba(255,255,255,.14);padding-top:12px;margin-bottom:12px;}
+.pl-medida-q{font-size:19px;line-height:1.25;color:#fff;}
+.pl-medida-q b{color:var(--success);}
+.pl-medida-sub{font-size:12.5px;color:var(--muted,#8fa0b3);margin-top:4px;}
+.pl-medida-cupo{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:#E6AF46;background:rgba(230,175,70,.12);border:1px solid rgba(230,175,70,.35);border-radius:20px;padding:3px 10px;}
+.pl-wa-ico{width:22px;height:22px;margin-right:8px;flex:none;}
+.pl-medida-btn{background:#25D366 !important;color:#fff !important;box-shadow:0 6px 18px rgba(37,211,102,.28);display:flex !important;align-items:center;justify-content:center;white-space:nowrap;}
+.pl-medida-btn:hover{background:#1ebe5a !important;}
 </style>
 </head>
 <body>
@@ -7025,7 +7045,7 @@ window.__PAY = {
       ]
     },
     entrenador: {
-      name:'Entrenador', maxCategories:2, badge:'', note:'Hasta 2 categorías',
+      name:'Entrenador', maxCategories:2, badge:'', note:'1 o 2 categorías',
       desc:'Para el DT que dirige una o dos categorías.',
       feature:'Todas las herramientas incluidas.',
       durations: [
@@ -7047,8 +7067,9 @@ window.__PAY = {
       ]
     },
     club: {
-      name:'Club', maxCategories:8, badge:'Mejor precio', note:'Todas las categorías + equipo del club',
-      desc:'Para clubes que gestionan todas las inferiores con su cuerpo técnico y coordinación.',
+      name:'A tu medida', maxCategories:8, badge:'Para clubes', note:'Pensado para coordinadores y clubes con varios entrenadores', aMedida:true,
+      waTexto:'¡Hola! Quiero saber más del pack A tu medida de Benchone para mi club.',
+      desc:'Para clubes y coordinaciones: todas las categorías, cada profe con su cuenta, resúmenes para la coordinación, implementación y acompañamiento.',
       feature:'Todas las herramientas + equipo del club: cada profe con su cuenta, coordinación y resúmenes del lunes y del mes.',
       durations: [
         { months:1, ars:26000, usd:23, mpLink:'https://mpago.la/1e9L2MW', stripeLink:'', comparacion:'≈ una pizza grande al mes' },
@@ -7059,7 +7080,7 @@ window.__PAY = {
     }
   },
   defaultPack: 'entrenador',   // pack que se asume si un club no tiene uno asignado
-  packOrder: ['entrenador','multi','club']   // orden en que se muestran
+  packOrder: ['entrenador','club']   // orden en que se muestran ('multi' queda oculto: sigue valiendo para quien ya lo tiene)
 };
 // Formatea un precio según la moneda elegida. Recibe un objeto duración {ars, usd}.
 // ── Descuento de amigos fundadores ──
@@ -7311,9 +7332,10 @@ window.__openPackLimit = function(catNueva){
   // Qué packs tienen más categorías que el actual (para sugerir la mejora)
   const orden = P.packOrder || ['entrenador','multi','club'];
   const mejores = orden.filter(k => P.packs && P.packs[k] && P.packs[k].maxCategories > limite);
-  const sugerencia = mejores.length
-    ? `<p class="pl-hint" style="margin-top:8px;">Con el pack <b>${P.packs[mejores[0]].name}</b> podés usar hasta ${P.packs[mejores[0]].maxCategories} categorías.</p>`
-    : '';
+  const sugerencia = !mejores.length ? ''
+    : (P.packs[mejores[0]].aMedida
+      ? `<p class="pl-hint" style="margin-top:8px;">¿Coordinás o trabajás con varios entrenadores? Está el pack <b>${P.packs[mejores[0]].name}</b>: escribinos por WhatsApp y lo armamos para tu club.</p>`
+      : `<p class="pl-hint" style="margin-top:8px;">Con el pack <b>${P.packs[mejores[0]].name}</b> podés usar hasta ${P.packs[mejores[0]].maxCategories} categorías.</p>`);
   const tuyas = ocupadas.map(c => `<span class="pl-owned-chip">${c}</span>`).join('');
   m = document.createElement('div');
   m.id = 'packLimitModal';
@@ -7885,24 +7907,10 @@ function abrirPlanesLanding(){
         '6':{ precio:'96.000', link:'https://mpago.la/2td2E4F', ahorro:'Ahorrás $36.000' },
         '12':{ precio:'168.000', link:'https://mpago.la/2tmfXAz', ahorro:'Ahorrás $96.000' }
       } },
-    { nombre:'Multi', cat:'Hasta 4 categorías', catNum:'4', desc:'Para el DT o cuerpo técnico que maneja varias divisiones. Cada categoría con su plantel, sus stats y sus videos.',
-      incluye:'Todo para hasta 4 planteles',
-      color:'var(--gold, #E6AF46)', badge:'⭐ El más elegido',
-      dur:{
-        '1':{ precio:'24.000', link:'https://mpago.la/31V71yr' },
-        '3':{ precio:'62.000', link:'https://mpago.la/1wvHkjv', ahorro:'Ahorrás $10.000' },
-        '6':{ precio:'120.000', link:'https://mpago.la/2YQ7DNq', ahorro:'Ahorrás $24.000' },
-        '12':{ precio:'216.000', link:'https://mpago.la/1ZAeZPH', ahorro:'Ahorrás $72.000' }
-      } },
-    { nombre:'Club', cat:'Categorías ilimitadas', catNum:'∞', desc:'Para el club que quiere todas sus divisiones adentro. Sin límite de categorías, cada una completa.',
-      incluye:'Todo para categorías ilimitadas',
-      color:'var(--success)', badge:'',
-      dur:{
-        '1':{ precio:'26.000', link:'https://mpago.la/1e9L2MW' },
-        '3':{ precio:'68.000', link:'https://mpago.la/1hyyATj', ahorro:'Ahorrás $10.000' },
-        '6':{ precio:'132.000', link:'https://mpago.la/1ncNVhD', ahorro:'Ahorrás $24.000' },
-        '12':{ precio:'240.000', link:'https://mpago.la/22o3t56', ahorro:'Ahorrás $72.000' }
-      } }
+    { nombre:'A medida', cat:'3 o más categorías + equipo del club', catNum:'3+', medida:true,
+      desc:'Para clubes y coordinaciones: todas las categorías, cada profe con su cuenta, resúmenes para la coordinación, implementación y acompañamiento.',
+      incluye:'Todo para tu club',
+      color:'var(--success)', badge:'Clubes', dur:{} }
   ];
   const herramientas = [
     { i:'🎬', t:'Editor de video', d:'Recortás jugadas y armás informes con tus tags' },
@@ -7915,7 +7923,24 @@ function abrirPlanesLanding(){
   const ov = document.createElement('div');
   ov.className = 'plans-landing-overlay';
   const herramientasHTML = herramientas.map(h => `<div class="pl-tool"><span class="pl-tool-ico">${h.i}</span><div class="pl-tool-txt"><b>${h.t}</b><small>${h.d}</small></div></div>`).join('');
+  const waMedida = 'https://wa.me/' + ((window.__PAY && window.__PAY.whatsapp) || '5491164517593') + '?text=' + encodeURIComponent('¡Hola! Quiero saber más del pack A tu medida de Benchone para mi club.');
   const cards = planes.map((p, pi) => {
+    if(p.medida) return `
+    <div class="pl-card pl-destacado pl-medida" style="--plan-color:${p.color}">
+      <div class="pl-badge">⭐ Para clubes</div>
+      <div class="pl-medida-top"><span class="pl-medida-avs"><i>DT</i><i>PF</i><i>CO</i><i>+</i></span><span class="pl-medida-kick">Varios entrenadores · una coordinación</span></div>
+      <div class="pl-nombre">A tu medida</div>
+          <div class="pl-cat">Pensado para coordinadores y clubes con varios entrenadores</div>
+          <ul class="pl-medida-list">
+            <li>Cada profe con su cuenta y sus categorías</li>
+            <li>Resumen semanal y mensual para la coordinación</li>
+            <li>Implementación y capacitación en tu club</li>
+            <li>Todos los datos del club en un solo lugar</li>
+          </ul>
+          <div class="pl-medida-precio"><div class="pl-medida-q">Precio <b>a la medida de tu club</b></div><div class="pl-medida-sub">Te armamos la propuesta según tus categorías y tu equipo</div><div class="pl-medida-cupo">🔥 Cupos de lanzamiento limitados</div></div>
+          <a class="pl-pay-btn pl-medida-btn" href="${waMedida}" target="_blank" rel="noopener"><svg class="pl-wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.9-10.9 10.9zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg> Consultá por WhatsApp</a>
+      <button class="pl-trial" data-plan="${p.nombre}">🎁 O probá 7 días gratis</button>
+    </div>`;
     const opt1 = p.dur['1'];
     return `
     <div class="pl-card ${p.badge?'pl-destacado':''}" style="--plan-color:${p.color}" data-plan-idx="${pi}">
@@ -7949,7 +7974,7 @@ function abrirPlanesLanding(){
         <div class="pl-tools-grid">${herramientasHTML}</div>
       </div>
       <div class="pl-grid">${cards}</div>
-      <div class="pl-foot">Pago seguro con MercadoPago · Cuanto más largo el plan, más ahorrás</div>
+      <div class="pl-foot">Pago seguro con MercadoPago · Clubes y coordinaciones: escribinos por WhatsApp</div>
     </div>`;
   document.body.appendChild(ov);
   const cerrar = () => ov.remove();
@@ -7957,7 +7982,7 @@ function abrirPlanesLanding(){
   ov.addEventListener('click', e => { if(e.target === ov) cerrar(); });
 
   // Selector de duración: al tocar, cambia el precio, el ahorro y el link de pago.
-  ov.querySelectorAll('.pl-card').forEach(card => {
+  ov.querySelectorAll('.pl-card[data-plan-idx]').forEach(card => {
     const pi = parseInt(card.dataset.planIdx, 10);
     const plan = planes[pi];
     const numEl = card.querySelector('.pl-precio-num');
@@ -8455,7 +8480,7 @@ let clubId = null;
 })();
 
 // Versión publicada: se muestra abajo de las novedades (campanita). Cambiarla en cada subida.
-window.__BO_VERSION = '25/12 · AV';
+window.__BO_VERSION = '27/12 · MED';
   // Logo de BenchOne embebido (así sale siempre en imágenes y PDF, aunque no haya internet).
   window.__BO_LOGO_ICO = 'data:image/jpeg;base64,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';
   window.__boMarca = function(px){ px = px || 18; return '<span style="display:inline-flex;align-items:center;gap:' + Math.round(px*0.45) + 'px;white-space:nowrap;"><img src="' + window.__BO_LOGO_ICO + '" alt="" style="height:' + Math.round(px*2.8) + 'px;width:auto;border-radius:' + Math.round(px*0.3) + 'px;display:block;border:1px solid #33495E;">BENCHONE<span style="color:#E5342A;">·</span></span>'; };
@@ -25050,6 +25075,26 @@ try{
       order.forEach(key=>{
         const pk = P.packs[key]; if(!pk) return;
         if(pk.soloFundador && !esFundador) return;
+        // Pack a medida: sin precio, se consulta por WhatsApp.
+        if(pk.aMedida){
+          const wa = P.whatsapp ? ('https://wa.me/'+P.whatsapp+'?text='+encodeURIComponent(pk.waTexto||'¡Hola! Quiero el pack a medida de Benchone.')) : '#';
+          cards += `
+        <div class="pl-card pl-destacado pl-medida" style="--plan-color:var(--success)" data-pack="${key}">
+          <div class="pl-badge">⭐ Para clubes</div>
+          <div class="pl-medida-top"><span class="pl-medida-avs"><i>DT</i><i>PF</i><i>CO</i><i>+</i></span><span class="pl-medida-kick">Varios entrenadores · una coordinación</span></div>
+          <div class="pl-nombre">A tu medida</div>
+          <div class="pl-cat">Pensado para coordinadores y clubes con varios entrenadores</div>
+          <ul class="pl-medida-list">
+            <li>Cada profe con su cuenta y sus categorías</li>
+            <li>Resumen semanal y mensual para la coordinación</li>
+            <li>Implementación y capacitación en tu club</li>
+            <li>Todos los datos del club en un solo lugar</li>
+          </ul>
+          <div class="pl-medida-precio"><div class="pl-medida-q">Precio <b>a la medida de tu club</b></div><div class="pl-medida-sub">Te armamos la propuesta según tus categorías y tu equipo</div><div class="pl-medida-cupo">🔥 Cupos de lanzamiento limitados</div></div>
+          <a class="pl-pay-btn pl-medida-btn" href="${wa}" target="_blank" rel="noopener"><svg class="pl-wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.9-10.9 10.9zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg> Consultá por WhatsApp</a>
+        </div>`;
+          return;
+        }
         const esAmigo = !!pk.soloFundador;
         const precioDe = (m)=> esAmigo ? m : window.__conDescuento(m);
         // Número de categorías para el título grande.
