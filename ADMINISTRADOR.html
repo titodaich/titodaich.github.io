@@ -517,6 +517,14 @@ body.admin-active #adminApp{display:block;}
     <p style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);margin:16px 0 0;line-height:1.5;">Suma el precio mensual del pack de cada cuenta con pago confirmado (activa). Es una referencia cercana; el monto exacto depende del período que pagó cada uno.</p>
   </div>
 
+  <!-- ===== CONSULTAS POR WHATSAPP ===== -->
+  <div class="section-head">
+    <h2>📲 Consultas por WhatsApp</h2>
+  </div>
+  <div id="waBox" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:26px;">
+    <div style="font-size:12px;color:var(--muted);">Cargando…</div>
+  </div>
+
   <!-- ===== INGRESO ESTIMADO ===== -->
   <div class="section-head">
     <h2>Ingreso estimado</h2>
@@ -806,7 +814,7 @@ body.admin-active #adminApp{display:block;}
         <div class="pay-months" id="payPacks" style="grid-template-columns:1fr 1fr 1fr;">
           <button class="pay-month-btn selected" data-pack="entrenador">Entrenador<br><small>2 categorías</small></button>
           <button class="pay-month-btn" data-pack="multi">Multi<br><small>4 categorías</small></button>
-          <button class="pay-month-btn" data-pack="club">Club<br><small>8 categorías</small></button>
+          <button class="pay-month-btn" data-pack="club">Club<br><small>Todas + equipo</small></button>
         </div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:12px 0 6px;">Período pagado</div>
         <div class="pay-months" id="payMonths">
@@ -815,6 +823,12 @@ body.admin-active #adminApp{display:block;}
           <button class="pay-month-btn" data-months="6">6 meses</button>
           <button class="pay-month-btn" data-months="12">12 meses</button>
         </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:12px 0 6px;">Precio pactado por mes (opcional)</div>
+        <div style="display:flex;gap:6px;">
+          <select id="payMoneda" style="flex:0 0 78px;padding:10px 6px;border-radius:9px;background:var(--panel-2);color:var(--chalk);border:1px solid var(--line);"><option value="ars">$</option><option value="usd">US$</option></select>
+          <input id="payPactado" type="number" min="0" step="1" placeholder="Vacío = precio de lista" style="flex:1;padding:10px;border-radius:9px;background:var(--panel-2);color:var(--chalk);border:1px solid var(--line);">
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px;">Para clubes con precio a medida (ej. Hebraica). Es lo que suma en Ingresos reales.</div>
         <div class="pay-info" id="payInfo"></div>
         <button class="btn-primary" id="payConfirm" style="width:100%;margin-top:14px;">Confirmar pago y activar</button>
       </div>
@@ -1234,7 +1248,9 @@ async function loadUsers(){
     // Membresías (club + rol) de todos
     const { data: memberships } = await sb.from('memberships').select('user_id, role, club_id');
     // Clubes
-    const { data: clubs } = await sb.from('clubs').select('id, name, es_fundador, subscription_status, trial_ends_at, subscription_ends_at');
+    let { data: clubs, error: cErr } = await sb.from('clubs').select('id, name, es_fundador, subscription_status, trial_ends_at, subscription_ends_at, precio_pactado, precio_moneda');
+    if(cErr){ ({ data: clubs } = await sb.from('clubs').select('id, name, es_fundador, subscription_status, trial_ends_at, subscription_ends_at')); }
+    window.__clubsPrecio = {}; (clubs||[]).forEach(c => { window.__clubsPrecio[c.id] = c; });
     // Proyectos (para contar por club -> por usuario creador)
     const { data: projects } = await sb.from('projects').select('id, name, club_id, created_by, created_at');
 
@@ -1327,8 +1343,10 @@ async function loadClubs(){
   const rows = document.getElementById('clubRows');
   if(rows) rows.innerHTML = '<tr><td colspan="5"><div class="loading-note">Cargando clubes…</div></td></tr>';
   try{
-    const { data, error } = await sb.from('clubs')
-      .select('id, name, subscription_status, trial_ends_at, subscription_ends_at, created_at, pack, es_fundador, descuento_pct, vendedor_id, codigo_usado');
+    let { data, error } = await sb.from('clubs')
+      .select('id, name, subscription_status, trial_ends_at, subscription_ends_at, created_at, pack, es_fundador, descuento_pct, vendedor_id, codigo_usado, precio_pactado, precio_moneda');
+    if(error){ ({ data, error } = await sb.from('clubs')
+      .select('id, name, subscription_status, trial_ends_at, subscription_ends_at, created_at, pack, es_fundador, descuento_pct, vendedor_id, codigo_usado')); }
     if(error) throw error;
     clubs = data || [];
     renderClubs();
@@ -1932,6 +1950,8 @@ function openPayModal(clubId){
   document.getElementById('payClubName').textContent = 'Confirmar pago · ' + (c ? c.name : '');
   document.querySelectorAll('#payMonths .pay-month-btn').forEach(b=>b.classList.toggle('selected', b.dataset.months==='1'));
   document.querySelectorAll('#payPacks .pay-month-btn').forEach(b=>b.classList.toggle('selected', b.dataset.pack===paySelPack));
+  document.getElementById('payPactado').value = (c && c.precio_pactado != null) ? c.precio_pactado : '';
+  document.getElementById('payMoneda').value = (c && c.precio_moneda) || 'ars';
   updatePayInfo();
   document.getElementById('payModal').classList.add('show');
 }
@@ -1964,8 +1984,14 @@ document.getElementById('payConfirm').addEventListener('click', async ()=>{
   const c = clubs.find(x=>x.id===payClubId);
   const base = (c && c.subscription_ends_at && new Date(c.subscription_ends_at)>new Date()) ? new Date(c.subscription_ends_at) : new Date();
   const end = new Date(base); end.setMonth(end.getMonth() + paySelMonths);
-  const { error } = await sb.from('clubs').update({ subscription_status:'active', subscription_ends_at: end.toISOString(), pack: paySelPack }).eq('id', payClubId);
-  if(error){ alert('No se pudo confirmar: '+error.message); return; }
+  const pactRaw = document.getElementById('payPactado').value.trim();
+  const upd = { subscription_status:'active', subscription_ends_at: end.toISOString(), pack: paySelPack };
+  if(pactRaw !== '' || (c && c.precio_pactado != null)){
+    upd.precio_pactado = pactRaw === '' ? null : Number(pactRaw);
+    upd.precio_moneda = document.getElementById('payMoneda').value;
+  }
+  const { error } = await sb.from('clubs').update(upd).eq('id', payClubId);
+  if(error){ alert('No se pudo confirmar: '+error.message + (/precio_/.test(error.message)?'\n\nCorré primero el SQL 21-whatsapp-y-precio-pactado.sql':'')); return; }
 
   // Si el club vino por un vendedor, registramos su comisión
   if(c && c.vendedor_id){
@@ -2136,6 +2162,31 @@ function updateStats(){
   actualizarClubesDistintos();
   renderNuevos24hs();
   renderIngresosReales();
+  loadWaClics();
+}
+
+// Caja "Consultas por WhatsApp": cuántas veces tocaron los botones de WhatsApp.
+async function loadWaClics(){
+  const box = document.getElementById('waBox'); if(!box) return;
+  const desde = new Date(Date.now() - 30*864e5).toISOString();
+  const { data, error } = await sb.from('wa_clics').select('created_at, origen, user_id, club_id').gte('created_at', desde).order('created_at', { ascending:false }).limit(1000);
+  if(error){ box.innerHTML = '<div style="font-size:12px;color:var(--muted);">Corré el SQL <b>21-whatsapp-y-precio-pactado.sql</b> para empezar a contar las consultas.</div>'; return; }
+  const ahora = Date.now();
+  const cuenta = dias => (data||[]).filter(r => ahora - new Date(r.created_at).getTime() <= dias*864e5).length;
+  const NOM = { 'landing-planes':'Planes (antes de entrar)', 'app-planes':'Planes (dentro de la app)', 'limite':'Cartel de límite de categorías', 'flotante':'Botón flotante de inicio' };
+  const porOrigen = {}; (data||[]).forEach(r => { porOrigen[r.origen] = (porOrigen[r.origen]||0) + 1; });
+  const card = (t,v) => `<div style="flex:1;min-width:90px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;"><div style="font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:#25D366;line-height:1;">${v}</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px;">${t}</div></div>`;
+  let h = `<div style="display:flex;gap:10px;flex-wrap:wrap;">${card('Hoy', cuenta(1))}${card('7 días', cuenta(7))}${card('30 días', (data||[]).length)}</div>`;
+  const orig = Object.keys(porOrigen).sort((a,b)=>porOrigen[b]-porOrigen[a]);
+  if(orig.length){
+    h += '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;">';
+    orig.forEach(o => { h += `<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--chalk);"><span>${escapeHtmlA(NOM[o]||o)}</span><span style="font-family:'JetBrains Mono',monospace;">${porOrigen[o]}</span></div>`; });
+    h += '</div>';
+  } else {
+    h += '<div style="font-size:12px;color:var(--muted);margin-top:12px;">Todavía nadie tocó un botón de WhatsApp en los últimos 30 días.</div>';
+  }
+  h += '<p style="font-family:\'JetBrains Mono\',monospace;font-size:10.5px;color:var(--muted);margin:14px 0 0;">Cuenta clics en los botones, no mensajes enviados.</p>';
+  box.innerHTML = h;
 }
 
 // Caja "Ingresos reales": suma el precio mensual del pack de cada cuenta con
@@ -2152,25 +2203,34 @@ function renderIngresosReales(){
   const COLORES = { amigo:'#E0A93B', entrenador:'#2F8FCB', multi:'#4CAF6D', club:'#E5342A' };
 
   // Contamos las cuentas activas (pago confirmado) por pack.
+  // Clubes con precio pactado: cuentan UNA vez, con su precio (no por cada integrante).
+  const CP = window.__clubsPrecio || {};
+  const pactados = {};   // clubId -> {nombre, precio, moneda}
   const porPack = {};
   let totalActivos = 0;
   (users || []).forEach(u => {
     if(u.subStatus === 'active'){
+      totalActivos++;
+      const cp = u.clubId && CP[u.clubId];
+      if(cp && cp.precio_pactado != null){
+        pactados[u.clubId] = { nombre: cp.name || u.club, precio: Number(cp.precio_pactado)||0, moneda: cp.precio_moneda || 'ars' };
+        return;
+      }
       const pack = (u.pack || 'entrenador');
       porPack[pack] = (porPack[pack] || 0) + 1;
-      totalActivos++;
     }
   });
 
-  // Total en pesos
-  let total = 0;
+  // Total en pesos (+ dólares aparte si hay pactados en USD)
+  let total = 0, totalUsd = 0;
   Object.keys(porPack).forEach(pack => {
     const precio = PRECIOS[pack] || 0;
     total += precio * porPack[pack];
   });
+  Object.values(pactados).forEach(pc => { if(pc.moneda === 'usd') totalUsd += pc.precio; else total += pc.precio; });
 
   const fmt = n => '$' + (n||0).toLocaleString('es-AR');
-  totalEl.textContent = fmt(total);
+  totalEl.innerHTML = fmt(total) + (totalUsd ? ' <span style="font-size:26px;">+ US$ ' + totalUsd.toLocaleString('es-AR') + '</span>' : '');
   countEl.textContent = totalActivos === 0
     ? 'Todavía no hay pagos confirmados.'
     : totalActivos + (totalActivos === 1 ? ' cuenta con pago activo' : ' cuentas con pago activo');
@@ -2192,6 +2252,16 @@ function renderIngresosReales(){
       <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--chalk);">${fmt(subtotal)}</span>
     </div>`;
   });
+  Object.values(pactados).forEach(pc => {
+    html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+        <span style="width:9px;height:9px;border-radius:50%;background:#25D366;flex-shrink:0;"></span>
+        <span style="font-size:13px;color:var(--chalk);">A tu medida · ${escapeHtmlA(pc.nombre)}</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">precio pactado</span>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--chalk);">${pc.moneda==='usd' ? 'US$ '+pc.precio.toLocaleString('es-AR') : fmt(pc.precio)}</span>
+    </div>`;
+  });
   desgEl.innerHTML = html || '<div style="font-size:12px;color:var(--muted);">Cuando confirmes pagos, vas a ver acá cuánto suma cada pack.</div>';
 
   // Lista de quiénes confirmaron el pago (nombre, club, pack, monto)
@@ -2205,14 +2275,15 @@ function renderIngresosReales(){
       lh += '<div style="display:flex;flex-direction:column;gap:8px;">';
       pagadores.forEach(u => {
         const pack = (u.pack || 'entrenador');
-        const precio = PRECIOS[pack] || 0;
+        const cpu = u.clubId && CP[u.clubId];
+        const precio = (cpu && cpu.precio_pactado != null) ? null : (PRECIOS[pack] || 0);
         const club = (u.club && u.club !== '—') ? escapeHtmlA(u.club) : '<span style="color:var(--danger);">sin club</span>';
         lh += `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;">
           <div style="min-width:0;">
             <div style="font-size:13px;color:var(--chalk);">${escapeHtmlA(u.name||'—')}</div>
             <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">${club} · ${NOMBRES[pack]||pack}</div>
           </div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--success,#4CAF6D);flex-shrink:0;">${fmt(precio)}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--success,#4CAF6D);flex-shrink:0;">${precio === null ? 'pactado (club)' : fmt(precio)}</span>
         </div>`;
       });
       lh += '</div>';
@@ -2535,7 +2606,7 @@ function renderUserSubscription(u){
   }
   const pagoTxt = u.subPaidAt ? ('<br><span style="font-size:11px;color:var(--muted);">Último pago: '+fmtDate(u.subPaidAt)+'</span>') : '';
   // Nombre legible del pack actual
-  const packNames = { entrenador:'Entrenador (2 categorías)', multi:'Multi (4 categorías)', club:'Club (todas)' };
+  const packNames = { entrenador:'Entrenador (2 categorías)', multi:'Multi (4 categorías)', club:'Club (todas + equipo del club)', amigo:'Amigo (todas + equipo del club)' };
   const packTxt = '<br><span style="font-size:12px;color:var(--accent-2,#2F8FCB);">📦 Pack: <b>'+(packNames[u.pack]||u.pack||'—')+'</b></span>';
   info.innerHTML = detalle + pagoTxt + packTxt;
 
@@ -2544,9 +2615,9 @@ function renderUserSubscription(u){
   packRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line);';
   const packLbl = document.createElement('span');
   packLbl.style.cssText = 'width:100%;font-size:11px;color:var(--muted);font-family:\'JetBrains Mono\',monospace;text-transform:uppercase;';
-  packLbl.textContent = 'Pack (categorías)';
+  packLbl.textContent = 'Pack';
   packRow.appendChild(packLbl);
-  [['entrenador','2 categorías'],['multi','4 categorías'],['club','Todas']].forEach(([key,label]) => {
+  [['entrenador','Entrenador · 2 cat.'],['multi','Multi · 4 cat.'],['club','Club · todas + equipo']].forEach(([key,label]) => {
     const bp = document.createElement('button');
     const activo = (u.pack||'entrenador') === key;
     bp.className = 'btn-mini';
@@ -2648,7 +2719,7 @@ async function confirmarPago(u){
     '¿Qué PACK pagó? Escribí el número:\n' +
     '  1 = Entrenador (hasta 2 categorías)\n' +
     '  2 = Multi (hasta 4 categorías)\n' +
-    '  3 = Club (todas las categorías)',
+    '  3 = Club (todas las categorías + equipo del club)',
     '1'
   );
   if(packInput === null) return; // canceló
@@ -2752,7 +2823,7 @@ function subCategoria(u){
 
 // Setea el pack (categorías permitidas) del usuario vía RPC.
 async function setPack(u, pack){
-  const nombres = { entrenador:'Entrenador (2 categorías)', multi:'Multi (4 categorías)', club:'Club (todas)' };
+  const nombres = { entrenador:'Entrenador (2 categorías)', multi:'Multi (4 categorías)', club:'Club (todas + equipo del club)' };
   if(!confirm('¿Asignar el pack "'+(nombres[pack]||pack)+'" a '+(u.name||u.email)+'?')) return;
   try{
     const { error } = await sb.rpc('admin_user_set_pack', { p_user: u.id, p_pack: pack });
@@ -3451,7 +3522,19 @@ document.addEventListener('click', (e) => {
 
   function pintarClub(box, c){
     const b = box.querySelector('.eqa-club-b');
-    b.innerHTML = matriz(c) + '<table class="eqa-t"><thead><tr><th>Integrante</th><th>Rol</th><th>Categorías</th><th style="text-align:right;">Acción</th></tr></thead><tbody>'
+    // ¿Tiene el pack Club activo? Sin él, los invitados no pueden entrar.
+    setTimeout(async () => {
+      const pk = b.querySelector('.eqa-pack'); if(!pk) return;
+      try{
+        const r = await sb.rpc('bo_club_equipo_ok', { p_club:String(c.club_id) });
+        if(r.error){ pk.innerHTML = 'Para ver el pack de cada club, corré <b>13-equipo-solo-pack-club.sql</b>.'; return; }
+        pk.className = 'eqa-pack ' + (r.data ? 'ok' : 'no');
+        pk.innerHTML = r.data
+          ? '✅ <b>Pack Club activo</b>: los profes y coordinadores invitados pueden usar el club.'
+          : '⚠️ <b>Sin pack Club</b>: los invitados no pueden entrar ni recibir links. Para habilitarlo, en Usuarios abrí al administrador del club → <b>Confirmar pago</b> → pack <b>3 = Club</b>.';
+      }catch(err){ pk.textContent = ''; }
+    }, 0);
+    b.innerHTML = '<div class="eqa-pack eqa-muted">Revisando el pack…</div>' + matriz(c) + '<table class="eqa-t"><thead><tr><th>Integrante</th><th>Rol</th><th>Categorías</th><th style="text-align:right;">Acción</th></tr></thead><tbody>'
       + (c.integrantes || []).map((m, i) => '<tr data-i="' + i + '"><td><div class="uname">' + e(m.nombre || (m.email || '').split('@')[0]) + '</div><div class="uemail">' + e(m.email || '') + '</div></td>'
         + '<td>' + e(ROLES[m.rol] || m.rol) + '</td><td>' + (conCats(m.rol) ? e(catsTxt(m.categorias)) : (m.categorias && m.categorias.length ? 'Dirige ' + e(catsTxt(m.categorias)) + ' <span class="eqa-muted">· ve y edita todas</span>' : '<span class="eqa-muted">todas</span>')) + '</td>'
         + '<td style="text-align:right;white-space:nowrap;"><button class="eqa-b eqa-edit">Editar</button></td></tr>'
@@ -3553,6 +3636,7 @@ document.addEventListener('click', (e) => {
     + '.eqa-txt{font-size:13.5px;color:var(--chalk);line-height:1.5;margin:0 0 14px;max-width:760px;}'
     + '.eqa-club{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:8px;}'
     + '.eqa-club.abierto{border-color:var(--accent-2);}'
+    + '.eqa-pack{border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:13px;line-height:1.45;}.eqa-pack.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.5);color:var(--chalk,#F2F6F8);}.eqa-pack.no{background:rgba(230,175,70,.12);border:1px solid #E6AF46;color:var(--chalk,#F2F6F8);}'
     + '.eqa-club-h{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;cursor:pointer;}'
     + '.eqa-club-h:hover{background:var(--panel-2);}'
     + '.eqa-club.abierto .eqa-flecha{transform:rotate(180deg);}'
