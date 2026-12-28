@@ -1573,6 +1573,30 @@ button.zc-cel:hover,button.zc-cel:active{background:rgba(56,155,214,0.22);color:
 .nota-btn{background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:9px 0;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;transition:all .1s ease;min-height:36px;}
 .nota-btn:hover{border-color:var(--accent-2);color:var(--chalk);}
 .nota-btn.on{background:var(--accent-2);border-color:var(--accent-2);color:#fff;font-weight:700;}
+/* Evaluaciones de varios profes (promocionales) */
+.evp-tag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(56,155,214,.15);color:var(--accent-2,#389bd6);border:1px solid rgba(56,155,214,.35);border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:2px;}
+.evp-cuats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px;}
+@media (max-width:640px){ .evp-cuats{grid-template-columns:1fr;} }
+.evp-cuat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);}
+.evp-cuat-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;}
+.evp-cuat-h span{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.5px;font-size:14px;color:var(--accent-2,#389bd6);}
+.evp-cuat-h small{font-size:11px;color:var(--muted);}
+.evp-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.evp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel-2,#1a2433);border:1px solid var(--line);border-radius:20px;padding:4px 10px 4px 4px;color:var(--text,#e8eef5);font-size:12.5px;cursor:pointer;}
+.evp-chip:hover{border-color:var(--accent-2,#389bd6);}
+.evp-av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-2,#389bd6);color:#fff;font-size:9.5px;font-weight:800;}
+.evp-ed{opacity:.5;font-size:11px;}
+.evp-add{background:transparent;border:1px dashed var(--accent-2,#389bd6);color:var(--accent-2,#389bd6);border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.evp-vistas{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;}
+.evp-vista{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;}
+.evp-vista.on{background:var(--accent-2,#389bd6);border-color:var(--accent-2,#389bd6);color:#fff;font-weight:700;}
+.evp-dif{font-size:12px;font-weight:700;white-space:nowrap;}
+.evp-igual{color:var(--muted);font-weight:700;}
+.evp-quien{margin-bottom:12px;}
+.evp-quien-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.evp-q{background:var(--panel-2,#1a2433);border:1px solid var(--line);color:var(--text,#e8eef5);border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer;}
+.evp-q.hecho{opacity:.6;}
+.evp-q.on{background:var(--accent-2,#389bd6);border-color:var(--accent-2,#389bd6);color:#fff;font-weight:700;opacity:1;}
 /* Observación corta por ítem (en todas las evaluaciones) */
 .ev-obs-btn{background:none;border:1px dashed var(--line);color:var(--muted);border-radius:6px;padding:3px 8px;font-family:'Inter',sans-serif;font-size:11px;cursor:pointer;margin-left:auto;white-space:nowrap;}
 .ev-obs-btn:hover,.ev-obs-btn.tiene{border-color:var(--accent-2);color:var(--accent-2);border-style:solid;}
@@ -8490,7 +8514,7 @@ let clubId = null;
 })();
 
 // Versión publicada: se muestra abajo de las novedades (campanita). Cambiarla en cada subida.
-window.__BO_VERSION = '28/12 · WA';
+window.__BO_VERSION = '28/12 · EVP';
   // Logo de BenchOne embebido (así sale siempre en imágenes y PDF, aunque no haya internet).
   window.__BO_LOGO_ICO = 'data:image/jpeg;base64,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';
   window.__boMarca = function(px){ px = px || 18; return '<span style="display:inline-flex;align-items:center;gap:' + Math.round(px*0.45) + 'px;white-space:nowrap;"><img src="' + window.__BO_LOGO_ICO + '" alt="" style="height:' + Math.round(px*2.8) + 'px;width:auto;border-radius:' + Math.round(px*0.3) + 'px;display:block;border:1px solid #33495E;">BENCHONE<span style="color:#E5342A;">·</span></span>'; };
@@ -22724,8 +22748,13 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     }catch(e){ evals = []; }
 
     const porCuat = {}, porPF = {};
-    evals.forEach(e => { if(e.trimestre >= 10) porPF[e.trimestre] = e; else porCuat[e.trimestre] = e; });
+    evals.forEach(e => {
+      const k = e.trimestre >= 10 ? porPF : porCuat;
+      if(!k[e.trimestre] || (!e.evaluador && k[e.trimestre].evaluador)) k[e.trimestre] = e;
+    });
     const evalsCuat = evals.filter(e => e.trimestre < 10);
+    // Promocionales: varias evaluaciones por cuatrimestre, una por profe
+    const esPromoEv = !!(window.__esCategoriaPromo && window.__esCategoriaPromo(catActual()));
     // Los puntajes viven en el campo jsonb "puntajes": { idItem: nota }
     const notaDe = (ev, itemId) => {
       if(!ev) return null;
@@ -22747,6 +22776,8 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
       engancharFisico(box, player, porPF);
       return;
     }
+
+    if(esPromoEv){ renderEvalPromo(box, player, evalsCuat, porPF, notaDe); return; }
 
     // Tabla: una fila por ítem, una columna por cuatrimestre
     let filas = '';
@@ -22823,6 +22854,108 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
       b.dataset.cuat && b.addEventListener('click', () => abrirEvaluacion(player, parseInt(b.dataset.cuat,10), porCuat[b.dataset.cuat]))
     );
     document.getElementById('evEditItems') && document.getElementById('evEditItems').addEventListener('click', () => abrirEditorItems(player));
+  }
+
+  // ---------- Promocionales: evaluación de varios profes por cuatrimestre ----------
+  let vistaEvalPromo = 'todos';
+  let equipoNombres = null;
+  async function nombresEquipo(){
+    if(equipoNombres) return equipoNombres;
+    try{
+      const clubId = await window.__getClubId();
+      const r = await window.__sb.rpc('equipo_club', { p_club: String(clubId) });
+      const lista = (r.data || []).map(m => ({ nombre: (m.nombre || (m.email||'').split('@')[0] || '').trim(), yo: !!m.es_yo })).filter(m => m.nombre);
+      equipoNombres = lista;
+    }catch(e){ equipoNombres = []; }
+    return equipoNombres;
+  }
+  const nombreEval = e => (e && e.evaluador) ? e.evaluador : 'Sin nombre';
+
+  function renderEvalPromo(box, player, evalsCuat, porPF, notaDe){
+    const porC = { 1: [], 2: [] };
+    evalsCuat.forEach(e => { if(porC[e.trimestre]) porC[e.trimestre].push(e); });
+    [1,2].forEach(c => porC[c].sort((a,b) => nombreEval(a).localeCompare(nombreEval(b))));
+    const evaluadores = [...new Set(evalsCuat.map(nombreEval))].sort((a,b)=>a.localeCompare(b));
+    if(vistaEvalPromo !== 'todos' && !evaluadores.includes(vistaEvalPromo)) vistaEvalPromo = 'todos';
+
+    // Nota de un ítem en un cuatrimestre según la vista (promedio de todos o un profe)
+    const notaVista = (c, itemId) => {
+      const filas = vistaEvalPromo === 'todos' ? porC[c] : porC[c].filter(e => nombreEval(e) === vistaEvalPromo);
+      const vals = filas.map(e => Number(notaDe(e, itemId))).filter(v => v > 0);
+      if(!vals.length) return null;
+      return { v: vals.reduce((a,b)=>a+b,0) / vals.length, n: vals.length };
+    };
+    const fmtN = x => vistaEvalPromo === 'todos' && x.n > 1 ? x.v.toFixed(1) : String(Math.round(x.v*10)/10);
+
+    let filas = '', grupoActual = '';
+    EVAL_ITEMS.forEach(item => {
+      if(item.grupo !== grupoActual){ grupoActual = item.grupo; filas += `<tr class="ev-grupo"><td colspan="4">${escapeHtml(grupoActual)}</td></tr>`; }
+      const a = notaVista(1, item.id), b = notaVista(2, item.id);
+      const celda = x => `<td class="ev-celda">${x ? `<span class="ev-nota" style="color:${colorNota(x.v)}">${fmtN(x)}</span>` : '<span class="ev-vacio">—</span>'}</td>`;
+      let evo = '<span class="ev-vacio">—</span>';
+      if(a && b){ const d = b.v - a.v; evo = Math.abs(d) < 0.05 ? '<span class="evp-igual">=</span>' : `<span class="evp-dif" style="color:${d>0?'var(--success)':'var(--danger)'}">${d>0?'▲':'▼'} ${Math.abs(d).toFixed(1)}</span>`; }
+      filas += `<tr><td class="ev-item">${escapeHtml(item.nombre)}</td>${celda(a)}${celda(b)}<td class="ev-celda">${evo}</td></tr>`;
+    });
+    const promC = c => { const vs = EVAL_ITEMS.map(i => notaVista(c, i.id)).filter(Boolean).map(x => x.v); return vs.length ? vs.reduce((a,b)=>a+b,0)/vs.length : 0; };
+    const p1 = promC(1), p2 = promC(2);
+    const dP = (p1 && p2) ? p2 - p1 : null;
+    filas += `<tr class="ev-prom"><td class="ev-item"><b>Promedio</b></td>
+      <td class="ev-celda">${p1 ? `<b style="color:${colorNota(p1)}">${p1.toFixed(1)}</b>` : '<span class="ev-vacio">—</span>'}</td>
+      <td class="ev-celda">${p2 ? `<b style="color:${colorNota(p2)}">${p2.toFixed(1)}</b>` : '<span class="ev-vacio">—</span>'}</td>
+      <td class="ev-celda">${dP === null ? '<span class="ev-vacio">—</span>' : (Math.abs(dP) < 0.05 ? '<span class="evp-igual">=</span>' : `<b style="color:${dP>0?'var(--success)':'var(--danger)'}">${dP>0?'▲':'▼'} ${Math.abs(dP).toFixed(1)}</b>`)}</td></tr>`;
+
+    // Tarjetas por cuatrimestre: quién evaluó + sumar evaluación
+    const tarjetas = [1,2].map(c => {
+      const chips = porC[c].map(e => {
+        const vs = EVAL_ITEMS.map(i => Number(notaDe(e, i.id))).filter(v => v > 0);
+        const pr = vs.length ? vs.reduce((a,b)=>a+b,0)/vs.length : 0;
+        return `<button type="button" class="evp-chip" data-cuat="${c}" data-id="${e.id}"><span class="evp-av">${escapeHtml(nombreEval(e).slice(0,2).toUpperCase())}</span><span class="evp-nom">${escapeHtml(nombreEval(e))}</span>${pr ? `<b style="color:${colorNota(pr)}">${pr.toFixed(1)}</b>` : ''}<span class="evp-ed">✎</span></button>`;
+      }).join('');
+      return `<div class="evp-cuat">
+        <div class="evp-cuat-h"><span>${c}° cuatrimestre</span><small>${porC[c].length ? porC[c].length + (porC[c].length === 1 ? ' profe evaluó' : ' profes evaluaron') : 'Sin evaluaciones'}</small></div>
+        <div class="evp-chips">${chips}<button type="button" class="evp-add" data-cuat="${c}">+ Evaluar</button></div>
+      </div>`;
+    }).join('');
+
+    const vistas = evaluadores.length ? `<div class="evp-vistas">
+        <button type="button" class="evp-vista${vistaEvalPromo==='todos'?' on':''}" data-v="todos">👥 Promedio de todos</button>
+        ${evaluadores.map(n => `<button type="button" class="evp-vista${vistaEvalPromo===n?' on':''}" data-v="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}
+      </div>` : '';
+    const ayuda = evalsCuat.length ? '' : `<div class="ev-ayuda"><b>👉 Promocionales:</b> cada profe carga su propia evaluación del cuatrimestre con <b>“+ Evaluar”</b>. La tabla muestra el promedio de todos o la de cada uno, y la evolución del 1° al 2° cuatrimestre.</div>`;
+    const obsTodas = evalsCuat.filter(e => e.observaciones);
+
+    box.innerHTML = `
+      <div class="pc-card">
+        <div class="pc-card-head">
+          <h3>📈 Evaluaciones ${window.__getTemporada ? window.__getTemporada() : ''}</h3>
+          <button class="btn small" id="evEditItems">⚙ Configurar ítems</button>
+        </div>
+        <div class="ev-dos"><div class="ev-col-main">
+        <div class="ev-sub-tit">📋 Técnico · Táctico · Actitudinal <span class="evp-tag">Varios profes</span></div>
+        <div class="evp-cuats">${tarjetas}</div>
+        ${ayuda}${vistas}
+        <div class="ev-tabla-wrap">
+          <table class="ev-tabla">
+            <thead><tr><th></th><th>1° cuat.</th><th>2° cuat.</th><th>Evol.</th></tr></thead>
+            <tbody>${filas}</tbody>
+          </table>
+        </div>
+        ${obsTodas.length ? `<div class="ev-obs">${obsTodas.map(e=>`<div><b>${e.trimestre}° cuat. · ${escapeHtml(nombreEval(e))}:</b> ${escapeHtml(e.observaciones)}</div>`).join('')}</div>` : ''}
+        </div>
+        ${bloqueFisico(player, porPF)}
+        </div>
+      </div>`;
+    engancharFisico(box, player, porPF);
+    box.querySelectorAll('.evp-vista').forEach(b => b.addEventListener('click', () => { vistaEvalPromo = b.dataset.v; renderEvalPromo(box, player, evalsCuat, porPF, notaDe); }));
+    box.querySelectorAll('.evp-chip').forEach(b => b.addEventListener('click', () => {
+      const e = evalsCuat.find(x => String(x.id) === b.dataset.id);
+      abrirEvaluacion(player, parseInt(b.dataset.cuat,10), e, { promo: true, evaluador: nombreEval(e), titulo: '📈 ' + b.dataset.cuat + '° cuat. · ' + nombreEval(e) });
+    }));
+    box.querySelectorAll('.evp-add').forEach(b => b.addEventListener('click', () => {
+      const c = parseInt(b.dataset.cuat,10);
+      abrirEvaluacion(player, c, null, { promo: true, yaEvaluaron: porC[c].map(nombreEval), existentes: porC[c] });
+    }));
+    const ed = document.getElementById('evEditItems'); if(ed) ed.addEventListener('click', () => abrirEditorItems(player));
   }
 
   // Bloque "Preparación física": 5 ítems fijos × Pretemporada / 1° / 2°, con flecha de evolución.
@@ -22919,6 +23052,11 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
           <button class="cloud-close" id="evalClose">✕</button>
         </div>
         <div style="padding:4px 2px;">
+          ${opts && opts.promo && !actual ? `<div class="evp-quien">
+            <label class="cal-field-lbl">¿Quién evalúa?</label>
+            <div class="evp-quien-chips" id="evpQuienChips"><span class="rd-empty">Cargando profes…</span></div>
+            <input id="evpQuien" class="cuarteto-input" maxlength="40" placeholder="O escribí el nombre" style="width:100%;margin-top:6px;">
+          </div>` : ''}
           <p class="rd-empty" style="margin-bottom:12px;">Puntaje del 1 al 10. Dejá en — lo que no quieras evaluar. Con 📝 le agregás una observación corta a cada ítem.</p>
           <div class="ev-campos">${campos}</div>
           <label class="cal-field-lbl" style="margin-top:12px;">Observaciones generales</label>
@@ -22932,6 +23070,19 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
     document.body.appendChild(m);
     const cerrar = () => m.remove();
     document.getElementById('evalClose').addEventListener('click', cerrar);
+    if(opts && opts.promo && !actual){
+      const inp = document.getElementById('evpQuien');
+      nombresEquipo().then(lista => {
+        const cont = document.getElementById('evpQuienChips'); if(!cont) return;
+        const ya = (opts.yaEvaluaron || []).map(x => x.toLowerCase());
+        cont.innerHTML = lista.length ? lista.map(p => `<button type="button" class="evp-q${ya.includes(p.nombre.toLowerCase())?' hecho':''}" data-n="${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)}${ya.includes(p.nombre.toLowerCase())?' ✓':''}</button>`).join('') : '';
+        const marcar = n => cont.querySelectorAll('.evp-q').forEach(b => b.classList.toggle('on', b.dataset.n === n));
+        cont.querySelectorAll('.evp-q').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.n; marcar(b.dataset.n); }));
+        inp.addEventListener('input', () => marcar(inp.value.trim()));
+        const yo = lista.find(p => p.yo && !ya.includes(p.nombre.toLowerCase()));
+        if(yo && !inp.value){ inp.value = yo.nombre; marcar(yo.nombre); }
+      });
+    }
     m.addEventListener('click', e => { if(e.target === m) cerrar(); });
 
     // 📝 abre/cierra la observación del ítem
@@ -22986,9 +23137,29 @@ try{ if(/prueba\.html$/i.test(location.pathname)) window.__BO_VERSION += ' · PR
         observaciones: document.getElementById('evalObs').value.trim() || null,
         updated_at: new Date().toISOString()
       };
+      // Quién evalúa (solo promocionales). Vacío = evaluación única, como siempre.
+      let evaluador = (actual && actual.evaluador) || '';
+      if(opts && opts.promo && !actual){
+        evaluador = ((document.getElementById('evpQuien')||{}).value || '').trim().slice(0, 40);
+        if(!evaluador){ toast('Elegí o escribí quién evalúa'); return; }
+        const previa = (opts.existentes || []).find(e => (e.evaluador||'').toLowerCase() === evaluador.toLowerCase());
+        if(previa){
+          if(!confirm(evaluador + ' ya evaluó este cuatrimestre. ¿Reemplazar su evaluación?')) return;
+          evaluador = previa.evaluador;
+        }
+      }
+      payload.evaluador = evaluador;
       try{
         const sb = window.__sb;
-        const { error } = await sb.from('player_evals').upsert(payload, { onConflict: 'player_id,temporada,trimestre' });
+        let { error } = await sb.from('player_evals').upsert(payload, { onConflict: 'player_id,temporada,trimestre,evaluador' });
+        // Base sin actualizar (falta el SQL 22): las evaluaciones únicas siguen guardándose como antes
+        if(error && !evaluador && /evaluador|unique or exclusion|ON CONFLICT/i.test(String(error.message||''))){
+          delete payload.evaluador;
+          ({ error } = await sb.from('player_evals').upsert(payload, { onConflict: 'player_id,temporada,trimestre' }));
+        }
+        if(error && evaluador && /evaluador|unique or exclusion|ON CONFLICT/i.test(String(error.message||''))){
+          toast('Falta preparar la base: corré el SQL 22-evaluaciones-varios-profes'); return;
+        }
         if(error) throw error;
         cerrar();
         renderEvaluaciones(player);
